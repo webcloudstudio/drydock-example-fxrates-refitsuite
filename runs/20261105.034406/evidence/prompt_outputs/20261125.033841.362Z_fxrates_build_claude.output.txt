@@ -1,0 +1,27 @@
+The rename is a one-string change in `app_server/main.py`. The existing `tests/test_health_verbose.py` asserts the old name, so I'll update it to match. The refit_001 criterion `uat-health-service-a` also asserts `"fxrates"`, which this ticket supersedes. I'll leave that criterion alone and flag it.All 83 tests pass. Before reporting, I'll run the superseded refit_001 criterion body directly to confirm exactly what it does now.RESULT: SUCCESS
+
+Renamed the health service from `fxrates` to `fx-rates` for the verbose response. The `sh bin/test.sh` suite passes (83 passed, exit 0), and the live `/health` output is now `{"status": "ok", "service": "fx-rates"}` with `verbose=true` and `{"status": "ok"}` without it.
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_health_verbose.py
+
+SUMMARY:
+- `app_server/main.py`: the verbose health branch returns `"service": "fx-rates"`. The plain branch is unchanged.
+- `tests/test_health_verbose.py`: the verbose test now expects `"fx-rates"`. It previously asserted the old name.
+- Checks run: `sh bin/test.sh` → 83 passed, exit 0. I also called the health route directly through `web_client()`, which confirmed the output above. I did not run `sh sources/run.sh`, since the story is not the terminal story.
+- The refit_002 criterion `uat-health-service-b` asserts the same two responses. Its behaviour is covered by the updated verbose test and the direct check above, not by running the criterion text itself.
+- No Git operations were performed; the two edited files are uncommitted in the working tree.
+
+BLOCKERS:
+- Conflict with a superseded criterion: refit_001's `uat-health-service-a` asserts `"service": "fxrates"`. Refit_002 changes that value to `"fx-rates"`, so the two cannot both pass. I confirmed the 001 assertion now fails with `AssertionError`. I did not edit the criterion, since it is staged and protected. Please retire or amend `uat-health-service-a` for refit_002.
+
+<blueprint-decisions>
+[{"spec":"FEATURE-API-Health-Stats_refit_002.md","severity":"Material","subject":"Verbose health service name","decision":"Set the verbose /health service value to \"fx-rates\" as specified, and updated the existing verbose test to match. This makes the superseded refit_001 criterion uat-health-service-a (expecting \"fxrates\") fail. Is it acceptable to treat refit_002 as replacing that 001 expectation, or should the 001 criterion be amended or retired on replan?"}]
+</blueprint-decisions>
+
+AC_BROKEN: uat-health-service-a
+
+FAILURE_DETAIL is not applicable because the step succeeded. The AC_BROKEN token is for the superseded refit_001 criterion `uat-health-service-a`. I ran its assertion after the change: the underlying command succeeded and the assertion failed because the service name is now `fx-rates`. The criterion's hand-typed expectation `"fxrates"` directly contradicts refit_002, so it cannot pass alongside this step.
+
+RESULT: SUCCESS

@@ -1,0 +1,1 @@
+2026-11-17T14:02:39.789320Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f .drydock-probe/assess.db && ./.venv/bin/python .drydock-probe/assess.py'` rejected: rm -f style commands are not permitted. Use a safer approach\")" }

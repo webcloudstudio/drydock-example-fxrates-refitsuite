@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-8.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-8.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-8.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 8 · Service (block-8)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-17</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 7565</li><li>execution id: 20261117.134652.393Z-d6f61f99</li></ul>
+<h2>Stories built</h2>
+<ul><li>Filter currencies by prefix (ticket-001-filter-currencies-by-prefix) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>FEATURE-API-Currencies.md#3e9da123-2d89-5b81-bc17-7a593843df30: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Currencies.md#3e9da123-2d89-5b81-bc17-7a593843df30: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Currencies.md#3e9da123-2d89-5b81-bc17-7a593843df30: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Currencies.md#a70daa55-007a-538d-b4b1-3477bf87d066: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Currencies.md#a70daa55-007a-538d-b4b1-3477bf87d066: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Currencies.md#a70daa55-007a-538d-b4b1-3477bf87d066: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>changes/TICKET-001-Uat-Currencies-Prefix.md#9039a2ee-16ce-5bcc-8d4b-9184e5940f25: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>changes/TICKET-001-Uat-Currencies-Prefix.md#9039a2ee-16ce-5bcc-8d4b-9184e5940f25: python-package=httpx2; scope=test; authorization=existing Target environment</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 812)</li><li>compass: COMPASS.md (SP 759)</li><li>implements: changes/TICKET-001-Uat-Currencies-Prefix.md (SP 584)</li><li>context: FEATURE-API-Currencies.md (SP 610)</li><li>context: ARCHITECTURE_compact.md (SP 177)</li><li>context: DATABASE_compact.md (SP 198)</li><li>stack: common_compact.md (SP 1079)</li><li>stack: fastapi_compact.md (SP 732)</li><li>stack: sqlite_compact.md (SP 2502)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>.drydock-tests/.gitignore</li><li>app_server/main.py</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>tests/test_api_contract.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>GREEN (prepassed): 3e9da123-2d89-5b81-bc17-7a593843df30 (FEATURE-API-Currencies.md)</li></ul>
+<p>intent: The currencies route is reachable and returns the base currency alongside the sorted currencies represented in the store. return code: 0</p>
+<ul><li>GREEN (prepassed): a70daa55-007a-538d-b4b1-3477bf87d066 (FEATURE-API-Currencies.md)</li></ul>
+<p>intent: An empty rates store produces an empty currency list while retaining EUR as the base. return code: 0</p>
+<ul><li>RED: 9039a2ee-16ce-5bcc-8d4b-9184e5940f25 (changes/TICKET-001-Uat-Currencies-Prefix.md)</li></ul>
+<p>intent: The prefix query parameter filters the currency list; without it the list is unchanged. return code: 1 stderr: --- drydock: values at failure --- body = {&#x27;base&#x27;: &#x27;EUR&#x27;, &#x27;currencies&#x27;: [&#x27;QQA&#x27;, &#x27;QQB&#x27;, &#x27;QXA&#x27;]} --- drydock: end values --- Traceback (most recent call last): File &quot;9039a2ee-16ce-5bcc-8d4b-9184e5940f25.py&quot;, line 10, in &lt;module&gt; assert body[&quot;currencies&quot;] == [&quot;QQA&quot;, &quot;QQB&quot;] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 3e9da123-2d89-5b81-bc17-7a593843df30 (FEATURE-API-Currencies.md)</li></ul>
+<p>intent: The currencies route is reachable and returns the base currency alongside the sorted currencies represented in the store. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/97c9e7ed-3610-4a46-8813-3bbe0dac690b/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: a70daa55-007a-538d-b4b1-3477bf87d066 (FEATURE-API-Currencies.md)</li></ul>
+<p>intent: An empty rates store produces an empty currency list while retaining EUR as the base. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/97c9e7ed-3610-4a46-8813-3bbe0dac690b/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 9039a2ee-16ce-5bcc-8d4b-9184e5940f25 (changes/TICKET-001-Uat-Currencies-Prefix.md)</li></ul>
+<p>intent: The prefix query parameter filters the currency list; without it the list is unchanged. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/97c9e7ed-3610-4a46-8813-3bbe0dac690b/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>Implemented optional <code>prefix</code> filtering for <code>GET /currencies</code>, preserving sorted unfiltered results and <code>base: EUR</code>.</p>
+<p>Tests passed:</p>
+<ul><li><code>pytest -q tests/test_api_contract.py</code> — 7 passed</li><li><code>sh bin/test.sh</code> — 48 passed</li><li><code>sh sources/run.sh</code> — 35 passed</li></ul>
+<p>Restart required — Python server code changed.</p>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>app_server/main.py</li><li>tests/test_api_contract.py</li></ul>
+<p>SUMMARY: Added prefix filtering and regression coverage.</p>
+<p>BLOCKERS:</p>
+<ul><li>None</li></ul></article>
+</main>
+</body>
+</html>

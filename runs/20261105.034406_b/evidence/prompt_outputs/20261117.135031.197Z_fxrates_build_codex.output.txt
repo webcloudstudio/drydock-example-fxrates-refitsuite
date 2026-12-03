@@ -1,0 +1,13 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+
+SUMMARY:
+Added optional `verbose=true` health response. Plain `/health` remains unchanged. Tests and terminal conformance pass: 53 pytest tests, 35/35 checks.
+
+Python server change: restart required.
+
+BLOCKERS:
+- None

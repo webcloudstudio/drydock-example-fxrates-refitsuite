@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_stats_currency.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_stats_currency.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_stats_currency.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Behavioral coverage for GET /stats?currency=... (FEATURE-API-Health-Stats refit 003).&quot;&quot;&quot;
+from app_server.testing import web_client
+from persistence.testing import committed_session
+
+STATS_KEYS = {&quot;dates&quot;, &quot;rates&quot;, &quot;first&quot;, &quot;last&quot;}
+
+
+def _seed(rows):
+    with committed_session() as db:
+        for day, currency, rate in rows:
+            db.rates.upsert(date=day, currency=currency, rate=rate)
+
+
+def test_currency_stats_count_only_that_currency():
+    _seed([
+        (&quot;2089-05-10&quot;, &quot;SCA&quot;, &quot;2&quot;),
+        (&quot;2089-05-11&quot;, &quot;SCA&quot;, &quot;3&quot;),
+        (&quot;2089-05-12&quot;, &quot;SCA&quot;, &quot;4&quot;),
+        (&quot;2089-05-01&quot;, &quot;SCB&quot;, &quot;8&quot;),
+        (&quot;2089-05-10&quot;, &quot;SCB&quot;, &quot;8&quot;),
+    ])
+    body = web_client().get(&quot;/stats&quot;, params={&quot;currency&quot;: &quot;SCA&quot;}).json()
+    assert body[&quot;dates&quot;] == 3
+    assert body[&quot;rates&quot;] == 3
+    assert body[&quot;first&quot;] == &quot;2089-05-10&quot;
+    assert body[&quot;last&quot;] == &quot;2089-05-12&quot;
+
+
+def test_currency_stats_ignore_other_currencies_publication_dates():
+    _seed([
+        (&quot;2089-06-01&quot;, &quot;SCC&quot;, &quot;1&quot;),
+        (&quot;2089-06-09&quot;, &quot;SCD&quot;, &quot;1&quot;),
+    ])
+    body = web_client().get(&quot;/stats&quot;, params={&quot;currency&quot;: &quot;SCC&quot;}).json()
+    assert body[&quot;dates&quot;] == 1
+    assert body[&quot;rates&quot;] == 1
+    assert body[&quot;first&quot;] == &quot;2089-06-01&quot;
+    assert body[&quot;last&quot;] == &quot;2089-06-01&quot;
+
+
+def test_currency_stats_for_unknown_currency_are_zero_with_null_bounds():
+    body = web_client().get(&quot;/stats&quot;, params={&quot;currency&quot;: &quot;NOSUCH&quot;}).json()
+    assert body == {&quot;dates&quot;: 0, &quot;rates&quot;: 0, &quot;first&quot;: None, &quot;last&quot;: None}
+
+
+def test_unfiltered_stats_keep_the_same_shape():
+    _seed([(&quot;2089-07-01&quot;, &quot;SCE&quot;, &quot;1&quot;)])
+    body = web_client().get(&quot;/stats&quot;).json()
+    assert set(body) == STATS_KEYS
+    assert body[&quot;rates&quot;] &gt;= body[&quot;dates&quot;] &gt;= 1
+
+
+def test_unfiltered_stats_count_every_currency():
+    _seed([
+        (&quot;2089-08-01&quot;, &quot;SCF&quot;, &quot;1&quot;),
+        (&quot;2089-08-02&quot;, &quot;SCG&quot;, &quot;2&quot;),
+    ])
+    everything = web_client().get(&quot;/stats&quot;).json()
+    only_f = web_client().get(&quot;/stats&quot;, params={&quot;currency&quot;: &quot;SCF&quot;}).json()
+    only_g = web_client().get(&quot;/stats&quot;, params={&quot;currency&quot;: &quot;SCG&quot;}).json()
+    assert everything[&quot;rates&quot;] &gt;= only_f[&quot;rates&quot;] + only_g[&quot;rates&quot;]
+    assert everything[&quot;last&quot;] &gt;= &quot;2089-08-02&quot;
+</pre></article>
+</main>
+</body>
+</html>

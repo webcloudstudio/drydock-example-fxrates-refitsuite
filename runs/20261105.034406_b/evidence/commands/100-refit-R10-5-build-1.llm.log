@@ -1,0 +1,9 @@
+--- llm 1/2 · build · codex gpt-5.6-luna · 20261117.135823.285Z-3cf301fb ---
+  Completed CODEX/gpt-5.6-luna (build)  rc=0
+    elapsed=1m 7.6s   cached=200,576 (87% hit)   uncached=28,831   out=2,802   tps=41.5
+  tokens: cached=200,576 (87% hit) · uncached=28,831 · out=2,802
+
+--- llm 2/2 · build · codex gpt-5.6-luna · 20261117.135943.262Z-4c62384b ---
+  Completed CODEX/gpt-5.6-luna (build)  rc=0
+    elapsed=57.2s   cached=177,920 (86% hit)   uncached=28,813   out=2,554   tps=44.6
+  tokens: cached=177,920 (86% hit) · uncached=28,813 · out=2,554

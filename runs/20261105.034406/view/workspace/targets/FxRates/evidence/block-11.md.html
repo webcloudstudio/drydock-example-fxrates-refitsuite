@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-11.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-11.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-11.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 11 · Service (block-11)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-24</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 11968</li><li>execution id: 20261125.033841.362Z-0ddd351b</li></ul>
+<h2>Stories built</h2>
+<ul><li>Rename the service (feature-api-health-stats-refit-002) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>FEATURE-API-Health-Stats_refit_001.md#2eb42b16-e561-5e52-9f32-2db9f59d3f1d: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats_refit_001.md#2eb42b16-e561-5e52-9f32-2db9f59d3f1d: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#e975eb61-e1f3-5ddc-aa5f-1a890cb53def: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#e975eb61-e1f3-5ddc-aa5f-1a890cb53def: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#e975eb61-e1f3-5ddc-aa5f-1a890cb53def: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#87547704-92f3-5e55-8ba5-0ea4d55a0aaf: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#87547704-92f3-5e55-8ba5-0ea4d55a0aaf: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#87547704-92f3-5e55-8ba5-0ea4d55a0aaf: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#db292c30-ed7d-5268-a9db-5d45468445f6: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#db292c30-ed7d-5268-a9db-5d45468445f6: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#db292c30-ed7d-5268-a9db-5d45468445f6: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats_refit_002.md#bb6f5b32-84de-5feb-acc6-d81635cf7849: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats_refit_002.md#bb6f5b32-84de-5feb-acc6-d81635cf7849: python-package=httpx2; scope=test; authorization=existing Target environment</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 1490)</li><li>compass: COMPASS.md (SP 1163)</li><li>implements: FEATURE-API-Health-Stats_refit_002.md (SP 422)</li><li>context: FEATURE-API-Health-Stats.md (SP 1266)</li><li>context: FEATURE-API-Health-Stats_refit_001.md (SP 399)</li><li>context: ARCHITECTURE_compact.md (SP 271)</li><li>context: DATABASE_compact.md (SP 304)</li><li>stack: common_compact.md (SP 1653)</li><li>stack: fastapi_compact.md (SP 1122)</li><li>stack: sqlite_compact.md (SP 3835)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>.drydock-tests/.gitignore</li><li>app_server/main.py</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>tests/test_health_verbose.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>GREEN (prepassed): 2eb42b16-e561-5e52-9f32-2db9f59d3f1d (FEATURE-API-Health-Stats_refit_001.md)</li></ul>
+<p>intent: Verbose health names the service fxrates; plain health is unchanged. return code: 0</p>
+<ul><li>GREEN (prepassed): e975eb61-e1f3-5ddc-aa5f-1a890cb53def (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: The health route is reachable and returns the service health response. return code: 0</p>
+<ul><li>GREEN (prepassed): 87547704-92f3-5e55-8ba5-0ea4d55a0aaf (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics report zero counts and null date bounds when the configured rates store has no rows. return code: 0</p>
+<ul><li>GREEN (prepassed): db292c30-ed7d-5268-a9db-5d45468445f6 (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics count the supplied publication dates and rows and derive their date bounds from stored data. return code: 0</p>
+<ul><li>RED: bb6f5b32-84de-5feb-acc6-d81635cf7849 (FEATURE-API-Health-Stats_refit_002.md)</li></ul>
+<p>intent: Verbose health names the service fx-rates; plain health is unchanged. return code: 1 stderr: --- drydock: values at failure --- client = &lt;starlette.testclient.TestClient object at 0x740d12449a30&gt; --- drydock: end values --- Traceback (most recent call last): File &quot;bb6f5b32-84de-5feb-acc6-d81635cf7849.py&quot;, line 4, in &lt;module&gt; assert client.get(&quot;/health?verbose=true&quot;).json() == {&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fx-rates&quot;} ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>FAIL: 2eb42b16-e561-5e52-9f32-2db9f59d3f1d (FEATURE-API-Health-Stats_refit_001.md)</li></ul>
+<p>intent: Verbose health names the service fxrates; plain health is unchanged. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/27b2af09-864b-439c-8daa-0a9545a6e260/application/.venv/bin/python provisioning: not required return code: 1 stderr: --- drydock: values at failure --- client = &lt;starlette.testclient.TestClient object at 0x7b6fdc6440e0&gt; --- drydock: end values --- Traceback (most recent call last): File &quot;2eb42b16-e561-5e52-9f32-2db9f59d3f1d.py&quot;, line 4, in &lt;module&gt; assert client.get(&quot;/health?verbose=true&quot;).json() == {&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fxrates&quot;} ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>PASS: e975eb61-e1f3-5ddc-aa5f-1a890cb53def (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: The health route is reachable and returns the service health response. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/27b2af09-864b-439c-8daa-0a9545a6e260/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 87547704-92f3-5e55-8ba5-0ea4d55a0aaf (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics report zero counts and null date bounds when the configured rates store has no rows. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/27b2af09-864b-439c-8daa-0a9545a6e260/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: db292c30-ed7d-5268-a9db-5d45468445f6 (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics count the supplied publication dates and rows and derive their date bounds from stored data. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/27b2af09-864b-439c-8daa-0a9545a6e260/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: bb6f5b32-84de-5feb-acc6-d81635cf7849 (FEATURE-API-Health-Stats_refit_002.md)</li></ul>
+<p>intent: Verbose health names the service fx-rates; plain health is unchanged. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/27b2af09-864b-439c-8daa-0a9545a6e260/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>The rename is a one-string change in <code>app_server/main.py</code>. The existing <code>tests/test_health_verbose.py</code> asserts the old name, so I&#x27;ll update it to match. The refit_001 criterion <code>uat-health-service-a</code> also asserts <code>&quot;fxrates&quot;</code>, which this ticket supersedes. I&#x27;ll leave that criterion alone and flag it.All 83 tests pass. Before reporting, I&#x27;ll run the superseded refit_001 criterion body directly to confirm exactly what it does now.RESULT: SUCCESS</p>
+<p>Renamed the health service from <code>fxrates</code> to <code>fx-rates</code> for the verbose response. The <code>sh bin/test.sh</code> suite passes (83 passed, exit 0), and the live <code>/health</code> output is now <code>{&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fx-rates&quot;}</code> with <code>verbose=true</code> and <code>{&quot;status&quot;: &quot;ok&quot;}</code> without it.</p>
+<p>FILES CHANGED:</p>
+<ul><li>app_server/main.py</li><li>tests/test_health_verbose.py</li></ul>
+<p>SUMMARY:</p>
+<ul><li><code>app_server/main.py</code>: the verbose health branch returns <code>&quot;service&quot;: &quot;fx-rates&quot;</code>. The plain branch is unchanged.</li><li><code>tests/test_health_verbose.py</code>: the verbose test now expects <code>&quot;fx-rates&quot;</code>. It previously asserted the old name.</li><li>Checks run: <code>sh bin/test.sh</code> → 83 passed, exit 0. I also called the health route directly through <code>web_client()</code>, which confirmed the output above. I did not run <code>sh sources/run.sh</code>, since the story is not the terminal story.</li><li>The refit_002 criterion <code>uat-health-service-b</code> asserts the same two responses. Its behaviour is covered by the updated verbose test and the direct check above, not by running the criterion text itself.</li><li>No Git operations were performed; the two edited files are uncommitted in the working tree.</li></ul>
+<p>BLOCKERS:</p>
+<ul><li>Conflict with a superseded criterion: refit_001&#x27;s <code>uat-health-service-a</code> asserts <code>&quot;service&quot;: &quot;fxrates&quot;</code>. Refit_002 changes that value to <code>&quot;fx-rates&quot;</code>, so the two cannot both pass. I confirmed the 001 assertion now fails with <code>AssertionError</code>. I did not edit the criterion, since it is staged and protected. Please retire or amend <code>uat-health-service-a</code> for refit_002.</li></ul>
+<p>&lt;blueprint-decisions&gt; [{&quot;spec&quot;:&quot;FEATURE-API-Health-Stats_refit_002.md&quot;,&quot;severity&quot;:&quot;Material&quot;,&quot;subject&quot;:&quot;Verbose health service name&quot;,&quot;decision&quot;:&quot;Set the verbose /health service value to \&quot;fx-rates\&quot; as specified, and updated the existing verbose test to match. This makes the superseded refit_001 criterion uat-health-service-a (expecting \&quot;fxrates\&quot;) fail. Is it acceptable to treat refit_002 as replacing that 001 expectation, or should the 001 criterion be amended or retired on replan?&quot;}] &lt;/blueprint-decisions&gt;</p>
+<p>AC_BROKEN: uat-health-service-a</p>
+<p>FAILURE_DETAIL is not applicable because the step succeeded. The AC_BROKEN token is for the superseded refit_001 criterion <code>uat-health-service-a</code>. I ran its assertion after the change: the underlying command succeeded and the assertion failed because the service name is now <code>fx-rates</code>. The criterion&#x27;s hand-typed expectation <code>&quot;fxrates&quot;</code> directly contradicts refit_002, so it cannot pass alongside this step.</p>
+<p>RESULT: SUCCESS</p></article>
+</main>
+</body>
+</html>

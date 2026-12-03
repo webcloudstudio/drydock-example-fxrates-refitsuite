@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/88-refit-R09-4-build-1.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/88-refit-R09-4-build-1.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/88-refit-R09-4-build-1.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: ticket-005-record-rate-source-api
+git: baseline application 74c1c6d4422f
+git: baseline FxRates 7e6bc24d67a0
+
+BLOCK block-12  name=&quot;Block 12 · Service&quot;  calls_max=7
+  story=ticket-005-record-rate-source-api  &quot;Include Rate Sources in API Responses&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-5.6-luna
+git: block-12 | changes/TICKET-004-Uat-Rates-Source-DATABASE.md, changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md | call=1 | app=eb83df79d360 target=272e7853aa0a
+    result=ok  rc=0  execution=20261117.135637.980Z-adbc64d0
+    status  9/9 checks passed
+      story=ticket-005-record-rate-source-api  9/9 checks passed
+        check=5578720c-a28f-58fd-bcfc-a974b2e36a8c  PASS
+        check=1069cd83-46a9-57ee-bf2c-cabd95f6224b  PASS
+        check=f3c2280c-7f06-59ec-a20d-f4cd8239d9e8  PASS
+        check=a100fd53-fbda-5ce9-a542-fd2e84d7d5d9  PASS
+        check=c335e5bd-af83-5099-aaa9-e7a8a3fb51a6  PASS
+        check=d697fdd1-ea3c-5778-b915-8e2af0c78837  PASS
+        check=dedf6d7b-3761-563b-bfd8-82082e699dde  PASS
+        check=5947b801-1af7-5566-9594-bfaa7bbc75aa  PASS
+        check=9604ddb6-a1b9-57c6-bb74-8c2d494ea21a  PASS
+git: block-12 | changes/TICKET-004-Uat-Rates-Source-DATABASE.md, changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md | call=1 | app=unchanged target=56aa33b27309
+
+  DONE  story=ticket-005-record-rate-source-api  state=closed/implemented  execution=20261117.135637.980Z-adbc64d0  elapsed=1m29s
+git: block-12 | changes/TICKET-004-Uat-Rates-Source-DATABASE.md, changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md | step_completed | app=unchanged target=fb5f74517025
+git: build complete FxRates 75d31ceb17a8
+cleanup: removed 1 candidate
+
+result: 1 built, 0 failed, 0 unchanged
+elapsed: 1 minute 30 seconds
+time: agent 1m20s (1 calls) · checks 8s (2 runs, 15 checks, 3 reused) · other 2s
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

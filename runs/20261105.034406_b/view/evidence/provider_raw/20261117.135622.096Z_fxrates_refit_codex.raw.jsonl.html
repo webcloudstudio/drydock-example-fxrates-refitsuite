@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/provider_raw/20261117.135622.096Z_fxrates_refit_codex.raw.jsonl</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/provider_raw/20261117.135622.096Z_fxrates_refit_codex.raw.jsonl</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/provider_raw/20261117.135622.096Z_fxrates_refit_codex.raw.jsonl">Raw file</a></div></header>
+<article class="doc"><pre>{&quot;type&quot;:&quot;thread.started&quot;,&quot;thread_id&quot;:&quot;01a1e9cb-603a-7a60-97a5-358b9bbea1a3&quot;}
+{&quot;type&quot;:&quot;turn.started&quot;}
+{&quot;type&quot;:&quot;item.completed&quot;,&quot;item&quot;:{&quot;id&quot;:&quot;item_0&quot;,&quot;type&quot;:&quot;agent_message&quot;,&quot;text&quot;:&quot;=== MANIFEST_ROWS ===\n## story 1: Include Rate Sources in API Responses\nid:           ticket-005-record-rate-source-api\nsummary:      Add optional source metadata to rates API responses.\nimplements:   changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md\ncontext:      FEATURE-API-Rates.md, ARCHITECTURE.md\ndepends:\ninstructions: |\n  Update GET /rates/{date} and GET /rates/latest to accept the optional\n  include=source query parameter. When requested, add a sources object mapping\n  every returned currency code to its stored source. Preserve existing response\n  shapes when include=source is omitted. Ensure rates loaded through the API\n  expose source values supplied by the persistence layer, with existing and\n  loaded rates expected to resolve to \&quot;ECB\&quot;. Preserve all existing date\n  resolution, latest-route, error, base-currency, and rate-text behavior.\nstate:        pending\n=== END MANIFEST_ROWS ===&quot;}}
+{&quot;type&quot;:&quot;turn.completed&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:15883,&quot;cached_input_tokens&quot;:10112,&quot;cache_write_input_tokens&quot;:0,&quot;output_tokens&quot;:324,&quot;reasoning_output_tokens&quot;:112}}
+</pre></article>
+</main>
+</body>
+</html>

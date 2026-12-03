@@ -1,0 +1,11 @@
+=== MANIFEST_ROWS ===
+## story 1: Strict dates for convert
+id:           ticket-002-strict-dates-convert
+summary:      Add strict date handling to GET /convert.
+implements:   changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md
+context:      FEATURE-API-Convert.md, ARCHITECTURE.md, DATABASE.md
+depends:
+instructions: |
+  Extend GET /convert with an optional strict=true query parameter. When a date is supplied and no publication exists for that exact date, strict=true must return 404. Without strict, preserve existing fallback behavior to the latest publication on or before the requested date. Requests without date must ignore strict and continue using the latest publication. Preserve existing validation, Decimal arithmetic, rounding, response fields, and database access guardrails. Add or update coverage for strict conversion refusal and non-strict fallback using the acceptance example.
+state:        pending
+=== END MANIFEST_ROWS ===

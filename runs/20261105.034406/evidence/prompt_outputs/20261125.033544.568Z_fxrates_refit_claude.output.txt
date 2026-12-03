@@ -1,0 +1,20 @@
+```
+=== MANIFEST_ROWS ===
+## story 1: API Convert strict dates
+id:           ticket-002-convert-strict-dates
+summary:      Add optional strict=true to GET /convert so a requested date with no publication of its own returns 404; plain convert keeps its fallback.
+implements:   changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md
+context:      FEATURE-API-Convert.md, ARCHITECTURE.md, DATABASE.md
+depends:
+instructions: |
+  Amend GET /convert in FEATURE-API-Convert.md to accept an optional `strict` query parameter. Only `strict=true` enables strict mode; when it is absent or false, behavior is unchanged.
+  When strict=true and a `date` is supplied, and the requested date has no publication of its own (no stored rates for that exact date), return 404 instead of falling back to the latest earlier publication.
+  When strict=true and no `date` is supplied, ignore `strict` and use the latest publication as today.
+  Without strict, keep the existing fallback to the latest publication on or before the date.
+  Do not change /rates/{date} or /rates/latest; the sibling ticket TICKET-003 (FEATURE-API-Rates.md) owns that part of the request.
+  Keep existing behavior: amount validation returns 422, a currency without an effective rate returns 404, and arithmetic uses Decimal with the specified half-even rounding.
+  Access stored rates only through the generated persistence library.
+  Verify against the ticket's programmatic acceptance: with 2097-03-03 published and 2097-03-04 requested, strict=true returns 404 and plain convert returns date 2097-03-03.
+state:        pending
+=== END MANIFEST_ROWS ===
+```

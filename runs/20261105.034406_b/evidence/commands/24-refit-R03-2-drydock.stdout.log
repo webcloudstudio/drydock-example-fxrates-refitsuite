@@ -1,0 +1,7 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Refitting: FxRates
+2026-11-17 08:46:41 EST  Calling CODEX/gpt-5.6-luna (refit)...
+  Completed CODEX/gpt-5.6-luna (refit)  rc=0
+  [conformed]       TICKET-001-Uat-Currencies-Prefix.md  20261117.134641.255Z-37ee8a01
+
+RESULT: 1 conformed, 0 skipped, 0 failed, 0 proposed, 0 revised, 0 reset, 0 blocked

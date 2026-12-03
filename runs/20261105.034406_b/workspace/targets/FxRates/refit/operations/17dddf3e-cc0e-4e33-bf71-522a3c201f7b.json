@@ -1,0 +1,44 @@
+{
+  "events": [
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "blueprint_id": "0e37d206-f4d2-4161-b481-950d8435c0b5",
+        "criterion_id": "5578720c-a28f-58fd-bcfc-a974b2e36a8c",
+        "environment_commit": "5b7ee106c1a4ced9c149f65e667ff6afaf812630",
+        "environment_sha256": "130dc8709b01aedf520c8a73a8b855513ca53eb6c87bb7834b9573c485190eac",
+        "event": "criterion",
+        "event_id": "d92fcd7e-fa63-47ac-a223-68d071c0eb48",
+        "kind": "verification",
+        "recorded_at": "2026-11-17T13:56:10.573496+00:00",
+        "revision_sha256": "f3a6dddaff7483501776aefc64f960d6779d5405db132b10c218fe57ae7ac507",
+        "schema_version": 1,
+        "source_commit": "4636d56b651e4a43f9709bb343cfb38a9466d170",
+        "specification_revision": 2,
+        "status": "VALID"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "0e37d206-f4d2-4161-b481-950d8435c0b5",
+        "event": "readiness",
+        "event_id": "17dddf3e-cc0e-4e33-bf71-522a3c201f7b:0",
+        "operation_id": "17dddf3e-cc0e-4e33-bf71-522a3c201f7b",
+        "reason": "criteria verified",
+        "revision": 2,
+        "schema_version": 1,
+        "state": "READY_TO_BUILD"
+      }
+    }
+  ],
+  "expected_head": "ae6629d6e0d36b51de22a2503d21738aee9da666",
+  "kind": "readiness",
+  "message": "Record TICKET-004-Uat-Rates-Source-DATABASE.md readiness READY_TO_BUILD",
+  "operation_id": "17dddf3e-cc0e-4e33-bf71-522a3c201f7b",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "ae6629d6e0d36b51de22a2503d21738aee9da666",
+  "writes": {}
+}

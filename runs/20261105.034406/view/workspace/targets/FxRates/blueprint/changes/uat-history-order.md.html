@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/changes/uat-history-order.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/changes/uat-history-order.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates/blueprint/changes/uat-history-order.md">Raw file</a></div></header>
+<article class="doc"><h1>History order</h1>
+<p>Change GET /history/{code}: accept an optional <code>order</code> query parameter, <code>asc</code> or <code>desc</code>. <code>desc</code> returns the same points newest first. <code>asc</code> and no parameter keep ascending order. <code>count</code>, <code>min</code>, <code>max</code> and <code>mean</code> do not depend on order.</p>
+<p>=== AC uat-history-order ===<br>Intent: History order=desc returns the same points newest first.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: for day, usd in ((&quot;2097-07-01&quot;, &quot;2&quot;), (&quot;2097-07-02&quot;, &quot;3&quot;), (&quot;2097-07-03&quot;, &quot;4&quot;)): db.rates.upsert(date=day, currency=&quot;USD&quot;, rate=usd) db.rates.upsert(date=day, currency=&quot;GBP&quot;, rate=&quot;8&quot;) client = web_client()</p>
+<p>plain = client.get(&quot;/history/USD?start=2097-07-01&amp;end=2097-07-03&quot;).json() desc = client.get(&quot;/history/USD?start=2097-07-01&amp;end=2097-07-03&amp;order=desc&quot;).json() assert desc[&quot;points&quot;] == list(reversed(plain[&quot;points&quot;])) assert {k: desc[k] for k in (&quot;count&quot;, &quot;min&quot;, &quot;max&quot;, &quot;mean&quot;)} == { k: plain[k] for k in (&quot;count&quot;, &quot;min&quot;, &quot;max&quot;, &quot;mean&quot;) } === END AC uat-history-order ===</p></article>
+</main>
+</body>
+</html>

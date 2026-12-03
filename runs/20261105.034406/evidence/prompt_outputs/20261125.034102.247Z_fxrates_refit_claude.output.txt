@@ -1,0 +1,22 @@
+````markdown
+## Change Set
+
+```sql
+ALTER TABLE rates ADD COLUMN source TEXT NOT NULL DEFAULT 'ECB';
+```
+
+## Programmatic Acceptance
+
+=== AC rates-source-default ===
+Intent: A newly stored rate reads back the default ECB source.
+Requires: python-package=pytest; scope=test
+
+from persistence.testing import db_session
+
+with db_session() as db:
+    db.rates.upsert(date="2099-01-02", currency="ZZZ", rate="0.943")
+    row = db.rates.get(date="2099-01-02", currency="ZZZ")
+    assert row is not None
+    assert row.source == "ECB"
+=== END AC rates-source-default ===
+````

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-3.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-3.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-3.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 3 · Service (block-3)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-24</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 13038</li><li>execution id: 20261125.034311.133Z-56068eb9</li></ul>
+<h2>Stories built</h2>
+<ul><li>Convert amounts between currencies with exact decimal arithmetic. (api-convert) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>FEATURE-API-Convert.md#bf1d093a-f3dc-5818-a715-63848d5cd800: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#bf1d093a-f3dc-5818-a715-63848d5cd800: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#bf1d093a-f3dc-5818-a715-63848d5cd800: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#7afe4016-47cd-5f01-8cb9-62f45e8fe3f3: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#7afe4016-47cd-5f01-8cb9-62f45e8fe3f3: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#b82e4d6f-e7ca-5fc2-944b-c2370245bcfb: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#b82e4d6f-e7ca-5fc2-944b-c2370245bcfb: python-package=httpx2; scope=test; authorization=existing Target environment</li></ul>
+<h2>Reusable compacts</h2>
+<ul><li>FEATURE-API-Convert_compact.md</li></ul>
+<h2>Stories already verified</h2>
+<ul><li>Validate complete ECB CSV files and atomically replace stored rates. (ecb-loader)</li><li>List currencies represented by stored rates. (api-currencies)</li><li>Serve health and database statistics routes. (api-foundation)</li><li>Return rates for an effective publication date or the latest publication. (api-rates)</li><li>Return bounded currency history and exact summary statistics. (api-history)</li><li>Initialize the selected database through the persistence initializer. (init-command)</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 1490)</li><li>compass: COMPASS.md (SP 1163)</li><li>implements: FEATURE-API-Convert.md (SP 3057)</li><li>context: ARCHITECTURE_compact.md (SP 271)</li><li>context: DATABASE_compact.md (SP 304)</li><li>stack: common_compact.md (SP 1653)</li><li>stack: fastapi_compact.md (SP 1122)</li><li>stack: sqlite_compact.md (SP 3835)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>.drydock-tests/.gitignore</li><li>app_server/main.py</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>tests/test_api_convert.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>GREEN (prepassed): bf1d093a-f3dc-5818-a715-63848d5cd800 (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Conversion returns the effective date, echoes the supplied amount, and computes the cross-rate and result from stored Decimal rates with the specified rounding. return code: 0</p>
+<ul><li>GREEN (prepassed): 5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Conversion rejects a missing required amount and malformed amount with 422, and an unavailable currency with 404. return code: 0</p>
+<ul><li>RED: 7afe4016-47cd-5f01-8cb9-62f45e8fe3f3 (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Convert accepts lower-case codes and echoes them in upper case. return code: 1 stderr: --- drydock: values at failure --- lower = {&#x27;detail&#x27;: &#x27;currency rate not found&#x27;} upper = {&#x27;date&#x27;: &#x27;2097-07-02&#x27;, &#x27;from&#x27;: &#x27;USD&#x27;, &#x27;to&#x27;: &#x27;GBP&#x27;, &#x27;amount&#x27;: &#x27;1&#x27;, &#x27;rate&#x27;: &#x27;2.666667&#x27;, &#x27;result&#x27;: &#x27;2.67&#x27;} --- drydock: end values --- Traceback (most recent call last): File &quot;7afe4016-47cd-5f01-8cb9-62f45e8fe3f3.py&quot;, line 12, in &lt;module&gt; assert lower == upper ^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>GREEN (prepassed): b82e4d6f-e7ca-5fc2-944b-c2370245bcfb (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Strict convert refuses a date without its own publication; plain convert falls back. return code: 0</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: bf1d093a-f3dc-5818-a715-63848d5cd800 (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Conversion returns the effective date, echoes the supplied amount, and computes the cross-rate and result from stored Decimal rates with the specified rounding. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/dc9238b2-1cc7-47f9-b7ed-30f767427941/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Conversion rejects a missing required amount and malformed amount with 422, and an unavailable currency with 404. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/dc9238b2-1cc7-47f9-b7ed-30f767427941/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 7afe4016-47cd-5f01-8cb9-62f45e8fe3f3 (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Convert accepts lower-case codes and echoes them in upper case. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/dc9238b2-1cc7-47f9-b7ed-30f767427941/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: b82e4d6f-e7ca-5fc2-944b-c2370245bcfb (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Strict convert refuses a date without its own publication; plain convert falls back. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/dc9238b2-1cc7-47f9-b7ed-30f767427941/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>I&#x27;ll start by inspecting the build directory and its current state.The convert route already exists with strict handling. The uat lowercase rule in the spec looks unimplemented, since codes aren&#x27;t uppercased. Before changing anything, I&#x27;ll run the suite to see the current state.All 92 existing tests pass. Next I&#x27;ll check whether the lowercase-code behavior from the spec is covered, and whether the current code handles it.Nothing covers lowercase codes, and the code doesn&#x27;t uppercase them, so <code>from=usd&amp;to=gbp</code> would 404. I&#x27;ll add tests for the spec&#x27;s case rule and conversion boundaries first, confirm the lowercase one fails, then fix it.Both case tests fail as expected, and the other six already pass. I&#x27;ll fix the route by normalizing both codes to upper case before lookup and echo.&lt;reusable-compact filename=&quot;FEATURE-API-Convert.md&quot;&gt; GET /convert?from=&amp;to=&amp;amount=&amp;date=&amp;strict=</p>
+<ul><li>from, to: currency codes, any letter case; echoed upper-case. EUR has implicit rate 1.</li><li>amount: required, matches [0-9]+(\.[0-9]+)?; echoed unchanged. Missing/malformed -&gt; 422.</li><li>date: optional; uses latest publication on or before it (no date = latest). Malformed date -&gt; 422.</li><li>strict=true (TICKET-002): with a date, a date with no own publication -&gt; 404; ignored without date. Only the literal &quot;true&quot; enables it.</li><li>Unknown currency without effective rate -&gt; 404.</li><li>200 body: {date, from, to, amount, rate, result}; rate = target/source rounded half-even to 6 dp as string; result = amount*target/source from unrounded Decimal rates, half-even to 2 dp as string.</li><li>All arithmetic in Decimal; access data only via db.rates.list through persistence.</li></ul>
+<p>&lt;/reusable-compact&gt;</p>
+<p>Build block 3 (<code>api-convert</code>) is done. The convert route already had the date fallback and strict handling, but it didn&#x27;t handle the lowercase-code rule.</p>
+<p><strong>What I changed</strong></p>
+<ul><li><code>app_server/main.py</code>: <code>/convert</code> now upper-cases <code>from</code> and <code>to</code> before lookup, so <code>from=usd&amp;to=gbp</code> is treated the same as <code>USD</code>/<code>GBP</code> and echoes upper-case codes.</li><li><code>tests/test_api_convert.py</code> (new): 8 tests covering lowercase/mixed-case codes, the implicit EUR base, unrounded-source half-even rounding, amount echo (<code>007.50</code>), missing and malformed amounts (422), an unavailable currency (404), and a malformed date (422).</li></ul>
+<p><strong>Verification</strong></p>
+<ul><li>Before the fix, the two case tests failed (<code>404 == 200</code>, and a missing <code>from</code> key). The other six already passed.</li><li>After the fix, <code>.venv/bin/python -m pytest -q</code> reports 100 passed (92 existing + 8 new).</li><li><code>sh bin/test.sh</code> ran 100 passed. I did not check its exit status separately; the pipe I used hid it.</li><li>The TICKET-002 strict-date tests in <code>tests/test_strict_dates.py</code> pass, and the <code>api-convert</code> acceptance criteria in the spec are covered by existing tests that pass.</li><li>I did not run <code>sources/run.sh</code>; it is the terminal story and wasn&#x27;t part of this block.</li></ul>
+<p><strong>Choices I made</strong></p>
+<ul><li>I normalized codes with <code>.upper()</code> only. Invalid code shapes such as <code>US1</code> still get a 404, since the spec does not define a separate 422 for them.</li></ul>
+<p>Changes are uncommitted in the working tree, per the build rules.</p>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>app_server/main.py</li><li>tests/test_api_convert.py</li></ul>
+<p>SUMMARY: Added upper-casing of currency codes in GET /convert so lowercase and mixed-case codes resolve and echo in upper case, per the FEATURE-API-Convert currency-case rule. Added tests/test_api_convert.py covering case handling, exact decimal rounding, amount echo, and 422/404 error paths. The full pytest suite passes (100 tests). Existing strict-date (TICKET-002) behavior is unchanged and its tests pass.</p>
+<p>BLOCKERS:</p>
+<ul><li>None.</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+error: build failed for FxRates: 2 step(s)
+  Run Failed - Next Steps
+  Target   FxRates
+  Failed   feature-api-health-stats-refit-003 — closed/failed: programmatic acceptance failed: 67425c71-339c-5632-8f41-69241ee6a51e
+  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/workspace drydock diagnose FxRates --no-apply

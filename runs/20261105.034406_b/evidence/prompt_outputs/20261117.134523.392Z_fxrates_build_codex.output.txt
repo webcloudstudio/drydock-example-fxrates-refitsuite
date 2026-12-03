@@ -1,0 +1,22 @@
+Implemented read-only `fxrates validate <csv>` with shared full-file validation and no database access.
+
+Tests:
+
+- `pytest -q` — 47 passed
+- `sh sources/run.sh` — 35 passed
+- `sources/` unchanged
+
+Restart required — run the start script or equivalent.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- cli/commands.py
+- services/ecb_loader.py
+- tests/test_validate_command.py
+
+SUMMARY:
+Added validation command, pure ECB CSV parsing, error handling, counts, and regression tests.
+
+BLOCKERS:
+- None

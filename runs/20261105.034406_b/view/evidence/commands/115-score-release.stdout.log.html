@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/115-score-release.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/115-score-release.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/115-score-release.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-11-17 09:01:18 EST  Calling CODEX/gpt-5.6-luna (score release)...
+  Completed CODEX/gpt-5.6-luna (score release)  rc=0
+
+FxRates: PASSED — 10 of 10
+
+  st-001  MET       [&quot;sh&quot;, &quot;sources/run.sh&quot;] exited 0; sources/run.sh exited 0; PASS: 35 passed, 0 failed
+  st-002  MET       bin/test.sh invokes pytest and exits via set -e; bin/test.sh passed 59 tests
+  st-003  MET       services/ecb_loader.py validates the complete file before persistence; probe: invalid load returned 3 with no partial row
+  st-004  MET       probe: GET /health returned 200 with {&quot;status&quot;:&quot;ok&quot;}
+  st-005  MET       app_server/main.py resolves the latest date on or before the request; probe: later request fell back; pre-publication request returned 404
+  st-006  MET       sources/run.sh: PASS H9-H12; sources/run.sh: PASS H17-H21; app_server/main.py uses Decimal and ROUND_HALF_EVEN
+  st-007  MET       sources/run.sh: PASS H13-H16 and H21; probe: malformed amount returned 422 and unknown currency returned 404
+  st-008  MET       app_server/main.py and services/ecb_loader.py import persistence.open_database; schema.sql: rates.rate is TEXT; No direct database-driver access exists outside persistence
+  st-009  MET       [&quot;unshare&quot;, &quot;-rn&quot;, &quot;sh&quot;, &quot;bin/test.sh&quot;] exited 0; unshare -rn sh bin/test.sh exited 0; 59 passed in 0.86s
+  st-010  MET       tests/test_fetch_load_commands.py patches download_archive for success; tests/test_fetch_load_commands.py patches download_archive to raise OSError and asserts exit 1
+  reported: Build directory has uncommitted changes
+
+Scorecard: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/workspace/targets/FxRates/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/workspace/targets/FxRates/evidence/score-release.json
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

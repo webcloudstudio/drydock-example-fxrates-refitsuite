@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_validate_command.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_validate_command.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_validate_command.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Read-only ``fxrates validate`` behavior: same rules as load, no database access.&quot;&quot;&quot;
+
+import csv
+import io
+
+import pytest
+
+from cli.testing import cli_runner
+from persistence.testing import committed_session
+
+
+def _rows(text: str) -&gt; list[list[str]]:
+    return list(csv.reader(io.StringIO(text)))
+
+
+def test_validate_reports_load_counts_for_valid_file(tmp_path):
+    path = tmp_path / &quot;ok.csv&quot;
+    path.write_text(&quot;Date,USD,JPY\n2025-01-02,2,150\n2025-01-03,4,160\n2025-01-06,6,180\n&quot;, encoding=&quot;utf-8&quot;)
+    code, out, err = cli_runner(&quot;validate&quot;, str(path))
+    assert code == 0
+    assert _rows(out) == [[&quot;dates&quot;, &quot;rates&quot;], [&quot;3&quot;, &quot;6&quot;]]
+    assert err == &quot;&quot;
+
+
+def test_validate_counts_match_load_for_source_fixture():
+    code, out, _ = cli_runner(&quot;validate&quot;, &quot;sources/eurofxref-hist_2025-01.csv&quot;)
+    assert code == 0
+    assert _rows(out) == [[&quot;dates&quot;, &quot;rates&quot;], [&quot;22&quot;, &quot;176&quot;]]
+
+
+def test_validate_skips_na_cells_and_does_not_count_their_dates(tmp_path):
+    path = tmp_path / &quot;na.csv&quot;
+    path.write_text(&quot;Date,ZZZ,YYY,\n2099-01-05,N/A,1.2500,\n2099-01-06,N/A,N/A,\n&quot;, encoding=&quot;utf-8&quot;)
+    code, out, _ = cli_runner(&quot;validate&quot;, str(path))
+    assert code == 0
+    assert _rows(out) == [[&quot;dates&quot;, &quot;rates&quot;], [&quot;1&quot;, &quot;1&quot;]]
+
+
+def test_validate_rejects_invalid_later_row_with_physical_row_number(tmp_path):
+    path = tmp_path / &quot;bad.csv&quot;
+    path.write_text(&quot;Date,USD,JPY\n2025-01-02,2,150\n2025-01-03,0,160\n&quot;, encoding=&quot;utf-8&quot;)
+    code, out, err = cli_runner(&quot;validate&quot;, str(path))
+    assert code == 3
+    assert out == &quot;&quot;
+    assert &quot;3&quot; in err
+    assert err.count(&quot;\n&quot;) == 1
+
+
+@pytest.mark.parametrize(&quot;content&quot;, [
+    &quot;Date,ZZZ\n2099-02-30,1\n&quot;,
+    &quot;Date,ZZZ\n2099-01-01,-1\n&quot;,
+    &quot;Date,ZZZ\n2099-01-01,0\n&quot;,
+    &quot;Date,ZZZ\n2099-01-01\n&quot;,
+    &quot;Date,ZZZ\n2099-01-01,1x\n&quot;,
+])
+def test_validate_rejects_invalid_rows_with_exit_3(tmp_path, content):
+    path = tmp_path / &quot;invalid.csv&quot;
+    path.write_text(content, encoding=&quot;utf-8&quot;)
+    code, out, err = cli_runner(&quot;validate&quot;, str(path))
+    assert code == 3
+    assert out == &quot;&quot;
+    assert err.count(&quot;\n&quot;) == 1
+
+
+def test_validate_rejects_source_fixture_with_bad_rate():
+    code, out, _ = cli_runner(&quot;validate&quot;, &quot;sources/eurofxref-hist_bad.csv&quot;)
+    assert code == 3
+    assert out == &quot;&quot;
+
+
+def test_validate_missing_file_exits_1_with_empty_stdout(tmp_path):
+    code, out, err = cli_runner(&quot;validate&quot;, str(tmp_path / &quot;missing.csv&quot;))
+    assert code == 1
+    assert out == &quot;&quot;
+    assert err.count(&quot;\n&quot;) == 1
+
+
+def test_validate_without_argument_exits_2():
+    code, out, _ = cli_runner(&quot;validate&quot;)
+    assert code == 2
+    assert out == &quot;&quot;
+
+
+def test_validate_with_extra_argument_exits_2(tmp_path):
+    path = tmp_path / &quot;ok.csv&quot;
+    path.write_text(&quot;Date,ZZZ\n2099-01-01,1\n&quot;, encoding=&quot;utf-8&quot;)
+    code, out, _ = cli_runner(&quot;validate&quot;, str(path), str(path))
+    assert code == 2
+    assert out == &quot;&quot;
+
+
+def test_validate_never_creates_configured_database(tmp_path, monkeypatch):
+    store = tmp_path / &quot;never-created.db&quot;
+    monkeypatch.delenv(&quot;DATABASE_URL&quot;, raising=False)
+    monkeypatch.setenv(&quot;DATABASE_PATH&quot;, str(store))
+    ok = tmp_path / &quot;ok.csv&quot;
+    ok.write_text(&quot;Date,ZZZ\n2099-01-01,1\n&quot;, encoding=&quot;utf-8&quot;)
+    bad = tmp_path / &quot;bad.csv&quot;
+    bad.write_text(&quot;Date,ZZZ\n2099-01-01,0\n&quot;, encoding=&quot;utf-8&quot;)
+    assert cli_runner(&quot;validate&quot;, str(ok))[0] == 0
+    assert cli_runner(&quot;validate&quot;, str(bad))[0] == 3
+    assert cli_runner(&quot;validate&quot;, str(tmp_path / &quot;missing.csv&quot;))[0] == 1
+    assert not store.exists()
+
+
+def test_validate_stores_no_rows_even_when_valid(tmp_path):
+    path = tmp_path / &quot;ok.csv&quot;
+    path.write_text(&quot;Date,ZZZ\n2099-03-01,1.5\n&quot;, encoding=&quot;utf-8&quot;)
+    assert cli_runner(&quot;validate&quot;, str(path))[0] == 0
+    with committed_session() as db:
+        assert db.rates.get(date=&quot;2099-03-01&quot;, currency=&quot;ZZZ&quot;) is None
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+
+SUMMARY:
+Added strict date handling for `/rates/{date}` and `/convert`, with regression coverage. Tests passed: 52 project tests and 35/35 conformance checks.
+
+Restart required — run the start script or equivalent.
+
+BLOCKERS:
+- None

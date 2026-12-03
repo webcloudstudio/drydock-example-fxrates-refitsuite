@@ -1,0 +1,33 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: feature-ecb-load-command-refit-001
+git: baseline FxRates 0f0187425a6e
+
+BLOCK block-7  name="Block 7 · Service"  calls_max=7
+  story=feature-ecb-load-command-refit-001  "Read-only CSV validator"
+
+  [call 1/7]  kind=initial  llm=codex/gpt-5.6-luna
+git: block-7 | FEATURE-ECB-Load-Command_refit_001.md | call=1 | app=18d9ffd5d17b target=7f6b03316766
+    result=ok  rc=0  execution=20261117.134523.392Z-d769ff22
+    status  8/8 checks passed
+      story=feature-ecb-load-command-refit-001  8/8 checks passed
+        check=7f32d4e4-52c3-5f60-8fc7-398c4e55b246  PASS
+        check=848378e1-5f81-5dcc-9c2b-a268d8152c28  PASS
+        check=bba898f7-2f95-54e6-bd73-859303c99400  PASS
+        check=9f4efd98-3d85-56a5-b333-4a410145f105  PASS
+        check=1150f2f2-df7e-5230-aa43-dd4c30fdfe5e  PASS
+        check=683131e1-0f44-580b-834d-dafef2e91913  PASS
+        check=d528777c-059c-5e9c-87ff-aa401c2376cc  PASS
+        check=0f2c648e-3246-5694-8a09-59b5bc5a4195  PASS
+git: block-7 | FEATURE-ECB-Load-Command_refit_001.md | call=1 | app=unchanged target=640dec4ccbaf
+
+  DONE  story=feature-ecb-load-command-refit-001  state=closed/implemented  execution=20261117.134523.392Z-d769ff22  elapsed=1m13s
+git: block-7 | FEATURE-ECB-Load-Command_refit_001.md | step_completed | app=unchanged target=b38847b15e99
+git: build complete FxRates 11eabfe30a1c
+cleanup: removed 1 candidate
+
+result: 1 built, 0 failed, 0 unchanged
+elapsed: 1 minute 13 seconds
+time: agent 1m11s (1 calls) · checks 2s (2 runs, 16 checks) · other 1s
+Target - committed project workspace git store

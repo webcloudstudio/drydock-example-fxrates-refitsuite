@@ -1,0 +1,10 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Refitting: FxRates
+2026-11-17 08:47:56 EST  Calling CODEX/gpt-5.6-luna (refit)...
+  Completed CODEX/gpt-5.6-luna (refit)  rc=0
+2026-11-17 08:48:04 EST  Calling CODEX/gpt-5.6-luna (refit)...
+  Completed CODEX/gpt-5.6-luna (refit)  rc=0
+  [conformed]       TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md  20261117.134756.030Z-8bbdfc78
+  [conformed]       TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md  20261117.134804.497Z-8ae81274
+
+RESULT: 2 conformed, 0 skipped, 0 failed, 0 proposed, 0 revised, 0 reset, 0 blocked

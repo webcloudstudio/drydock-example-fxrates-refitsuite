@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261125.033513.107Z_fxrates_build_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261125.033513.107Z_fxrates_build_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261125.033513.107Z_fxrates_build_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>The `/currencies` route is in `app_server/main.py`, and `db.rates.list()` has no currency filter, so I&#x27;ll apply the prefix filter on the rows the generated query returns.Next, I&#x27;ll add tests beside the existing service tests for the prefix behaviour, using the TestClient and reading the JSON back.The full suite passes (67 tests, including the 4 new ones). I&#x27;ll check that only the intended files changed.RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_currencies_prefix.py
+
+SUMMARY:
+- `GET /currencies` now takes an optional `prefix` query parameter. When it is supplied, the response keeps only currency codes that start with it, still sorted ascending. Without it the response is unchanged, and `base` is always `EUR`.
+- Rows still come only from the generated `db.rates.list()` call. The prefix is applied to those results in Python, because the generated list operation has no currency filter.
+- Prefix matching is case-sensitive, and an empty prefix behaves like no filter. I chose both because the ticket does not say otherwise and ISO codes are uppercase.
+- Added `tests/test_currencies_prefix.py` with four tests: the ticket&#x27;s `QQ` case (`[&quot;QQA&quot;, &quot;QQB&quot;]`), a prefix with no match returning an empty list, the unfiltered list containing all seeded codes in sorted order, and case sensitivity. Each test reads back the JSON body.
+- Checks run: `sh bin/test.sh` → `67 passed in 1.67s`. This includes the existing `currencies-endpoint` and `currencies-empty-store` behaviour. I did not run `sources/run.sh`; the ticket&#x27;s acceptance block was not run as a separate file, but its assertions are covered by the first and third new tests.
+
+BLOCKERS:
+- None.</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+=== MANIFEST_ROWS ===
+## story 1: Strict dates for rates
+id:           ticket-003-strict-dates-rates
+summary:      Add strict date handling to GET /rates/{date}.
+implements:   changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md
+context:      FEATURE-API-Rates.md, ARCHITECTURE.md, DATABASE.md
+depends:
+instructions: |
+  Add an optional strict=true query parameter to GET /rates/{date}. When strict=true, return 404 if the requested date has no publication of its own; return the requested publication normally when one exists. Without strict, preserve existing fallback behavior to the latest publication on or before the requested date. Preserve existing 422 handling for malformed dates, 404 handling when no earlier publication exists, response fields, EUR base, and stored rate text. Ensure /rates/latest behavior remains unchanged and ignores strict. Add or update tests covering strict rejection, strict exact-date success, and non-strict fallback.
+state:        pending
+=== END MANIFEST_ROWS ===

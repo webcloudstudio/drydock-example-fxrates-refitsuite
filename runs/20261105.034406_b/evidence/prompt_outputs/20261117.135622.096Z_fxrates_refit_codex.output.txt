@@ -1,0 +1,17 @@
+=== MANIFEST_ROWS ===
+## story 1: Include Rate Sources in API Responses
+id:           ticket-005-record-rate-source-api
+summary:      Add optional source metadata to rates API responses.
+implements:   changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md
+context:      FEATURE-API-Rates.md, ARCHITECTURE.md
+depends:
+instructions: |
+  Update GET /rates/{date} and GET /rates/latest to accept the optional
+  include=source query parameter. When requested, add a sources object mapping
+  every returned currency code to its stored source. Preserve existing response
+  shapes when include=source is omitted. Ensure rates loaded through the API
+  expose source values supplied by the persistence layer, with existing and
+  loaded rates expected to resolve to "ECB". Preserve all existing date
+  resolution, latest-route, error, base-currency, and rate-text behavior.
+state:        pending
+=== END MANIFEST_ROWS ===

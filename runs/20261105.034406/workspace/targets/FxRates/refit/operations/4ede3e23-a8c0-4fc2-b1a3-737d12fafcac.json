@@ -1,0 +1,58 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "30684e7a-c71f-49e1-b46a-3bef35181bda",
+        "core_id": "279bb521-d2f0-4273-841f-0f4bedaeffcf",
+        "criteria": [
+          {
+            "criterion_id": "1c30e5aa-f3ff-55ca-84b1-fa142892e74e",
+            "local_id": "rates-source-default",
+            "revision_sha256": "f3a6dddaff7483501776aefc64f960d6779d5405db132b10c218fe57ae7ac507"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "4ede3e23-a8c0-4fc2-b1a3-737d12fafcac:0",
+        "operation_id": "4ede3e23-a8c0-4fc2-b1a3-737d12fafcac",
+        "parent_revision": 1,
+        "pure_integration": false,
+        "request_id": "37e23c85-3be5-418d-a03e-3d40c66a7a8a",
+        "revision": 2,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/changes/TICKET-004-Uat-Rates-Source-DATABASE.md",
+        "source_sha256": "f61b6d282f42187048cfc39ef3a3f5afc4423ea3d601f778e47e25c2c58447f2"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "30684e7a-c71f-49e1-b46a-3bef35181bda",
+        "event": "readiness",
+        "event_id": "4ede3e23-a8c0-4fc2-b1a3-737d12fafcac:1",
+        "operation_id": "4ede3e23-a8c0-4fc2-b1a3-737d12fafcac",
+        "reason": "revision awaiting verification",
+        "revision": 2,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    }
+  ],
+  "expected_head": "6e466558199491277357c03e34cf27e6d10c9e6b",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "4ede3e23-a8c0-4fc2-b1a3-737d12fafcac",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "eef564e48bc71653f3d80b62605909bc5e4ccb68",
+  "writes": {
+    "blueprint/changes/TICKET-004-Uat-Rates-Source-DATABASE.md": {
+      "post_sha256": "d847f54aab27f26842a26410d8ecf14d81f3af33a94661ff9a225b2710009479",
+      "pre_sha256": "d847f54aab27f26842a26410d8ecf14d81f3af33a94661ff9a225b2710009479"
+    }
+  }
+}

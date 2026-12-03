@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261125.033503.425Z_fxrates_refit_claude.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261125.033503.425Z_fxrates_refit_claude.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261125.033503.425Z_fxrates_refit_claude.prompt.md">Raw file</a></div></header>
+<article class="doc"><h1>System Instructions</h1>
+<p>This prompt is divided into three sections:</p>
+<ol><li><strong>System Instructions</strong> (this section) — structural orientation only. Do not treat this</li></ol>
+<p>section as task input.</p>
+<ol><li><strong>Input Context</strong> — begins with the heading <code># Input Context</code>. All blocks are wrapped in</li></ol>
+<p><code>&lt;pblock&gt;</code> tags. Two block types:</p>
+<ul><li>File blocks: <code>&lt;pblock filename=&quot;&lt;name&gt;&quot; role=&quot;&lt;role&gt;&quot; guidance=&quot;...&quot;&gt;</code> — optional</li></ul>
+<p><code>guidance</code> attribute carries context-specific instructions; content is in a fenced block.</p>
+<ul><li>Metadata/section blocks: <code>&lt;pblock label=&quot;&lt;label&gt;&quot; kind=&quot;&lt;kind&gt;&quot;&gt;</code> — job parameters,</li></ul>
+<p>rules, instructions, or group headers.</p>
+<ol><li><strong>Agent Task</strong> — begins with the heading <code># Agent Task</code>. Defines your persona, constraints,</li></ol>
+<p>and required outputs. Read all input context before acting on this section.</p>
+<h1>Input Context</h1>
+<p>&lt;pblock label=&quot;Refit job&quot; kind=&quot;job&quot;&gt;</p>
+<h2>Refit job</h2>
+<ul><li>TICKET_PATH: changes/TICKET-001-Uat-Currencies-Prefix.md</li><li>DATE: 2026-11-24</li><li>AMENDS: FEATURE-API-Currencies.md</li><li>DEPENDS_ON: FEATURE-API-Currencies.md, ARCHITECTURE.md, DATABASE.md</li><li>SCOPE: amending</li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;changes/TICKET-001-Uat-Currencies-Prefix.md&quot; role=&quot;change ticket&quot;&gt;</p>
+<pre><code>---
+drydock_id: TICKET-001
+drydock_subject: Filter currencies by prefix
+drydock_description: # Filter currencies by prefix Change GET /currencies: accept an optional `prefix` query parameter. When it is supplied, return only the currencies whose code starts with that prefix, still ascending. Without it the response is unchanged. `b
+drydock_create_dtm: 2026-11-25T03:35:03.308379+00:00
+drydock_source_dtm: 2026-11-25T03:35:03.308379+00:00
+drydock_source: ticket-file
+drydock_source_ref: uat-currencies-prefix.md#ecf3fbc0d4e3
+drydock_amends: FEATURE-API-Currencies.md
+drydock_kind: blueprint
+drydock_operation: change
+drydock_status: pending
+drydock_blueprint_id: fd48a0c5-7685-45bf-b243-15803ed0ddc4
+drydock_core_id: 377b9beb-0a65-405d-86c7-8cdc50bff783
+drydock_request_id: c6a2bcdc-ee77-48e0-bf5b-297b2f3d43e9
+---
+
+## Change
+
+# Filter currencies by prefix Change GET /currencies: accept an optional `prefix` query parameter. When it is supplied, return only the currencies whose code starts with that prefix, still ascending. Without it the response is unchanged. `b
+
+## Contract Delta
+
+To be established from the source ticket and the amended Blueprint.
+
+## Source Evidence
+
+# Filter currencies by prefix
+
+Change GET /currencies: accept an optional `prefix` query parameter. When it is
+supplied, return only the currencies whose code starts with that prefix, still ascending. Without
+it the response is unchanged. `base` is always `EUR`.
+
+=== AC uat-currencies-prefix ===
+Intent: The prefix query parameter filters the currency list; without it the list is unchanged.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+with db_session() as db:
+    for currency in (&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;):
+        db.rates.upsert(date=&quot;2096-01-02&quot;, currency=currency, rate=&quot;2&quot;)
+client = web_client()
+body = client.get(&quot;/currencies?prefix=QQ&quot;).json()
+assert body[&quot;base&quot;] == &quot;EUR&quot;
+assert body[&quot;currencies&quot;] == [&quot;QQA&quot;, &quot;QQB&quot;]
+everything = client.get(&quot;/currencies&quot;).json()[&quot;currencies&quot;]
+assert {&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;} &lt;= set(everything)
+assert everything == sorted(everything)
+=== END AC uat-currencies-prefix ===
+
+## Acceptance Conditions
+
+To be established during refit matching.
+
+## Impact
+
+Owner: FEATURE-API-Currencies.md</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;FEATURE-API-Currencies.md&quot; role=&quot;parent spec&quot; guidance=&quot;Feature Specification&quot;&gt;</p>
+<pre><code>---
+drydock_blueprint_id: 377b9beb-0a65-405d-86c7-8cdc50bff783
+drydock_core_id: 377b9beb-0a65-405d-86c7-8cdc50bff783
+---
+# FEATURE: API Currencies
+
+| Field | Value |
+|-------|-------|
+| Version | 20261105 V1 |
+| Description | Lists currencies represented by stored rates. |
+| Depends On | ARCHITECTURE.md, DATABASE.md |
+| Provides | GET /currencies |
+| Consumes | app_server.create_app, rates.list |
+
+## Purpose
+
+List currencies with at least one stored rate, sorted by currency code, and identify EUR as the base currency.
+
+## Behavior
+
+- `GET /currencies` returns status 200.
+- The response includes base `EUR` and the ascending set of currencies present in stored rates.
+- EUR is not added to the available-currency list unless it has a stored rate.
+
+## Programmatic Acceptance
+
+=== AC currencies-endpoint ===
+Intent: The currencies route is reachable and returns the base currency alongside the sorted currencies represented in the store.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+stored = [
+    (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;0.943&quot;),
+    (&quot;2099-01-02&quot;, &quot;YYY&quot;, &quot;1.5&quot;),
+    (&quot;2099-01-03&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;),
+]
+with db_session() as db:
+    for date, currency, rate in stored:
+        db.rates.upsert(date=date, currency=currency, rate=rate)
+
+client = web_client()
+response = client.get(&quot;/currencies&quot;)
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;base&quot;] == &quot;EUR&quot;
+assert body[&quot;currencies&quot;] == sorted({currency for date, currency, rate in stored})
+=== END AC currencies-endpoint ===
+
+=== AC currencies-empty-store ===
+Intent: An empty rates store produces an empty currency list while retaining EUR as the base.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+
+client = web_client()
+response = client.get(&quot;/currencies&quot;)
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;base&quot;] == &quot;EUR&quot;
+assert body[&quot;currencies&quot;] == []
+=== END AC currencies-empty-store ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Include only currencies with at least one stored rate.
+- Sort currency codes in ascending order and use EUR as the base.
+- Do not access the database outside the generated persistence library.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<h1>Agent Task</h1>
+<p>You are a Drydock Scrum Master planning a verified change ticket into the build.</p>
+<h2>Your task</h2>
+<p>You receive a change ticket and its parent Blueprint spec. The ticket is final: it was written and its acceptance criteria verified before this step, and Drydock keeps it exactly as it is. Emit the Manifest story rows that build it. Do not rewrite, reformat or restate the ticket.</p>
+<hr>
+<h2>Output contract</h2>
+<p>Emit exactly one artifact block and nothing else. No preamble. No explanation. No commentary outside the block.</p>
+<pre><code>=== MANIFEST_ROWS ===
+{manifest story blocks}
+=== END MANIFEST_ROWS ===</code></pre>
+<p>Plan from the ticket, the parent spec and the job block alone. Nothing else is required: when a dependency&#x27;s story id is unknown, list the parent spec in <code>context:</code> and leave <code>depends:</code> empty. A missing contract file, Manifest, story id or section heading is never a reason to refuse.</p>
+<p>Refuse only when the ticket cannot be built as written, because it contradicts its parent spec or itself. Then emit, instead of the rows:</p>
+<pre><code>=== REFIT_ERROR.txt ===
+Error type: {conflict|insufficient-specification}
+Reason:
+- {specific contradiction, quoting the ticket and the parent spec}
+Required action:
+- {what the Commander must change in the ticket}
+=== END REFIT_ERROR.txt ===</code></pre>
+<hr>
+<h3>DATABASE change set</h3>
+<p>When <code>AMENDS</code> is <code>DATABASE.md</code> and the ticket carries <code>## Change Set</code>, the change set was written and verified before this step: its SQL, its derived <code>## Contract Changes</code> and its <code>## Programmatic Acceptance</code> are final, and Drydock applies them at build. Do not restate, alter or extend them. Emit the Manifest rows as for any other ticket.</p>
+<hr>
+<h2>Manifest rows</h2>
+<p>For each deliverable in the ticket, emit one story block. Use the <code>DEPENDS_ON</code> value from the job block as the basis for the <code>depends:</code> field — map filenames to the manifest ids of the stories that implement those files. When in doubt, list the parent spec filename in <code>context:</code> and leave <code>depends:</code> empty.</p>
+<pre><code>## story 1: {Name}
+id:           ticket-{NNN}-{slug}
+summary:      One-line description.
+implements:   {TICKET_PATH}
+context:      {AMENDS}, ARCHITECTURE.md
+depends:      {parent story ids from DEPENDS_ON, if known}
+instructions: |
+  {Specific build instructions derived from the ticket body and acceptance criteria.}
+state:        pending</code></pre>
+<p>Rules (complete as stated here):</p>
+<ul><li>If the job block supplies <code>STORY_IDS</code>, emit exactly those ids — one story block per id, in the order given — and invent no others. A ticket authored by <code>drydock refit --sources</code> already owns named stories in the Manifest; emitting different ids would append duplicates of work that already exists instead of updating it.</li><li><code>id</code> must be a stable lowercase slug unique within the manifest.</li><li><code>implements</code> always references the change ticket path, not the parent spec.</li><li><code>state</code> is always <code>pending</code>.</li><li>Do not emit <code>type</code>, <code>kind</code>, <code>phase</code>, <code>block</code>, <code>stack_mode</code>, <code>size</code>, <code>budget</code> or <code>acceptance</code>. Drydock computes the schedule.</li><li>Do not emit <code>ac</code> blocks. Acceptance Criteria remain in the ticket.</li><li>Derive <code>instructions:</code> from the ticket body and its acceptance criteria; the ticket itself is not changed.</li></ul></article>
+</main>
+</body>
+</html>

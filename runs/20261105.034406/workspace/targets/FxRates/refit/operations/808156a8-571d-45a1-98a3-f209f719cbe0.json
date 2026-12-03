@@ -1,0 +1,134 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "30684e7a-c71f-49e1-b46a-3bef35181bda",
+        "core_id": "279bb521-d2f0-4273-841f-0f4bedaeffcf",
+        "criteria": [],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "808156a8-571d-45a1-98a3-f209f719cbe0:0",
+        "operation_id": "808156a8-571d-45a1-98a3-f209f719cbe0",
+        "parent_revision": null,
+        "request_id": "37e23c85-3be5-418d-a03e-3d40c66a7a8a",
+        "revision": 1,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/changes/TICKET-004-Uat-Rates-Source-DATABASE.md",
+        "source_sha256": "3fd000d79dc8fd185837af5cd60d98e9cbf95a5b9da03a2d33f605e221f55cae"
+      }
+    },
+    {
+      "file": "requests.jsonl",
+      "record": {
+        "core_id": "279bb521-d2f0-4273-841f-0f4bedaeffcf",
+        "event": "request",
+        "event_id": "808156a8-571d-45a1-98a3-f209f719cbe0:1",
+        "operation_id": "808156a8-571d-45a1-98a3-f209f719cbe0",
+        "ordinal": 1,
+        "payload_sha256": "a843cba3c474940113e7603efe1fdd0749e356de3842c758cd9f68df53fea7ca",
+        "received_at": "2026-11-25T03:41:02.180899+00:00",
+        "request_id": "37e23c85-3be5-418d-a03e-3d40c66a7a8a",
+        "schema_version": 1,
+        "source_kind": "ticket-file",
+        "source_ref": "uat-rates-source.md#3572792f36f3@DATABASE.md",
+        "text": "---\ndrydock_id: TICKET-004\ndrydock_subject: Record each rate's source\ndrydock_description: # Record each rate's source Add a `source` column to the rates table: TEXT NOT NULL DEFAULT 'ECB'. Every existing and loaded rate gets `ECB`. GET /rates/{date} and GET /rates/latest accept an optional `include=source` query parameter; with \ndrydock_create_dtm: 2026-11-25T03:41:02.176861+00:00\ndrydock_source_dtm: 2026-11-25T03:41:02.176861+00:00\ndrydock_source: ticket-file\ndrydock_source_ref: uat-rates-source.md#3572792f36f3@DATABASE.md\ndrydock_amends: DATABASE.md\ndrydock_kind: database-private\ndrydock_operation: change\n---\n\n## Change\n\n# Record each rate's source Add a `source` column to the rates table: TEXT NOT NULL DEFAULT 'ECB'. Every existing and loaded rate gets `ECB`. GET /rates/{date} and GET /rates/latest accept an optional `include=source` query parameter; with \n\n## Contract Delta\n\nTo be established from the source ticket and the amended Blueprint.\n\n## Source Evidence\n\n# Record each rate's source\n\nAdd a `source` column to the rates table: TEXT NOT NULL DEFAULT 'ECB'. Every\nexisting and loaded rate gets `ECB`. GET /rates/{date} and GET /rates/latest accept an optional\n`include=source` query parameter; with it the response adds `\"sources\": {<code>: <source>, ...}`\nwith one entry per returned rate. Without it the response is unchanged.\n\n## Split Scope\n\nRequest `uat-rates-source.md#3572792f36f3` names 2 owning Blueprints and is split into one ticket per owner. This ticket implements only the part of the request owned by `DATABASE.md`; the full request prose is kept for context. Sibling tickets: TICKET-005 (FEATURE-API-Rates.md). When a sibling is in the same build, the combined request is implemented across them; do not implement a sibling's part here.\n\n## Acceptance Conditions\n\nTo be established during refit matching.\n\n## Impact\n\nOwner: DATABASE.md\n",
+        "ticket_id": "30684e7a-c71f-49e1-b46a-3bef35181bda"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "30684e7a-c71f-49e1-b46a-3bef35181bda",
+        "event": "readiness",
+        "event_id": "808156a8-571d-45a1-98a3-f209f719cbe0:2",
+        "operation_id": "808156a8-571d-45a1-98a3-f209f719cbe0",
+        "reason": "revision awaiting verification",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "1d21803b-d366-4419-ad3f-b1157e553fef",
+        "core_id": "5dd0576c-59e9-439d-94a8-d0994fd8b37f",
+        "criteria": [
+          {
+            "criterion_id": "7e81c1b4-f0b0-5423-b28d-db506635878b",
+            "local_id": "uat-rates-source",
+            "revision_sha256": "6198b4b52da02d183b9346050b1000ef0986df5d1c85fd1fb8a95b7ab58dc579"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "808156a8-571d-45a1-98a3-f209f719cbe0:3",
+        "operation_id": "808156a8-571d-45a1-98a3-f209f719cbe0",
+        "parent_revision": null,
+        "request_id": "c93fd051-4a05-4069-8086-6f0377c616b3",
+        "revision": 1,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md",
+        "source_sha256": "f08730c20064a78c1851e3cbbd39d1f32861b894502b1d14d63b8174967c3b15"
+      }
+    },
+    {
+      "file": "requests.jsonl",
+      "record": {
+        "core_id": "5dd0576c-59e9-439d-94a8-d0994fd8b37f",
+        "event": "request",
+        "event_id": "808156a8-571d-45a1-98a3-f209f719cbe0:4",
+        "operation_id": "808156a8-571d-45a1-98a3-f209f719cbe0",
+        "ordinal": 2,
+        "payload_sha256": "29d2851a822a2a73d0e994bb7dc229f4a198d89873cdcfbe8c467ed103d28cf2",
+        "received_at": "2026-11-25T03:41:02.181147+00:00",
+        "request_id": "c93fd051-4a05-4069-8086-6f0377c616b3",
+        "schema_version": 1,
+        "source_kind": "ticket-file",
+        "source_ref": "uat-rates-source.md#3572792f36f3@FEATURE-API-Rates.md",
+        "text": "---\ndrydock_id: TICKET-005\ndrydock_subject: Record each rate's source\ndrydock_description: # Record each rate's source Add a `source` column to the rates table: TEXT NOT NULL DEFAULT 'ECB'. Every existing and loaded rate gets `ECB`. GET /rates/{date} and GET /rates/latest accept an optional `include=source` query parameter; with \ndrydock_create_dtm: 2026-11-25T03:41:02.176942+00:00\ndrydock_source_dtm: 2026-11-25T03:41:02.176942+00:00\ndrydock_source: ticket-file\ndrydock_source_ref: uat-rates-source.md#3572792f36f3@FEATURE-API-Rates.md\ndrydock_amends: FEATURE-API-Rates.md\ndrydock_kind: blueprint\ndrydock_operation: change\n---\n\n## Change\n\n# Record each rate's source Add a `source` column to the rates table: TEXT NOT NULL DEFAULT 'ECB'. Every existing and loaded rate gets `ECB`. GET /rates/{date} and GET /rates/latest accept an optional `include=source` query parameter; with \n\n## Contract Delta\n\nTo be established from the source ticket and the amended Blueprint.\n\n## Source Evidence\n\n# Record each rate's source\n\nAdd a `source` column to the rates table: TEXT NOT NULL DEFAULT 'ECB'. Every\nexisting and loaded rate gets `ECB`. GET /rates/{date} and GET /rates/latest accept an optional\n`include=source` query parameter; with it the response adds `\"sources\": {<code>: <source>, ...}`\nwith one entry per returned rate. Without it the response is unchanged.\n\n## Split Scope\n\nRequest `uat-rates-source.md#3572792f36f3` names 2 owning Blueprints and is split into one ticket per owner. This ticket implements only the part of the request owned by `FEATURE-API-Rates.md`; the full request prose is kept for context. Sibling tickets: TICKET-004 (DATABASE.md). When a sibling is in the same build, the combined request is implemented across them; do not implement a sibling's part here.\n\n=== AC uat-rates-source ===\nIntent: Rates with include=source report each rate's source; plain rates are unchanged.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\nfrom persistence.testing import db_session\n\nwith db_session() as db:\n    db.rates.upsert(date=\"2097-05-05\", currency=\"USD\", rate=\"2\")\n    db.rates.upsert(date=\"2097-05-05\", currency=\"GBP\", rate=\"4\")\nclient = web_client()\nbody = client.get(\"/rates/2097-05-05?include=source\").json()\nassert body[\"sources\"] == {code: \"ECB\" for code in body[\"rates\"]}\nassert \"sources\" not in client.get(\"/rates/2097-05-05\").json()\n=== END AC uat-rates-source ===\n\n## Acceptance Conditions\n\nTo be established during refit matching.\n\n## Impact\n\nOwner: FEATURE-API-Rates.md\n",
+        "ticket_id": "1d21803b-d366-4419-ad3f-b1157e553fef"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "1d21803b-d366-4419-ad3f-b1157e553fef",
+        "event": "readiness",
+        "event_id": "808156a8-571d-45a1-98a3-f209f719cbe0:5",
+        "operation_id": "808156a8-571d-45a1-98a3-f209f719cbe0",
+        "reason": "revision awaiting verification",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    }
+  ],
+  "expected_head": "e9b36f05064626771c121ec235242efa34e4c441",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "808156a8-571d-45a1-98a3-f209f719cbe0",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "43de0d834348c30275f4c8e38bfe0e1f5abbfa35",
+  "writes": {
+    "blueprint/changes/TICKET-004-Uat-Rates-Source-DATABASE.md": {
+      "post_sha256": "d11e7995b076f23bbc75e3589a20e703fcadf50c707c9eb4fe1d0e8c026f6144",
+      "pre_sha256": "3eb5789b43c36e4dc9324fa3c965e3e70a08f7339ba799b85dec1a333854f4ab"
+    },
+    "blueprint/changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md": {
+      "post_sha256": "678b4f9e922006219d6f2510affae6757fc7b507925bd69207dc644bfc19c2fc",
+      "pre_sha256": "081c871c283bdf9f9db12fac8120584d17a3d2834cd3adb4137b2321e86c080e"
+    },
+    "blueprint/changes/uat-rates-source.md": {
+      "post_sha256": "3572792f36f327756aaf4a40d2bfb267fee5e9ec268f1450bee99fa4bb545d89",
+      "pre_sha256": "3572792f36f327756aaf4a40d2bfb267fee5e9ec268f1450bee99fa4bb545d89"
+    }
+  }
+}

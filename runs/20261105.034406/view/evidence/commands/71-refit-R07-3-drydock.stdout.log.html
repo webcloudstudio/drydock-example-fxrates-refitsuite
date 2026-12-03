@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/71-refit-R07-3-drydock.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/71-refit-R07-3-drydock.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/71-refit-R07-3-drydock.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: feature-api-health-stats-refit-003, feature-api-health-stats-refit-004
+git: baseline FxRates 88e4f2efe688
+
+BLOCK block-12  name=&quot;Block 12 · Service&quot;  calls_max=7
+  story=feature-api-health-stats-refit-003  &quot;Stats color blue&quot;
+  story=feature-api-health-stats-refit-004  &quot;Stats color orange&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=1 | app=4a7d74940073 target=3b4c51bee2f0
+    result=ok  rc=0  execution=20261125.033928.945Z-8d71cdcc
+    status  5/6 checks passed
+      story=feature-api-health-stats-refit-004  1/1 checks passed
+        check=76fe9a3e-d133-5cc7-bc45-c47b63553a0a  PASS
+      story=feature-api-health-stats-refit-003  4/5 checks passed
+        check=e975eb61-e1f3-5ddc-aa5f-1a890cb53def  PASS
+        check=87547704-92f3-5e55-8ba5-0ea4d55a0aaf  PASS
+        check=db292c30-ed7d-5268-a9db-5d45468445f6  PASS
+        check=bb6f5b32-84de-5feb-acc6-d81635cf7849  PASS
+        check=67425c71-339c-5632-8f41-69241ee6a51e  FAIL
+    Agent disputes these failed acceptance checks; the claim is unverified: 67425c71-339c-5632-8f41-69241ee6a51e — in FEATURE-API-Health-Stats_refit_003.md
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=1 | app=unchanged target=9cad721d3b5f
+
+  [call 2/7]  kind=repair(1/6)  llm=claude/haiku
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=2 | app=59515cdc0057 target=a5456a1c7602
+    result=ok  rc=0  execution=20261125.034006.060Z-205a7e57
+    status  5/6 checks passed
+      story=feature-api-health-stats-refit-004  1/1 checks passed
+        check=76fe9a3e-d133-5cc7-bc45-c47b63553a0a  PASS
+      story=feature-api-health-stats-refit-003  4/5 checks passed
+        check=e975eb61-e1f3-5ddc-aa5f-1a890cb53def  PASS
+        check=87547704-92f3-5e55-8ba5-0ea4d55a0aaf  PASS
+        check=db292c30-ed7d-5268-a9db-5d45468445f6  PASS
+        check=bb6f5b32-84de-5feb-acc6-d81635cf7849  PASS
+        check=67425c71-339c-5632-8f41-69241ee6a51e  FAIL
+    Agent disputes these failed acceptance checks; the claim is unverified: 67425c71-339c-5632-8f41-69241ee6a51e — in FEATURE-API-Health-Stats_refit_003.md
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=2 | app=unchanged target=81ab7920650e
+
+  [call 3/7]  kind=repair(2/6)  llm=claude/haiku
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=3 | app=b449fc7751e0 target=ec5cb290de3e
+    result=ok  rc=0  execution=20261125.034029.839Z-a5c9b655
+    status  5/6 checks passed
+      story=feature-api-health-stats-refit-004  1/1 checks passed
+        check=76fe9a3e-d133-5cc7-bc45-c47b63553a0a  PASS
+      story=feature-api-health-stats-refit-003  4/5 checks passed
+        check=e975eb61-e1f3-5ddc-aa5f-1a890cb53def  PASS
+        check=87547704-92f3-5e55-8ba5-0ea4d55a0aaf  PASS
+        check=db292c30-ed7d-5268-a9db-5d45468445f6  PASS
+        check=bb6f5b32-84de-5feb-acc6-d81635cf7849  PASS
+        check=67425c71-339c-5632-8f41-69241ee6a51e  FAIL
+    Agent disputes these failed acceptance checks; the claim is unverified: 67425c71-339c-5632-8f41-69241ee6a51e — in FEATURE-API-Health-Stats_refit_003.md
+  STOP: no acceptance improvement in 2 consecutive repair attempts
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=3 | app=unchanged target=ddf02177ff3f
+
+  FAILED  block=block-12  state=closed/failed  execution=20261125.034029.839Z-a5c9b655  elapsed=1m26s
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | step_completed | app=unchanged target=42d3eca8bc77
+cleanup: removed 1 temporary build working copy
+
+result: 0 built, 2 failed, 0 unchanged
+elapsed: 1 minute 27 seconds
+time: agent 1m07s (3 calls) · checks 18s (7 runs, 23 checks, 4 reused) · other 2s
+
+BUILD STALLED — 2 block(s) outstanding and none could advance:
+  feature-api-health-stats-refit-003
+  feature-api-health-stats-refit-004
+
+========================================================================
+BUILD FAILED: FxRates  (1 step)
+========================================================================
+
+  Failure
+    Provenance
+      Target: FxRates
+      Block: Block 12 · Service [block-12]
+      Story: Stats color blue [feature-api-health-stats-refit-003]
+    Cause: programmatic acceptance failed: 67425c71-339c-5632-8f41-69241ee6a51e
+    stopped early: 3 of 7 calls · deterministic acceptance score did not improve on 2 consecutive calls
+    acceptance: 5/6 passing · baseline 4/6 · improved
+    Acceptance checks:
+      AC FAILED  67425c71-339c-5632-8f41-69241ee6a51e  assert verbose == {**plain, &quot;color&quot;: &quot;blue&quot;}
+        Intent: Verbose stats report the color blue; plain stats are unchanged.
+        Source: FEATURE-API-Health-Stats_refit_003.md
+    Recovery
+      The agent disputes failing acceptance criteria; the claim is unverified.
+      Run: drydock plan verify FxRates
+        Inspect the criteria and evidence before rebuilding.
+      Run: drydock plan repair FxRates
+        Repair confirmed mechanical defects, then verify before rebuilding.
+    execution: 20261125.034029.839Z-a5c9b655
+    evidence: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/workspace/targets/FxRates/evidence/block-12.md
+
+  Next
+    The agent disputes failing acceptance criteria; the claim is unverified.
+    Run: drydock plan verify FxRates
+      Inspect the criteria and evidence before rebuilding.
+    Run: drydock plan repair FxRates
+      Repair confirmed mechanical defects, then verify before rebuilding.
+========================================================================
+
+========================================================================
+POST-LLM FAILURE  ·  build  ·  programmatic acceptance failed: 67425c71-339c-5632-8f41-69241ee6a51e
+========================================================================
+
+  Block &quot;Block 12 · Service&quot; [block-12] failed its acceptance
+  criteria.
+    Story &quot;Stats color blue&quot; [feature-api-health-stats-refit-003] does not meet its own acceptance criteria:
+      - AC 67425c71-339c-5632-8f41-69241ee6a51e — Verbose stats report the color blue; plain stats are unchanged.
+          assertion: assert verbose == {**plain, &quot;color&quot;: &quot;blue&quot;} → AssertionError
+          raised at: 67425c71-339c-5632-8f41-69241ee6a51e.py:7
+          process exit code: 1
+          values at failure:
+            verbose = {&#x27;dates&#x27;: 0, &#x27;rates&#x27;: 0, &#x27;first&#x27;: None, &#x27;last&#x27;: None, &#x27;color&#x27;: &#x27;orange&#x27;}
+            plain = {&#x27;dates&#x27;: 0, &#x27;rates&#x27;: 0, &#x27;first&#x27;: None, &#x27;last&#x27;: None}
+          check stderr:
+            Traceback (most recent call last):
+              File &quot;67425c71-339c-5632-8f41-69241ee6a51e.py&quot;, line 7, in &lt;module&gt;
+  … (3 more lines truncated)
+
+  Recovery
+    The agent disputes failing acceptance criteria; the claim is
+    unverified.
+    Run: drydock plan verify FxRates
+      Inspect the criteria and evidence before rebuilding.
+    Run: drydock plan repair FxRates
+      Repair confirmed mechanical defects, then verify before rebuilding.
+
+========================================================================
+Run Failed - Next Steps
+  Target   FxRates
+  Failed   feature-api-health-stats-refit-003 — closed/failed: programmatic acceptance failed: 67425c71-339c-5632-8f41-69241ee6a51e
+  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/workspace drydock diagnose FxRates --no-apply
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

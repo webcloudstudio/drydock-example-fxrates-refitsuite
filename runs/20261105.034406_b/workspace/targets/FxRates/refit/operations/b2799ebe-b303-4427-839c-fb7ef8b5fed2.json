@@ -1,0 +1,93 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "9ba171d2-cc63-4b94-b2a8-417241f291bf",
+        "core_id": "9ba171d2-cc63-4b94-b2a8-417241f291bf",
+        "criteria": [],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "b2799ebe-b303-4427-839c-fb7ef8b5fed2:0",
+        "operation_id": "b2799ebe-b303-4427-839c-fb7ef8b5fed2",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-Convert_compact.md",
+        "source_sha256": "066f350d0385f6057e0f518852bf2abd4c051d6d6c6bc50a94a84841d9f68bb0"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "2a426d9b-f062-4b76-83a0-75facd2d4207",
+        "core_id": "9ba171d2-cc63-4b94-b2a8-417241f291bf",
+        "criteria": [],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "b2799ebe-b303-4427-839c-fb7ef8b5fed2:1",
+        "operation_id": "b2799ebe-b303-4427-839c-fb7ef8b5fed2",
+        "parent_revision": null,
+        "request_id": "81328359-1cc5-46ef-958e-ba86e705b874",
+        "revision": 1,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/changes/TICKET-007-Compacted-From-FEATURE-API-Convert-Md-Sha256-6dffbad9a4ffe4b30be11749c82f460a088d3b1a24bc6db7cc7f041bb2a28133-On-2026-11-17-By-Drydock-Build-Agent.md",
+        "source_sha256": "3042c751d8c5fe1a779753aec006ffb504b9777ba94054ae3b3491c739c2b1e0"
+      }
+    },
+    {
+      "file": "requests.jsonl",
+      "record": {
+        "core_id": "9ba171d2-cc63-4b94-b2a8-417241f291bf",
+        "event": "request",
+        "event_id": "b2799ebe-b303-4427-839c-fb7ef8b5fed2:2",
+        "operation_id": "b2799ebe-b303-4427-839c-fb7ef8b5fed2",
+        "ordinal": 1,
+        "payload_sha256": "6a71dbb2db6191dbba1fe950c1a16bb2dd5c54e01c902efc78d9e6e29d3a55a3",
+        "received_at": "2026-11-17T14:00:55.769264+00:00",
+        "request_id": "81328359-1cc5-46ef-958e-ba86e705b874",
+        "schema_version": 1,
+        "source_kind": "blueprint-comment",
+        "source_ref": "FEATURE-API-Convert_compact.md#comment-3fc3281ed6a9",
+        "text": "---\ndrydock_id: TICKET-007\ndrydock_subject: Blueprint comment: FEATURE-API-Convert_compact.md\ndrydock_description: # Blueprint comment: FEATURE-API-Convert_compact.md Compacted from FEATURE-API-Convert.md sha256=6dffbad9a4ffe4b30be11749c82f460a088d3b1a24bc6db7cc7f041bb2a28133 on 2026-11-17 by drydock build agent\ndrydock_create_dtm: 2026-11-17T14:00:55.764729+00:00\ndrydock_source_dtm: 2026-11-17T14:00:55.764729+00:00\ndrydock_source: blueprint-comment\ndrydock_source_ref: FEATURE-API-Convert_compact.md#comment-3fc3281ed6a9\ndrydock_amends: FEATURE-API-Convert_compact.md\ndrydock_kind: blueprint\ndrydock_operation: change\n---\n\n## Change\n\n# Blueprint comment: FEATURE-API-Convert_compact.md Compacted from FEATURE-API-Convert.md sha256=6dffbad9a4ffe4b30be11749c82f460a088d3b1a24bc6db7cc7f041bb2a28133 on 2026-11-17 by drydock build agent\n\n## Contract Delta\n\nTo be established from the source ticket and the amended Blueprint.\n\n## Source Evidence\n\n# Blueprint comment: FEATURE-API-Convert_compact.md\n\nCompacted from FEATURE-API-Convert.md sha256=6dffbad9a4ffe4b30be11749c82f460a088d3b1a24bc6db7cc7f041bb2a28133 on 2026-11-17 by drydock build agent\n\n## Acceptance Conditions\n\nTo be established during refit matching.\n\n## Impact\n\nOwner: FEATURE-API-Convert_compact.md\n",
+        "ticket_id": "2a426d9b-f062-4b76-83a0-75facd2d4207"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "2a426d9b-f062-4b76-83a0-75facd2d4207",
+        "event": "readiness",
+        "event_id": "b2799ebe-b303-4427-839c-fb7ef8b5fed2:3",
+        "operation_id": "b2799ebe-b303-4427-839c-fb7ef8b5fed2",
+        "reason": "revision awaiting verification",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    }
+  ],
+  "expected_head": "e00af7c04604bea1a86d0fefc52ecac30b7d4afc",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "b2799ebe-b303-4427-839c-fb7ef8b5fed2",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "0d35509f7028b14f1013e3a1fdbbed595a359c2b",
+  "writes": {
+    "blueprint/FEATURE-API-Convert_compact.md": {
+      "post_sha256": "efc380b896ce512deb670411f539e4ac75dae998e4acaa3b4f063056a176e072",
+      "pre_sha256": "066f350d0385f6057e0f518852bf2abd4c051d6d6c6bc50a94a84841d9f68bb0"
+    },
+    "blueprint/changes/TICKET-007-Compacted-From-FEATURE-API-Convert-Md-Sha256-6dffbad9a4ffe4b30be11749c82f460a088d3b1a24bc6db7cc7f041bb2a28133-On-2026-11-17-By-Drydock-Build-Agent.md": {
+      "post_sha256": "0ddceb3d414b3140c0d919db89bc4f2305b62d0f02e54cbb066160b624f37ff8",
+      "pre_sha256": "f3f38cf1826de37261c92b638fe0dcb25fb773cb25bb09dc156d8cfe23b9d87d"
+    }
+  }
+}

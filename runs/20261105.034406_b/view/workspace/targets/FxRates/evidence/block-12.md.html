@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-12.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-12.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-12.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 12 · Service (block-12)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-17</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 9242</li><li>execution id: 20261117.135637.980Z-adbc64d0</li></ul>
+<h2>Stories built</h2>
+<ul><li>Include Rate Sources in API Responses (ticket-005-record-rate-source-api) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>changes/TICKET-004-Uat-Rates-Source-DATABASE.md#5578720c-a28f-58fd-bcfc-a974b2e36a8c: python-package=pytest; scope=test; authorization=existing Target environment</li><li>DATABASE.md#1069cd83-46a9-57ee-bf2c-cabd95f6224b: python-package=pytest; scope=test; authorization=existing Target environment</li><li>DATABASE.md#f3c2280c-7f06-59ec-a20d-f4cd8239d9e8: python-package=pytest; scope=test; authorization=existing Target environment</li><li>DATABASE.md#a100fd53-fbda-5ce9-a542-fd2e84d7d5d9: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Rates.md#c335e5bd-af83-5099-aaa9-e7a8a3fb51a6: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Rates.md#c335e5bd-af83-5099-aaa9-e7a8a3fb51a6: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Rates.md#c335e5bd-af83-5099-aaa9-e7a8a3fb51a6: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Rates.md#d697fdd1-ea3c-5778-b915-8e2af0c78837: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Rates.md#d697fdd1-ea3c-5778-b915-8e2af0c78837: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Rates.md#d697fdd1-ea3c-5778-b915-8e2af0c78837: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Rates.md#dedf6d7b-3761-563b-bfd8-82082e699dde: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Rates.md#dedf6d7b-3761-563b-bfd8-82082e699dde: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Rates.md#dedf6d7b-3761-563b-bfd8-82082e699dde: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md#5947b801-1af7-5566-9594-bfaa7bbc75aa: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md#5947b801-1af7-5566-9594-bfaa7bbc75aa: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md#9604ddb6-a1b9-57c6-bb74-8c2d494ea21a: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md#9604ddb6-a1b9-57c6-bb74-8c2d494ea21a: python-package=httpx2; scope=test; authorization=existing Target environment</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 812)</li><li>compass: COMPASS.md (SP 759)</li><li>implements: changes/TICKET-004-Uat-Rates-Source-DATABASE.md (SP 1128)</li><li>implements: changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md (SP 697)</li><li>context: DATABASE_compact.md (SP 198)</li><li>context: ARCHITECTURE_compact.md (SP 177)</li><li>context: FEATURE-API-Rates.md (SP 916)</li><li>stack: common_compact.md (SP 1079)</li><li>stack: fastapi_compact.md (SP 732)</li><li>stack: sqlite_compact.md (SP 2502)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>.drydock-tests/.gitignore</li><li>app_server/main.py</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>tests/test_api_contract.py</li><li>tests/test_rates_persistence_foundation.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: 5578720c-a28f-58fd-bcfc-a974b2e36a8c (changes/TICKET-004-Uat-Rates-Source-DATABASE.md)</li></ul>
+<p>intent: A newly stored rate reads back the default ECB source. return code: 1 stderr: --- drydock: values at failure --- row = RatesGetOutput(date=&#x27;2099-01-02&#x27;, currency=&#x27;ZZZ&#x27;, rate=&#x27;0.943&#x27;) --- drydock: end values --- Traceback (most recent call last): File &quot;5578720c-a28f-58fd-bcfc-a974b2e36a8c.py&quot;, line 7, in &lt;module&gt; assert row.source == &quot;ECB&quot; ^^^^^^^^^^<br>AttributeError: &#x27;RatesGetOutput&#x27; object has no attribute &#x27;source&#x27;</p>
+<ul><li>GREEN (prepassed): 1069cd83-46a9-57ee-bf2c-cabd95f6224b (DATABASE.md)</li></ul>
+<p>intent: The generated get operation retrieves a rate by its unique date and currency key after it has been stored. return code: 0</p>
+<ul><li>GREEN (prepassed): f3c2280c-7f06-59ec-a20d-f4cd8239d9e8 (DATABASE.md)</li></ul>
+<p>intent: The generated list operation returns stored rates in ascending date and currency order and preserves the supplied rate text. return code: 0</p>
+<ul><li>GREEN (prepassed): a100fd53-fbda-5ce9-a542-fd2e84d7d5d9 (DATABASE.md)</li></ul>
+<p>intent: The generated upsert operation atomically replaces the stored text for an existing date and currency key. return code: 0</p>
+<ul><li>GREEN (prepassed): c335e5bd-af83-5099-aaa9-e7a8a3fb51a6 (FEATURE-API-Rates.md)</li></ul>
+<p>intent: A date without a publication resolves to the latest seeded publication on or before it, and the returned rates preserve their input text. return code: 0</p>
+<ul><li>GREEN (prepassed): d697fdd1-ea3c-5778-b915-8e2af0c78837 (FEATURE-API-Rates.md)</li></ul>
+<p>intent: The latest route returns rates from the latest seeded publication and identifies the request as latest. return code: 0</p>
+<ul><li>GREEN (prepassed): dedf6d7b-3761-563b-bfd8-82082e699dde (FEATURE-API-Rates.md)</li></ul>
+<p>intent: The date route returns 404 when no publication exists by the requested date and 422 for a malformed calendar date. return code: 0</p>
+<ul><li>GREEN (prepassed): 5947b801-1af7-5566-9594-bfaa7bbc75aa (changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md)</li></ul>
+<p>intent: Strict rates refuse a date without its own publication; plain rates fall back. return code: 0</p>
+<ul><li>RED: 9604ddb6-a1b9-57c6-bb74-8c2d494ea21a (changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md)</li></ul>
+<p>intent: Rates with include=source report each rate&#x27;s source; plain rates are unchanged. return code: 1 stderr: --- drydock: values at failure --- body = {&#x27;date&#x27;: &#x27;2097-05-05&#x27;, &#x27;requested&#x27;: &#x27;2097-05-05&#x27;, &#x27;base&#x27;: &#x27;EUR&#x27;, &#x27;rates&#x27;: {&#x27;GBP&#x27;: &#x27;4&#x27;, &#x27;USD&#x27;: &#x27;2&#x27;}} --- drydock: end values --- Traceback (most recent call last): File &quot;9604ddb6-a1b9-57c6-bb74-8c2d494ea21a.py&quot;, line 9, in &lt;module&gt; assert body[&quot;sources&quot;] == {code: &quot;ECB&quot; for code in body[&quot;rates&quot;]} ~~~~^^^^^^^^^^^<br>KeyError: &#x27;sources&#x27;</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 5578720c-a28f-58fd-bcfc-a974b2e36a8c (changes/TICKET-004-Uat-Rates-Source-DATABASE.md)</li></ul>
+<p>intent: A newly stored rate reads back the default ECB source. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/005a8c88-adda-4fb3-ba21-58daabb362da/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 1069cd83-46a9-57ee-bf2c-cabd95f6224b (DATABASE.md)</li></ul>
+<p>intent: The generated get operation retrieves a rate by its unique date and currency key after it has been stored. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/005a8c88-adda-4fb3-ba21-58daabb362da/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: f3c2280c-7f06-59ec-a20d-f4cd8239d9e8 (DATABASE.md)</li></ul>
+<p>intent: The generated list operation returns stored rates in ascending date and currency order and preserves the supplied rate text. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/005a8c88-adda-4fb3-ba21-58daabb362da/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: a100fd53-fbda-5ce9-a542-fd2e84d7d5d9 (DATABASE.md)</li></ul>
+<p>intent: The generated upsert operation atomically replaces the stored text for an existing date and currency key. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/005a8c88-adda-4fb3-ba21-58daabb362da/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: c335e5bd-af83-5099-aaa9-e7a8a3fb51a6 (FEATURE-API-Rates.md)</li></ul>
+<p>intent: A date without a publication resolves to the latest seeded publication on or before it, and the returned rates preserve their input text. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/005a8c88-adda-4fb3-ba21-58daabb362da/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: d697fdd1-ea3c-5778-b915-8e2af0c78837 (FEATURE-API-Rates.md)</li></ul>
+<p>intent: The latest route returns rates from the latest seeded publication and identifies the request as latest. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/005a8c88-adda-4fb3-ba21-58daabb362da/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: dedf6d7b-3761-563b-bfd8-82082e699dde (FEATURE-API-Rates.md)</li></ul>
+<p>intent: The date route returns 404 when no publication exists by the requested date and 422 for a malformed calendar date. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/005a8c88-adda-4fb3-ba21-58daabb362da/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 5947b801-1af7-5566-9594-bfaa7bbc75aa (changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md)</li></ul>
+<p>intent: Strict rates refuse a date without its own publication; plain rates fall back. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/005a8c88-adda-4fb3-ba21-58daabb362da/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 9604ddb6-a1b9-57c6-bb74-8c2d494ea21a (changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md)</li></ul>
+<p>intent: Rates with include=source report each rate&#x27;s source; plain rates are unchanged. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/005a8c88-adda-4fb3-ba21-58daabb362da/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>app_server/main.py</li><li>tests/test_api_contract.py</li><li>tests/test_rates_persistence_foundation.py</li></ul>
+<p>SUMMARY: Added <code>include=source</code> support to both rate endpoints. Plain responses remain unchanged; source mappings use persisted values. Tests pass: 55 pytest tests and all 35 harness checks.</p>
+<p>Restart required — run the start script or equivalent.</p>
+<p>BLOCKERS:</p>
+<ul><li>None</li></ul></article>
+</main>
+</body>
+</html>

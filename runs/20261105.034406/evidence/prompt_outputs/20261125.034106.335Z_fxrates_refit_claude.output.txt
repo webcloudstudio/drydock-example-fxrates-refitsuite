@@ -1,0 +1,18 @@
+```
+=== MANIFEST_ROWS ===
+## story 1: Record each rate's source (DATABASE)
+id:           ticket-004-uat-rates-source-database
+summary:      Apply the verified rates.source change set and regenerate the rates persistence operations to return source.
+implements:   changes/TICKET-004-Uat-Rates-Source-DATABASE.md
+context:      DATABASE.md, ARCHITECTURE.md
+depends:
+instructions: |
+  Apply the ticket's `## Change Set` exactly as written, adding the `rates.source` column (TEXT NOT NULL DEFAULT 'ECB'). Do not alter its SQL.
+  Regenerate the `persistence/` package from the amended contract in the ticket's `## Contract Changes`. Use its derived `rates.get`, `rates.list` and `rates.upsert` input and output DTOs as written. Add `source` to each output DTO. Keep the existing `(date, currency)` unique key and the `(currency, date)` index.
+  Ensure every existing and newly stored rate reads back `ECB` as its source. Existing data must be preserved.
+  Update the `DATABASE.md` migration records for FEATURE-ECB-001, FEATURE-ECB-002 and FEATURE-ECB-003 for this revision, following the Migrations section of the parent spec.
+  Do not implement the API-level `include=source` parameter. That belongs to sibling TICKET-005 (FEATURE-API-Rates.md) and is outside this story.
+  Acceptance: run the ticket's `## Programmatic Acceptance` check `rates-source-default` and confirm it passes. Also confirm the existing DATABASE acceptance checks `rates-get-roundtrip`, `rates-list-roundtrip` and `rates-upsert-replaces` still pass.
+state:        pending
+=== END MANIFEST_ROWS ===
+```

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_history_order.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_history_order.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_history_order.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Behavioral coverage for GET /history/{code}?order=asc|desc (TICKET-006 history order).&quot;&quot;&quot;
+from datetime import date, timedelta
+
+from app_server.testing import web_client
+from persistence.testing import committed_session
+
+SUMMARY_KEYS = (&quot;count&quot;, &quot;min&quot;, &quot;max&quot;, &quot;mean&quot;)
+
+
+def _seed(currency, rows):
+    with committed_session() as db:
+        for day, rate in rows:
+            db.rates.upsert(date=day, currency=currency, rate=rate)
+
+
+def test_desc_returns_same_points_newest_first():
+    _seed(&quot;HOA&quot;, [(&quot;2087-01-01&quot;, &quot;2&quot;), (&quot;2087-01-02&quot;, &quot;3&quot;), (&quot;2087-01-03&quot;, &quot;4&quot;)])
+    client = web_client()
+    plain = client.get(&quot;/history/HOA&quot;, params={&quot;start&quot;: &quot;2087-01-01&quot;, &quot;end&quot;: &quot;2087-01-03&quot;}).json()
+    desc = client.get(
+        &quot;/history/HOA&quot;, params={&quot;start&quot;: &quot;2087-01-01&quot;, &quot;end&quot;: &quot;2087-01-03&quot;, &quot;order&quot;: &quot;desc&quot;}
+    ).json()
+    assert [p[&quot;date&quot;] for p in desc[&quot;points&quot;]] == [&quot;2087-01-03&quot;, &quot;2087-01-02&quot;, &quot;2087-01-01&quot;]
+    assert desc[&quot;points&quot;] == list(reversed(plain[&quot;points&quot;]))
+
+
+def test_asc_and_omitted_order_are_identical_and_ascending():
+    _seed(&quot;HOB&quot;, [(&quot;2087-02-01&quot;, &quot;1&quot;), (&quot;2087-02-02&quot;, &quot;2&quot;)])
+    client = web_client()
+    plain = client.get(&quot;/history/HOB&quot;).json()
+    asc = client.get(&quot;/history/HOB&quot;, params={&quot;order&quot;: &quot;asc&quot;}).json()
+    assert asc == plain
+    assert [p[&quot;date&quot;] for p in asc[&quot;points&quot;]] == [&quot;2087-02-01&quot;, &quot;2087-02-02&quot;]
+
+
+def test_summaries_are_identical_regardless_of_order():
+    _seed(&quot;HOC&quot;, [(&quot;2087-03-01&quot;, &quot;1.10&quot;), (&quot;2087-03-02&quot;, &quot;2.0&quot;), (&quot;2087-03-03&quot;, &quot;1.10&quot;), (&quot;2087-03-04&quot;, &quot;2.7&quot;)])
+    client = web_client()
+    params = {&quot;start&quot;: &quot;2087-03-01&quot;, &quot;end&quot;: &quot;2087-03-04&quot;}
+    plain = client.get(&quot;/history/HOC&quot;, params=params).json()
+    desc = client.get(&quot;/history/HOC&quot;, params={**params, &quot;order&quot;: &quot;desc&quot;}).json()
+    assert {k: desc[k] for k in SUMMARY_KEYS} == {k: plain[k] for k in SUMMARY_KEYS}
+    assert plain[&quot;min&quot;] == &quot;1.10&quot;
+    assert plain[&quot;max&quot;] == &quot;2.7&quot;
+
+
+def test_desc_with_default_limit_returns_newest_hundred_newest_first():
+    start = date(2086, 1, 1)
+    dates = [(start + timedelta(days=n)).isoformat() for n in range(120)]
+    _seed(&quot;HOD&quot;, [(day, &quot;5&quot;) for day in dates])
+    body = web_client().get(&quot;/history/HOD&quot;, params={&quot;order&quot;: &quot;desc&quot;}).json()
+    assert body[&quot;count&quot;] == 100
+    assert [p[&quot;date&quot;] for p in body[&quot;points&quot;]] == list(reversed(dates[-100:]))
+
+
+def test_desc_empty_range_returns_empty_shape_not_not_found():
+    _seed(&quot;HOE&quot;, [(&quot;2087-04-01&quot;, &quot;1.2&quot;)])
+    body = web_client().get(
+        &quot;/history/HOE&quot;, params={&quot;start&quot;: &quot;2087-05-01&quot;, &quot;order&quot;: &quot;desc&quot;}
+    )
+    assert body.status_code == 200
+    assert body.json() == {
+        &quot;currency&quot;: &quot;HOE&quot;, &quot;base&quot;: &quot;EUR&quot;, &quot;count&quot;: 0,
+        &quot;min&quot;: None, &quot;max&quot;: None, &quot;mean&quot;: None, &quot;points&quot;: [],
+    }
+
+
+def test_unknown_currency_with_desc_is_not_found():
+    assert web_client().get(&quot;/history/NOHX&quot;, params={&quot;order&quot;: &quot;desc&quot;}).status_code == 404
+
+
+def test_unsupported_order_values_are_unprocessable():
+    _seed(&quot;HOF&quot;, [(&quot;2087-06-01&quot;, &quot;1&quot;)])
+    client = web_client()
+    for value in (&quot;DESC&quot;, &quot;ascending&quot;, &quot;&quot;, &quot;up&quot;):
+        assert client.get(&quot;/history/HOF&quot;, params={&quot;order&quot;: value}).status_code == 422
+</pre></article>
+</main>
+</body>
+</html>

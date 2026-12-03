@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_api_convert.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_api_convert.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_api_convert.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Behavioral coverage for GET /convert: case handling, exact decimal results, and error paths.&quot;&quot;&quot;
+
+from decimal import Decimal, ROUND_HALF_EVEN
+
+from app_server.testing import web_client
+from persistence.testing import committed_session
+
+DAY = &quot;2097-07-02&quot;
+
+
+def _seed_pair():
+    with committed_session() as db:
+        db.rates.upsert(date=DAY, currency=&quot;USD&quot;, rate=&quot;2&quot;)
+        db.rates.upsert(date=DAY, currency=&quot;GBP&quot;, rate=&quot;8&quot;)
+
+
+def test_lowercase_codes_match_uppercase_and_echo_upper():
+    _seed_pair()
+    client = web_client()
+    upper = client.get(&quot;/convert?from=USD&amp;to=GBP&amp;amount=1&amp;date=&quot; + DAY)
+    lower = client.get(&quot;/convert?from=usd&amp;to=gbp&amp;amount=1&amp;date=&quot; + DAY)
+    assert upper.status_code == 200
+    assert lower.status_code == 200
+    assert lower.json() == upper.json()
+    assert lower.json()[&quot;from&quot;] == &quot;USD&quot;
+    assert lower.json()[&quot;to&quot;] == &quot;GBP&quot;
+
+
+def test_mixed_case_eur_is_the_implicit_base():
+    _seed_pair()
+    body = web_client().get(
+        &quot;/convert&quot;, params={&quot;from&quot;: &quot;eur&quot;, &quot;to&quot;: &quot;usd&quot;, &quot;amount&quot;: &quot;3&quot;, &quot;date&quot;: DAY}
+    ).json()
+    assert body[&quot;from&quot;] == &quot;EUR&quot;
+    assert body[&quot;to&quot;] == &quot;USD&quot;
+    assert body[&quot;rate&quot;] == &quot;2.000000&quot;
+    assert body[&quot;result&quot;] == &quot;6.00&quot;
+
+
+def test_result_uses_unrounded_source_rates_and_half_even():
+    with committed_session() as db:
+        db.rates.upsert(date=DAY, currency=&quot;AAQ&quot;, rate=&quot;3&quot;)
+        db.rates.upsert(date=DAY, currency=&quot;BBQ&quot;, rate=&quot;2&quot;)
+    body = web_client().get(
+        &quot;/convert&quot;, params={&quot;from&quot;: &quot;AAQ&quot;, &quot;to&quot;: &quot;BBQ&quot;, &quot;amount&quot;: &quot;1&quot;, &quot;date&quot;: DAY}
+    ).json()
+    expected_rate = (Decimal(&quot;2&quot;) / Decimal(&quot;3&quot;)).quantize(Decimal(&quot;0.000001&quot;), rounding=ROUND_HALF_EVEN)
+    expected_result = (Decimal(&quot;1&quot;) * Decimal(&quot;2&quot;) / Decimal(&quot;3&quot;)).quantize(Decimal(&quot;0.01&quot;), rounding=ROUND_HALF_EVEN)
+    assert body[&quot;rate&quot;] == f&quot;{expected_rate:.6f}&quot;
+    assert body[&quot;result&quot;] == f&quot;{expected_result:.2f}&quot;
+
+
+def test_amount_text_is_echoed_unchanged():
+    _seed_pair()
+    body = web_client().get(
+        &quot;/convert&quot;, params={&quot;from&quot;: &quot;USD&quot;, &quot;to&quot;: &quot;GBP&quot;, &quot;amount&quot;: &quot;007.50&quot;, &quot;date&quot;: DAY}
+    ).json()
+    assert body[&quot;amount&quot;] == &quot;007.50&quot;
+    assert body[&quot;result&quot;] == &quot;30.00&quot;
+
+
+def test_missing_amount_is_unprocessable():
+    _seed_pair()
+    assert web_client().get(&quot;/convert&quot;, params={&quot;from&quot;: &quot;USD&quot;, &quot;to&quot;: &quot;GBP&quot;}).status_code == 422
+
+
+def test_malformed_amounts_are_unprocessable():
+    _seed_pair()
+    client = web_client()
+    for amount in (&quot;1x&quot;, &quot;-1&quot;, &quot;.5&quot;, &quot;1.&quot;, &quot;1e3&quot;, &quot;&quot;):
+        response = client.get(
+            &quot;/convert&quot;, params={&quot;from&quot;: &quot;USD&quot;, &quot;to&quot;: &quot;GBP&quot;, &quot;amount&quot;: amount, &quot;date&quot;: DAY}
+        )
+        assert response.status_code == 422, amount
+
+
+def test_unavailable_currency_is_not_found():
+    _seed_pair()
+    response = web_client().get(
+        &quot;/convert&quot;, params={&quot;from&quot;: &quot;USD&quot;, &quot;to&quot;: &quot;NOPE&quot;, &quot;amount&quot;: &quot;1&quot;, &quot;date&quot;: DAY}
+    )
+    assert response.status_code == 404
+
+
+def test_malformed_date_is_unprocessable():
+    _seed_pair()
+    response = web_client().get(
+        &quot;/convert&quot;, params={&quot;from&quot;: &quot;USD&quot;, &quot;to&quot;: &quot;GBP&quot;, &quot;amount&quot;: &quot;1&quot;, &quot;date&quot;: &quot;2097-02-30&quot;}
+    )
+    assert response.status_code == 422
+</pre></article>
+</main>
+</body>
+</html>

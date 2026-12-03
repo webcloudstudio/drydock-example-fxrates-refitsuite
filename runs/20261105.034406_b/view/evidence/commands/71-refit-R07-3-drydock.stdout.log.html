@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/71-refit-R07-3-drydock.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/71-refit-R07-3-drydock.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/71-refit-R07-3-drydock.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: feature-api-health-stats-refit-003, feature-api-health-stats-refit-004
+git: baseline FxRates 770806d03f9c
+
+BLOCK block-12  name=&quot;Block 12 · Service&quot;  calls_max=7
+  story=feature-api-health-stats-refit-003  &quot;Stats color blue&quot;
+  story=feature-api-health-stats-refit-004  &quot;Stats color orange&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-5.6-luna
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=1 | app=d8cc6fde9eb1 target=82f7e8a44514
+    result=ok  rc=0  execution=20261117.135246.753Z-433cee59
+    status  5/6 checks passed
+      story=feature-api-health-stats-refit-003  4/5 checks passed
+        check=11dbb3a0-5b08-5e4c-bf77-03ea63793778  FAIL
+        check=e975eb61-e1f3-5ddc-aa5f-1a890cb53def  PASS
+        check=87547704-92f3-5e55-8ba5-0ea4d55a0aaf  PASS
+        check=db292c30-ed7d-5268-a9db-5d45468445f6  PASS
+        check=e541d4e0-85bf-5e82-9c2d-32b806a59a71  PASS
+      story=feature-api-health-stats-refit-004  1/1 checks passed
+        check=e64a3823-9a80-53e0-ba37-b88569bad29c  PASS
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=1 | app=unchanged target=dac25c3edb35
+
+  [call 2/7]  kind=repair(1/6)  llm=codex/gpt-5.6-luna
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=2 | app=bbd1ad8af26b target=7d33477aadbc
+    result=ok  rc=0  execution=20261117.135339.703Z-64f8255b
+    status  5/6 checks passed
+      story=feature-api-health-stats-refit-003  4/5 checks passed
+        check=11dbb3a0-5b08-5e4c-bf77-03ea63793778  FAIL
+        check=e975eb61-e1f3-5ddc-aa5f-1a890cb53def  PASS
+        check=87547704-92f3-5e55-8ba5-0ea4d55a0aaf  PASS
+        check=db292c30-ed7d-5268-a9db-5d45468445f6  PASS
+        check=e541d4e0-85bf-5e82-9c2d-32b806a59a71  PASS
+      story=feature-api-health-stats-refit-004  1/1 checks passed
+        check=e64a3823-9a80-53e0-ba37-b88569bad29c  PASS
+    agent reports defective (recorded, not accepted): 11dbb3a0-5b08-5e4c-bf77-03ea63793778 — in FEATURE-API-Health-Stats_refit_003.md
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=2 | app=unchanged target=0a97d4eab874
+
+  [call 3/7]  kind=repair(2/6)  llm=codex/gpt-5.6-luna
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=3 | app=871d498a0275 target=5c35f2142e91
+    result=ok  rc=0  execution=20261117.135502.112Z-5580790d
+    status  5/6 checks passed
+      story=feature-api-health-stats-refit-003  4/5 checks passed
+        check=11dbb3a0-5b08-5e4c-bf77-03ea63793778  FAIL
+        check=e975eb61-e1f3-5ddc-aa5f-1a890cb53def  PASS
+        check=87547704-92f3-5e55-8ba5-0ea4d55a0aaf  PASS
+        check=db292c30-ed7d-5268-a9db-5d45468445f6  PASS
+        check=e541d4e0-85bf-5e82-9c2d-32b806a59a71  PASS
+      story=feature-api-health-stats-refit-004  1/1 checks passed
+        check=e64a3823-9a80-53e0-ba37-b88569bad29c  PASS
+    agent reports defective (recorded, not accepted): 11dbb3a0-5b08-5e4c-bf77-03ea63793778 — in FEATURE-API-Health-Stats_refit_003.md
+  STOP  reason=stall  flat_calls=2
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | call=3 | app=unchanged target=f32452257bb6
+
+  FAILED  block=block-12  state=closed/failed  execution=20261117.135502.112Z-5580790d  elapsed=3m10s
+git: block-12 | FEATURE-API-Health-Stats_refit_003.md, FEATURE-API-Health-Stats_refit_004.md | step_completed | app=unchanged target=71a1f9be3a4c
+cleanup: removed 1 candidate
+
+result: 0 built, 2 failed, 0 unchanged
+elapsed: 3 minutes 11 seconds
+time: agent 2m51s (3 calls) · checks 18s (7 runs, 23 checks, 4 reused) · other 3s
+
+BUILD STALLED — 2 block(s) outstanding and none could advance:
+  feature-api-health-stats-refit-003
+  feature-api-health-stats-refit-004
+
+========================================================================
+BUILD FAILED: FxRates  (1 step)
+========================================================================
+
+  Failure
+    Provenance
+      Target: FxRates
+      Block: Block 12 · Service [block-12]
+      Story: Stats color blue [feature-api-health-stats-refit-003]
+    Cause: programmatic acceptance failed: 11dbb3a0-5b08-5e4c-bf77-03ea63793778
+    agent summary:
+      Implemented verbose `/stats` with `color: orange`; all 54
+      project tests pass.
+    stopped early: 3 of 7 calls · deterministic acceptance score did not improve on 2 consecutive calls
+    acceptance: 5/6 passing · baseline 4/6 · improved
+    Acceptance checks:
+      AC FAILED  11dbb3a0-5b08-5e4c-bf77-03ea63793778  assert verbose == {**plain, &quot;color&quot;: &quot;blue&quot;}
+        Intent: Verbose stats report the color blue; plain stats are unchanged.
+        Source: FEATURE-API-Health-Stats_refit_003.md
+    Recovery
+      The agent disputes failing acceptance criteria; the claim is unverified.
+      Run: drydock plan verify FxRates
+        Inspect the criteria and evidence before rebuilding.
+      Run: drydock plan repair FxRates
+        Repair confirmed mechanical defects, then verify before rebuilding.
+    agent blockers:
+      - Blue and orange criteria conflict for identical input.
+      Restart required.
+    execution: 20261117.135502.112Z-5580790d
+    evidence: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/workspace/targets/FxRates/evidence/block-12.md
+
+  Next
+    The agent disputes failing acceptance criteria; the claim is unverified.
+    Run: drydock plan verify FxRates
+      Inspect the criteria and evidence before rebuilding.
+    Run: drydock plan repair FxRates
+      Repair confirmed mechanical defects, then verify before rebuilding.
+========================================================================
+
+========================================================================
+POST-LLM FAILURE  ·  build  ·  programmatic acceptance failed: 11dbb3a0-5b08-5e4c-bf77-03ea63793778
+========================================================================
+
+  Block &quot;Block 12 · Service&quot; [block-12] failed its acceptance
+  criteria.
+    Story &quot;Stats color blue&quot; [feature-api-health-stats-refit-003] does not meet its own acceptance criteria:
+      - AC 11dbb3a0-5b08-5e4c-bf77-03ea63793778 — Verbose stats report the color blue; plain stats are unchanged.
+          assertion: assert verbose == {**plain, &quot;color&quot;: &quot;blue&quot;} → AssertionError
+          raised at: 11dbb3a0-5b08-5e4c-bf77-03ea63793778.py:7
+          process exit code: 1
+          values at failure:
+            verbose = {&#x27;dates&#x27;: 0, &#x27;rates&#x27;: 0, &#x27;first&#x27;: None, &#x27;last&#x27;: None, &#x27;color&#x27;: &#x27;orange&#x27;}
+            plain = {&#x27;dates&#x27;: 0, &#x27;rates&#x27;: 0, &#x27;first&#x27;: None, &#x27;last&#x27;: None}
+          check stderr:
+            Traceback (most recent call last):
+              File &quot;11dbb3a0-5b08-5e4c-bf77-03ea63793778.py&quot;, line 7, in &lt;module&gt;
+  … (3 more lines truncated)
+
+  Recovery
+    The agent disputes failing acceptance criteria; the claim is
+    unverified.
+    Run: drydock plan verify FxRates
+      Inspect the criteria and evidence before rebuilding.
+    Run: drydock plan repair FxRates
+      Repair confirmed mechanical defects, then verify before rebuilding.
+
+========================================================================
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

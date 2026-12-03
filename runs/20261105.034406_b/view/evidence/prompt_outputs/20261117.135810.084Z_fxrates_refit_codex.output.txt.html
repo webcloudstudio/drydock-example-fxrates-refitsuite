@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261117.135810.084Z_fxrates_refit_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261117.135810.084Z_fxrates_refit_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261117.135810.084Z_fxrates_refit_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>=== MANIFEST_ROWS ===
+## story 1: History order
+id:           ticket-006-history-order
+summary:      Add optional ascending or descending ordering to the currency history endpoint.
+implements:   changes/TICKET-006-Uat-History-Order.md
+context:      FEATURE-API-History.md, ARCHITECTURE.md, DATABASE.md
+depends:
+instructions: |
+  Update GET /history/{code} to accept an optional order query parameter limited to asc or desc.
+  Preserve ascending date order when order is omitted or asc; return the same points in newest-first order when order=desc.
+  Keep count, min, max, and mean invariant under ordering, using the existing history behavior and statistics rules.
+  Preserve existing date bounds, empty-range handling, and error behavior. Add or update tests covering desc reversal and unchanged summary statistics.
+state:        pending
+=== END MANIFEST_ROWS ===</pre></article>
+</main>
+</body>
+</html>

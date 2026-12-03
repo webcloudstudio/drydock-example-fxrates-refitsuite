@@ -1,0 +1,34 @@
+I'll start by looking at the build directory and the current application state.The `source` column and its declared row shape already exist in the persistence layer from the earlier TICKET-004 build, so this block only needs the API change. Next I'll check the venv and get a test baseline before editing.Baseline is 83 passing. The change is confined to `app_server/main.py`: add an `include` query parameter to both rate routes and attach a `sources` map only when `include=source` is given.Now the helper that reads the `include` value, placed beside `_is_strict`:Next I'll add tests in the style of the existing suite. I'll look at one existing file first to match its conventions.I'll write a focused test file. It reads expected sources back through the public `db.rates.get` rather than hardcoding `ECB`, and uses a unique date so it doesn't collide with other suites that share the store.Running the full suite now, which includes the new file:All 92 pass (83 existing plus 9 new). Next I'll run the ticket's declared acceptance check `uat-rates-source` verbatim against the shipped `db_session` fixture, since the harness will grade that exact text.`-I` drops `PYTHONPATH`, so I'll put the path in the script instead. I'm also pointing at a throwaway database so the check doesn't write into the shared test store.The check passed, but the output shows `CAP` rather than `USD`/`GBP`, which means the script didn't write what I expected. I need to understand that before trusting the result.The store holds the correct `USD`/`GBP` rows with source `ECB`, so the `CAP` in the response points at a bug in how rows are read back. I'll check the `list` and `get` output directly.The web app's view is inconsistent with the direct read. Its `/currencies` output includes ECB codes that my fresh store doesn't have, so it's reading a different database. I'll check which file the app actually opens.Found it: `database_dsn()` gives `DATABASE_URL` precedence over `DATABASE_PATH`, and the shell already has `DATABASE_URL` set to the harness test store. My `DATABASE_PATH` override was ignored, so the app read the shared store. The shared store is what `committed_session` tests write to by design, so the earlier 83/92-passing runs were valid. The check result I just printed was not isolated, though. I'll rerun it with `DATABASE_URL` cleared so it runs against my throwaway store.With the isolated store, the check passes: `rates` has `GBP` and `USD`, and `sources` maps each to `ECB`. I'll clean up the scratch files and review the final diff.The `include=source` change is in place for both rate routes, and the test suite passes (92 of 92).
+
+Two things to know:
+- **Scope:** The `source` column was already present from the earlier TICKET-004 build (`schema.sql`, `persistence/schema.py`). This block only changed the API, as the build instructions asked.
+- **Acceptance check:** I ran the ticket's `uat-rates-source` check against a throwaway store with `DATABASE_URL` cleared, and it passes. The first attempt was misleading: the shell has `DATABASE_URL` set, which overrides `DATABASE_PATH`, so my override was ignored. That run hit the shared store, and I've discarded that result.
+
+<blueprint-decisions>
+[{"spec":"FEATURE-API-Rates.md","severity":"Low","subject":"Unrecognised include values","decision":"Only the literal include=source adds the sources map. Other include values are ignored and the response is unchanged, mirroring how strict=true is handled. I did not return 422 for unknown values because the spec does not define one. Is that acceptable, or should unknown include values return 422?"}]
+</blueprint-decisions>
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_rates_source.py
+
+SUMMARY:
+- `GET /rates/{date}` and `GET /rates/latest` accept an optional `include` query parameter. With `include=source`, the response adds `"sources": {<code>: <source>}` with one entry per returned rate, read from the stored `source` column. Without it, the response is unchanged and has no `sources` key.
+- Date resolution, the 404/422 handling, `requested`/`date`/`base`, and the stored rate text are unchanged.
+- New tests in `tests/test_rates_source.py` (9 tests) cover:
+  - sources matching the stored values read back through `db.rates.get`
+  - ECB for loaded rates
+  - the `sources` key being absent without `include`, and for an unrecognised value
+  - the requested/effective dates being kept
+  - 404 and 422 still applying with `include=source`
+  - the `/rates/latest` route
+- Checks run:
+  - `sh bin/test.sh` → 92 passed, exit 0 (83 existing + 9 new).
+  - Ticket AC `uat-rates-source` run verbatim against an isolated store → PASS, with `sources` `{GBP: ECB, USD: ECB}`.
+  - `rates-source-default` and the DATABASE acceptance checks were not run here; they belong to the DATABASE block and are unchanged by this block.
+- Not committed, per the build rules.
+
+BLOCKERS:
+- None.

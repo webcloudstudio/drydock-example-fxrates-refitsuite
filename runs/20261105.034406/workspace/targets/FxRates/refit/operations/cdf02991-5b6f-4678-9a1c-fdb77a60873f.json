@@ -1,0 +1,57 @@
+{
+  "events": [
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "blueprint_id": "25dbefdb-6f55-47dd-8803-17e367accfc1",
+        "criterion_id": "2eb42b16-e561-5e52-9f32-2db9f59d3f1d",
+        "environment_commit": "5b7ee106c1a4ced9c149f65e667ff6afaf812630",
+        "environment_sha256": "130dc8709b01aedf520c8a73a8b855513ca53eb6c87bb7834b9573c485190eac",
+        "event": "criterion",
+        "event_id": "8b356d53-f4d1-444d-8d2c-dfaf0580888a",
+        "kind": "verification",
+        "recorded_at": "2026-11-25T03:37:59.933723+00:00",
+        "revision_sha256": "778618cc43d9e93212c0e6c94bbc670731c417077e90d856e73eb9bc94cb35fe",
+        "schema_version": 1,
+        "source_commit": "26e387be984a57f1df2ac4f4c0b5d08ea65c893a",
+        "specification_revision": 1,
+        "status": "VALID"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "25dbefdb-6f55-47dd-8803-17e367accfc1",
+        "event": "readiness",
+        "event_id": "cdf02991-5b6f-4678-9a1c-fdb77a60873f:0",
+        "operation_id": "cdf02991-5b6f-4678-9a1c-fdb77a60873f",
+        "reason": "criteria verified",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "READY_TO_BUILD"
+      }
+    }
+  ],
+  "expected_head": "6ea90a242f5b959cf880d4ae159f9d8a0eeb04ec",
+  "kind": "readiness",
+  "message": "Record FEATURE-API-Health-Stats_refit_001.md readiness READY_TO_BUILD",
+  "operation_id": "cdf02991-5b6f-4678-9a1c-fdb77a60873f",
+  "payload": {
+    "blueprint": "FEATURE-API-Health-Stats",
+    "evidence_paths": [
+      "MANIFEST.md"
+    ],
+    "payload_sha256": "3a5c0f0720f1590950ba86c0f4b47a0ff5f77742f1e70a139affd780414d6794",
+    "request_id": "0b6c3a52-6f0e-4a8e-9d43-2a7b1f5e9c01",
+    "story": {
+      "blueprint": "FEATURE-API-Health-Stats.md",
+      "filename": "FEATURE-API-Health-Stats_refit_001.md",
+      "title": "Verbose health"
+    },
+    "ticket_id": "25dbefdb-6f55-47dd-8803-17e367accfc1"
+  },
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "6ea90a242f5b959cf880d4ae159f9d8a0eeb04ec",
+  "writes": {}
+}

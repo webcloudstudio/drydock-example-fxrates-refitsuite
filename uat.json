@@ -1,0 +1,534 @@
+{
+  "target": "FxRates",
+  "expect": {
+    "verdict": "PASSED"
+  },
+  "sources": [
+    "sources/INSTRUCTIONS.md",
+    "sources/eurofxref-hist_2025-01.csv",
+    "sources/eurofxref-hist_2025-02-03_04.csv",
+    "sources/eurofxref-hist_bad.csv",
+    "bin/run.sh"
+  ],
+  "sea_trials": "inputs/SEA_TRIALS.md",
+  "technology_stack": "inputs/TECHNOLOGY_STACK.md",
+  "compass": "inputs/COMPASS.md",
+  "metadata": "inputs/METADATA.md",
+  "acceptance": {
+    "full": [
+      "sh",
+      "sources/run.sh"
+    ]
+  },
+  "requires_original_run": true,
+  "refit_phases": [
+    {
+      "id": "R01",
+      "title": "Blueprint edit: History default limit 100",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R01-change"
+          ],
+          "purpose": "Edit the History Blueprint: default limit 100"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn the change into Manifest work"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "scheduled",
+            "GET /history/{code}"
+          ],
+          "purpose": "Only History is reset"
+        },
+        {
+          "build": true,
+          "purpose": "Build what the refit reset, with repair"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "test",
+            "R01"
+          ],
+          "purpose": "35-check suite plus every live check through R01"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "Ticket: read-only CSV validator on Load",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R02-change"
+          ],
+          "purpose": "drydock refit add: validator ticket, four criteria"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn the change into Manifest work"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "scheduled",
+            "fxrates load"
+          ],
+          "purpose": "Only Load is reset"
+        },
+        {
+          "build": true,
+          "purpose": "Build what the refit reset, with repair"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "test",
+            "R02"
+          ],
+          "purpose": "35-check suite plus every live check through R02"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "Plain text, one owner: currencies prefix filter",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R03-change"
+          ],
+          "purpose": "Drop a request that names no Blueprint in the change inbox"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn the change into Manifest work"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "scheduled",
+            "GET /currencies"
+          ],
+          "purpose": "Routed to Currencies only"
+        },
+        {
+          "build": true,
+          "purpose": "Build what the refit reset, with repair"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "test",
+            "R03"
+          ],
+          "purpose": "35-check suite plus every live check through R03"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "Plain text, two owners: strict dates on rates and convert",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R04-change"
+          ],
+          "purpose": "Drop one request that touches two Blueprints"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn the change into Manifest work"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "scheduled",
+            "GET /rates/{date}",
+            "GET /convert"
+          ],
+          "purpose": "One ticket per owner: Rates and Convert"
+        },
+        {
+          "build": true,
+          "purpose": "Build what the refit reset, with repair"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "test",
+            "R04"
+          ],
+          "purpose": "35-check suite plus every live check through R04"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "Plain text, no owner: Slack bot service is refused",
+      "isolated": true,
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R05-change"
+          ],
+          "purpose": "Drop a request no Blueprint owns"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "expect_exit": 1,
+          "purpose": "drydock refit must refuse: no Blueprint owns this change"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "title": "Supersede: ticket B retires ticket A's criterion",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R06A-change"
+          ],
+          "purpose": "drydock refit add: ticket A, verbose health service fxrates"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn the change into Manifest work"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "scheduled",
+            "GET /health"
+          ],
+          "purpose": "Only Health-Stats is reset"
+        },
+        {
+          "build": true,
+          "purpose": "Build what the refit reset, with repair"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "test",
+            "R06A"
+          ],
+          "purpose": "35-check suite plus every live check through R06A"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R06B-change"
+          ],
+          "purpose": "drydock refit add: ticket B, service fx-rates contradicts A"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn the change into Manifest work"
+        },
+        {
+          "build": true,
+          "purpose": "Build what the refit reset, with repair"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "superseded"
+          ],
+          "purpose": "A's criterion is published SUPERSEDED by B's"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "test",
+            "R06B"
+          ],
+          "purpose": "35-check suite plus every live check through R06B"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "title": "Conflict that never resolves: one build, two contradictory tickets",
+      "isolated": true,
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R07-change"
+          ],
+          "purpose": "drydock refit add: stats color blue and stats color orange"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn the change into Manifest work"
+        },
+        {
+          "drydock": [
+            "build",
+            "{target}"
+          ],
+          "expect_exit": 1,
+          "purpose": "drydock build must exhaust repair and fail"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "unresolved"
+          ],
+          "purpose": "Nothing about the conflict is published"
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "title": "Database, storage only: index on (currency, date)",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R08-change"
+          ],
+          "purpose": "Edit DATABASE.md: add an index"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn the change into Manifest work"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "scheduled",
+            "DATABASE.md?",
+            "fxrates init?"
+          ],
+          "purpose": "No API or command Blueprint is reset"
+        },
+        {
+          "build": true,
+          "purpose": "Build what the refit reset, with repair"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "test",
+            "R06B"
+          ],
+          "purpose": "35-check suite plus every live check through R06B"
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "title": "Database, caller-visible: rates report their source",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R09-change"
+          ],
+          "purpose": "Request a source column returned by rates"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn the change into Manifest work"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "scheduled",
+            "GET /rates/{date}",
+            "DATABASE.md",
+            "fxrates init?",
+            "load_ecb_file?",
+            "fxrates load?"
+          ],
+          "purpose": "Rates and DATABASE are reset; unrelated Blueprints are untouched"
+        },
+        {
+          "build": true,
+          "purpose": "Build what the refit reset, with repair"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "test",
+            "R09"
+          ],
+          "purpose": "35-check suite plus every live check through R09"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "title": "Minor batch: three small changes, one refit, one build",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R10-change"
+          ],
+          "purpose": "Blueprint edit on Convert, inbox request on History, ticket on Health-Stats"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn the change into Manifest work"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "integrated",
+            "FEATURE-API-Convert.md"
+          ],
+          "purpose": "The Convert edit rolled in its tickets: LOGICAL_DELETE, stories closed"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "scheduled",
+            "GET /convert",
+            "GET /history/{code}",
+            "GET /health"
+          ],
+          "purpose": "Exactly Convert, History and Health-Stats"
+        },
+        {
+          "build": true,
+          "purpose": "Build what the refit reset, with repair"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "test",
+            "R10"
+          ],
+          "purpose": "35-check suite plus every live check through R10"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "Integrate the validator and service tickets",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "R11-integrate"
+          ],
+          "purpose": "drydock refit integrate: fold two tickets into their Blueprints"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: integration must schedule nothing"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "nothing-owed"
+          ],
+          "purpose": "Check there is nothing to build"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "title": "No change: refit schedules nothing",
+      "steps": [
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit with nothing changed"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "nothing-owed"
+          ],
+          "purpose": "Check there is nothing to build"
+        }
+      ]
+    }
+  ]
+}

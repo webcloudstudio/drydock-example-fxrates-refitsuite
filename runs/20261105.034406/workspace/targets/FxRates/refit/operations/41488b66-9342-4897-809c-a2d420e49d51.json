@@ -1,0 +1,60 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "99293ea3-3d76-4af6-a9b5-599a9e42a1d5",
+        "core_id": "99293ea3-3d76-4af6-a9b5-599a9e42a1d5",
+        "criteria": [
+          {
+            "criterion_id": "f8f78590-20e1-5eff-9af5-be7950bc494b",
+            "local_id": "history-range",
+            "revision_sha256": "63eb14dbbf7bba54222050af4152d344ec91428ba46f7131b86960227063ef66"
+          },
+          {
+            "criterion_id": "34b66b3a-4b9a-5288-8e7d-50bb446b3b9c",
+            "local_id": "history-empty-range",
+            "revision_sha256": "81c3775cff3bbc8cdd0986cc5aed2df3eb25078565e3686d07bd9922dc454d45"
+          },
+          {
+            "criterion_id": "35f32569-dd92-5888-b737-0c4fecf5e524",
+            "local_id": "history-errors",
+            "revision_sha256": "834d9f6604168ff1546257618085448b61c64569a85eed4596b72ba44a8fde43"
+          },
+          {
+            "criterion_id": "c874874c-c77f-5efe-81d8-ac351ff500f6",
+            "local_id": "uat-history-default-100",
+            "revision_sha256": "784c5823e994fa0b2ef5afb54f256a2f9f42ea26b44c6b1a4a839e129d6c67ee"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "41488b66-9342-4897-809c-a2d420e49d51:0",
+        "operation_id": "41488b66-9342-4897-809c-a2d420e49d51",
+        "parent_revision": 1,
+        "pure_integration": false,
+        "request_id": null,
+        "revision": 2,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-History.md",
+        "source_sha256": "b51639e22cd170672ac945ddea060ff6b4cefa9df5d7265e86033fb75c70b726"
+      }
+    }
+  ],
+  "expected_head": "1c3b424734d40321b53e0dd675b19b3a1456909d",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "41488b66-9342-4897-809c-a2d420e49d51",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "64391cc98a54a73a81bae72389340a8f01a979d7",
+  "writes": {
+    "blueprint/FEATURE-API-History.md": {
+      "post_sha256": "ea47330c8575c92835caec2dcd3abef4c46d696ab0938937b1943971276eccf0",
+      "pre_sha256": "ea47330c8575c92835caec2dcd3abef4c46d696ab0938937b1943971276eccf0"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261125.034102.247Z_fxrates_refit_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261125.034102.247Z_fxrates_refit_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261125.034102.247Z_fxrates_refit_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>````markdown
+## Change Set
+
+```sql
+ALTER TABLE rates ADD COLUMN source TEXT NOT NULL DEFAULT &#x27;ECB&#x27;;
+```
+
+## Programmatic Acceptance
+
+=== AC rates-source-default ===
+Intent: A newly stored rate reads back the default ECB source.
+Requires: python-package=pytest; scope=test
+
+from persistence.testing import db_session
+
+with db_session() as db:
+    db.rates.upsert(date=&quot;2099-01-02&quot;, currency=&quot;ZZZ&quot;, rate=&quot;0.943&quot;)
+    row = db.rates.get(date=&quot;2099-01-02&quot;, currency=&quot;ZZZ&quot;)
+    assert row is not None
+    assert row.source == &quot;ECB&quot;
+=== END AC rates-source-default ===
+````</pre></article>
+</main>
+</body>
+</html>

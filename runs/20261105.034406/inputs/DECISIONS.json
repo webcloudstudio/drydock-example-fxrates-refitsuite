@@ -1,0 +1,81 @@
+[
+  {
+    "id": "Q-001",
+    "type": "choice",
+    "severity": "material",
+    "origin": "plan",
+    "blueprint": "ARCHITECTURE.md",
+    "story": "application-foundation",
+    "status": "recommended",
+    "archived": false,
+    "title": "Organize the service as separate application, CLI, and persistence packages",
+    "description": "The sources define distinct FastAPI, command-line, and persistence contracts but do not prescribe their internal package layout. A separated layout keeps database access inside the generated persistence boundary and allows the API and CLI to share service behavior.",
+    "options": [
+      {
+        "value": "separate_packages",
+        "label": "Separate app_server, cli, and generated persistence packages"
+      },
+      {
+        "value": "single_package",
+        "label": "Keep API, CLI, and service logic in one application package"
+      }
+    ],
+    "system_choice": "separate_packages"
+  },
+  {
+    "id": "build-feature-api-health-stats_refit_001.md-accepted-values-for-verbose",
+    "type": "text",
+    "severity": "low",
+    "origin": "build",
+    "blueprint": "FEATURE-API-Health-Stats_refit_001.md",
+    "story": null,
+    "status": "recommended",
+    "archived": false,
+    "title": "Accepted values for verbose",
+    "description": "The spec names only verbose=true. I enabled the verbose response only for the exact string \"true\", matching the existing strict parameter. Values such as \"1\" or \"TRUE\" return the plain response. Is that acceptable?",
+    "options": [],
+    "system_choice": "The spec names only verbose=true. I enabled the verbose response only for the exact string \"true\", matching the existing strict parameter. Values such as \"1\" or \"TRUE\" return the plain response. Is that acceptable?"
+  },
+  {
+    "id": "build-feature-api-health-stats_refit_002.md-verbose-health-service-name",
+    "type": "text",
+    "severity": "material",
+    "origin": "build",
+    "blueprint": "FEATURE-API-Health-Stats_refit_002.md",
+    "story": null,
+    "status": "recommended",
+    "archived": false,
+    "title": "Verbose health service name",
+    "description": "Set the verbose /health service value to \"fx-rates\" as specified, and updated the existing verbose test to match. This makes the superseded refit_001 criterion uat-health-service-a (expecting \"fxrates\") fail. Is it acceptable to treat refit_002 as replacing that 001 expectation, or should the 001 criterion be amended or retired on replan?",
+    "options": [],
+    "system_choice": "Set the verbose /health service value to \"fx-rates\" as specified, and updated the existing verbose test to match. This makes the superseded refit_001 criterion uat-health-service-a (expecting \"fxrates\") fail. Is it acceptable to treat refit_002 as replacing that 001 expectation, or should the 001 criterion be amended or retired on replan?"
+  },
+  {
+    "id": "build-feature-api-health-stats_refit_003.md-currency-filter-matching-and-unknown-currency-response",
+    "type": "text",
+    "severity": "low",
+    "origin": "build",
+    "blueprint": "FEATURE-API-Health-Stats_refit_003.md",
+    "story": null,
+    "status": "recommended",
+    "archived": false,
+    "title": "Currency filter matching and unknown-currency response",
+    "description": "Options were case-insensitive matching (as /convert uppercases its codes) or exact matching (as /history does). I implemented exact matching, so ?currency=usd returns zeros; an unknown currency returns dates=0, rates=0, first=null, last=null, matching the empty-store shape. Is that acceptable, or should it uppercase the code?",
+    "options": [],
+    "system_choice": "Options were case-insensitive matching (as /convert uppercases its codes) or exact matching (as /history does). I implemented exact matching, so ?currency=usd returns zeros; an unknown currency returns dates=0, rates=0, first=null, last=null, matching the empty-store shape. Is that acceptable, or should it uppercase the code?"
+  },
+  {
+    "id": "build-feature-ecb-load-command_refit_001.md-row-numbering-in-validate-diagnostics",
+    "type": "text",
+    "severity": "low",
+    "origin": "build",
+    "blueprint": "FEATURE-ECB-Load-Command_refit_001.md",
+    "story": null,
+    "status": "recommended",
+    "archived": false,
+    "title": "Row numbering in validate diagnostics",
+    "description": "Options were a true physical line count or the CSV record index already used by load. I reused load's record-index numbering through the shared parser, so validate and load report the same row numbers. These coincide for ECB files, which contain no quoted embedded newlines. Acceptable, or should a physical line counter be introduced on replan?",
+    "options": [],
+    "system_choice": "Options were a true physical line count or the CSV record index already used by load. I reused load's record-index numbering through the shared parser, so validate and load report the same row numbers. These coincide for ECB files, which contain no quoted embedded newlines. Acceptable, or should a physical line counter be introduced on replan?"
+  }
+]

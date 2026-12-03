@@ -1,0 +1,17 @@
+=== MANIFEST_ROWS ===
+## story 1: Filter currencies by prefix
+id:           ticket-001-uat-currencies-prefix
+summary:      GET /currencies accepts an optional `prefix` query parameter that filters the returned currency codes.
+implements:   changes/TICKET-001-Uat-Currencies-Prefix.md
+context:      FEATURE-API-Currencies.md, ARCHITECTURE.md, DATABASE.md
+depends:
+instructions: |
+  Change GET /currencies to accept an optional `prefix` query parameter.
+  - When `prefix` is supplied, return only currencies whose code starts with that prefix, sorted ascending.
+  - When `prefix` is not supplied, the response must be unchanged: the ascending set of currencies with at least one stored rate.
+  - `base` is always `EUR` in both cases.
+  - Read rates only through the generated persistence library; do not access the database directly.
+  - Verify against the ticket's acceptance condition `uat-currencies-prefix`: seeding QQA, QQB and QXA, `?prefix=QQ` yields `["QQA", "QQB"]`, and the unfiltered list contains all three in sorted order.
+  - Do not change the existing `currencies-endpoint` or `currencies-empty-store` behaviour defined in the parent spec.
+state:        pending
+=== END MANIFEST_ROWS ===

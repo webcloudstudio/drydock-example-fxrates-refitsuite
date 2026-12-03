@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/38-refit-R04-4-build-1.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/38-refit-R04-4-build-1.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/38-refit-R04-4-build-1.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: ticket-002-strict-dates-convert, ticket-003-strict-dates-rates
+git: baseline FxRates 0d89a0ee6bc5
+
+BLOCK block-9  name=&quot;Block 9 · Service&quot;  calls_max=7
+  story=ticket-002-strict-dates-convert  &quot;Strict dates for convert&quot;
+  story=ticket-003-strict-dates-rates  &quot;Strict dates for rates&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-5.6-luna
+git: block-9 | changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md, changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md | call=1 | app=49a8c5dccbf6 target=794992d15dc6
+    result=ok  rc=0  execution=20261117.134821.858Z-9563541e
+    status  7/7 checks passed
+      story=ticket-002-strict-dates-convert  7/7 checks passed
+        check=a21a724d-85a1-5d86-818d-4f3e7a322468  PASS
+        check=bf1d093a-f3dc-5818-a715-63848d5cd800  PASS
+        check=5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d  PASS
+        check=c335e5bd-af83-5099-aaa9-e7a8a3fb51a6  PASS
+        check=d697fdd1-ea3c-5778-b915-8e2af0c78837  PASS
+        check=dedf6d7b-3761-563b-bfd8-82082e699dde  PASS
+        check=5947b801-1af7-5566-9594-bfaa7bbc75aa  PASS
+git: block-9 | changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md, changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md | call=1 | app=unchanged target=3c02aedd0928
+
+  DONE  story=ticket-002-strict-dates-convert  state=closed/implemented  execution=20261117.134821.858Z-9563541e  elapsed=2m04s
+git: block-9 | changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md, changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md | step_completed | app=unchanged target=ba730089bfcd
+git: build complete FxRates a4e7dc0abfa6
+cleanup: removed 1 candidate
+
+result: 2 built, 0 failed, 0 unchanged
+elapsed: 2 minutes 4 seconds
+time: agent 1m53s (1 calls) · checks 11s (2 runs, 14 checks) · other 1s
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

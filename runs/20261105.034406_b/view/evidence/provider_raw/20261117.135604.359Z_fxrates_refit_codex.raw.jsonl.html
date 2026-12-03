@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/provider_raw/20261117.135604.359Z_fxrates_refit_codex.raw.jsonl</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/provider_raw/20261117.135604.359Z_fxrates_refit_codex.raw.jsonl</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/provider_raw/20261117.135604.359Z_fxrates_refit_codex.raw.jsonl">Raw file</a></div></header>
+<article class="doc"><pre>{&quot;type&quot;:&quot;thread.started&quot;,&quot;thread_id&quot;:&quot;01a1e9cb-1b18-7b30-8f2e-7a4b14799ced&quot;}
+{&quot;type&quot;:&quot;turn.started&quot;}
+{&quot;type&quot;:&quot;item.completed&quot;,&quot;item&quot;:{&quot;id&quot;:&quot;item_0&quot;,&quot;type&quot;:&quot;agent_message&quot;,&quot;text&quot;:&quot;## Change Set\n\n```sql\nALTER TABLE rates ADD COLUMN source TEXT NOT NULL DEFAULT &#x27;ECB&#x27;;\n```\n\n## Programmatic Acceptance\n\n=== AC rates-source-default ===\nIntent: A newly stored rate reads back the default ECB source.\nRequires: python-package=pytest; scope=test\n\nfrom persistence.testing import db_session\n\nwith db_session() as db:\n    db.rates.upsert(date=\&quot;2099-01-02\&quot;, currency=\&quot;ZZZ\&quot;, rate=\&quot;0.943\&quot;)\n    row = db.rates.get(date=\&quot;2099-01-02\&quot;, currency=\&quot;ZZZ\&quot;)\n    assert row is not None\n    assert row.source == \&quot;ECB\&quot;\n=== END AC rates-source-default ===&quot;}}
+{&quot;type&quot;:&quot;turn.completed&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:15316,&quot;cached_input_tokens&quot;:10112,&quot;cache_write_input_tokens&quot;:0,&quot;output_tokens&quot;:176,&quot;reasoning_output_tokens&quot;:30}}
+</pre></article>
+</main>
+</body>
+</html>

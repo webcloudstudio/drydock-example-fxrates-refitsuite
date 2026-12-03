@@ -1,0 +1,13 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+
+SUMMARY:
+Added `/stats?verbose=true` with `"color": "orange"` while preserving plain responses. Tests pass: 54 pytest tests and all 35 staged checks.
+
+Restart required — run the start script or equivalent.
+
+BLOCKERS:
+- None

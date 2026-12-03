@@ -1,0 +1,92 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38",
+        "core_id": "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38",
+        "criteria": [
+          {
+            "criterion_id": "e975eb61-e1f3-5ddc-aa5f-1a890cb53def",
+            "local_id": "health-endpoint",
+            "revision_sha256": "9ec789d0f5bfcd9f9d6936f0856edc63e7e260aea33c562e5637d01a00efc68b"
+          },
+          {
+            "criterion_id": "87547704-92f3-5e55-8ba5-0ea4d55a0aaf",
+            "local_id": "stats-empty-store",
+            "revision_sha256": "88dad1cf433aab8f0f232caab84058c8eeef7346a3a7b260549ccb1946166116"
+          },
+          {
+            "criterion_id": "db292c30-ed7d-5268-a9db-5d45468445f6",
+            "local_id": "stats-populated-store",
+            "revision_sha256": "3c8c0f6e6a665077ae6f86210abdc2ab1e24a6d14eca8f28167cd9d9fb7910b7"
+          },
+          {
+            "criterion_id": "bb6f5b32-84de-5feb-acc6-d81635cf7849",
+            "local_id": "integrated-bb6f5b32-84de-5feb-acc6-d81635cf7849",
+            "origin_blueprint_id": "b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c",
+            "revision_sha256": "e445ca80c71799f8da5c81d393fcf507913213d9e9ae06c8a95b8adbb40ddc7c"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "724cc1da-1860-4f44-94f4-2b0460b345d5:0",
+        "integration_base": 1,
+        "integration_parents": {
+          "b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c": 1
+        },
+        "operation_id": "724cc1da-1860-4f44-94f4-2b0460b345d5",
+        "parent_revision": 1,
+        "pure_integration": true,
+        "request_id": null,
+        "retired_criteria": [
+          "2eb42b16-e561-5e52-9f32-2db9f59d3f1d"
+        ],
+        "revision": 2,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-Health-Stats.md",
+        "source_sha256": "0defb07f1943958f9143f9a13aa5021c99fe7ee05905853217205f3c305fee92"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c",
+        "core_id": "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38",
+        "core_revision": 2,
+        "event": "integrated",
+        "event_id": "724cc1da-1860-4f44-94f4-2b0460b345d5:1",
+        "operation_id": "724cc1da-1860-4f44-94f4-2b0460b345d5",
+        "reason": "explicit ticket integration",
+        "recorded_at": "2026-11-25T03:45:14.620007+00:00",
+        "revision": 1,
+        "schema_version": 1,
+        "source_commit": null
+      }
+    }
+  ],
+  "expected_head": "23d276a2f17a5e38f9db4dbeb978d6d156fd7aad",
+  "kind": "integration",
+  "message": "Integrate selected Refit tickets",
+  "operation_id": "724cc1da-1860-4f44-94f4-2b0460b345d5",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "ae09d684934e096fa24c196cdf598cf5a45d08f2",
+  "writes": {
+    "MANIFEST.md": {
+      "post_sha256": "9b3d08c542f895963f7070dd61c8a264efa1cd0eb838113cab702976866defc9",
+      "pre_sha256": "fad624f8cebe897d58cfadfd18fc240da60c2c1a9ecde4598ac65ba91d231bb7"
+    },
+    "blueprint/FEATURE-API-Health-Stats.md": {
+      "post_sha256": "caa0e8f6e54e5e5165485e908623c5b4f522ee1768d906bbec2c39cc548693f9",
+      "pre_sha256": "0592b948eb203244b08a8f1bc26f4c33e41da613a7953dbb4b63b63d079b23e6"
+    },
+    "blueprint/FEATURE-API-Health-Stats_refit_002.md": {
+      "post_sha256": "6d7e86d27d2566584308572f12db41cdddb58f843cd8661df02a97ba0851060a",
+      "pre_sha256": "6d7e86d27d2566584308572f12db41cdddb58f843cd8661df02a97ba0851060a"
+    }
+  }
+}

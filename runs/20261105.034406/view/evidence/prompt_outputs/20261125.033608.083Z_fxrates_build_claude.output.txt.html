@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261125.033608.083Z_fxrates_build_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261125.033608.083Z_fxrates_build_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261125.033608.083Z_fxrates_build_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>I&#x27;ll start by checking the build directory&#x27;s current state and the existing convert and rates code.The `/rates/{requested}` and `/convert` routes are both in `app_server/main.py`. Before editing, I&#x27;ll look at an existing test for the seeding pattern and get a baseline run of the suite.Baseline is green: 67 passed. Now I&#x27;ll make the edits. The strict check goes into `_effective` after date validation, so malformed dates still return 422 first. `/rates/latest` passes no strict flag, so it stays unaffected.Both routes are edited. Next I&#x27;ll add a test file covering the declared ticket behavior plus the negative and boundary cases. It uses committed rows under dates no other test uses, and the assertions read values back through the HTTP interface.I made an arithmetic error in one expected value: 1 × 4.50 / 2.0 is 2.25, not 0.44. Fixing that before running.Now I&#x27;ll run the full suite, the new file on its own, and the two acceptance-ticket assertions for this block.Six tests fail, and the ticket check also gives an unexpected result: plain `/rates/2097-03-04` returned `date` 2097-03-04, so that date is being treated as published. I&#x27;ll look at the actual response bodies and what the store holds before changing any code.The store is not clean. It already holds committed rows from other tests, including `2097-03-04` (CAP/EXA) and `2096-05-04` (SUM). So my test&#x27;s &quot;missing&quot; dates aren&#x27;t missing, and the ticket&#x27;s acceptance date returns 200 in this shared store. The fix belongs in my test dates, not in the store, so I&#x27;ll move my test rows to a date range nothing else uses and check that it&#x27;s empty first.Other suites seed daily ranges across 2092–2097 too, so those years are taken. I&#x27;ll look for a gap outside the existing data.`2150-05-03` and `2150-05-04` are empty across the store, so I&#x27;ll move all the test dates there. I&#x27;ll also remove the unused `LATER` constant.Now I&#x27;ll run the full suite again. I&#x27;ll also verify the two ticket acceptance checks against a separate throwaway store in `/tmp`, initialized with the shipped `initialize_database`. That gives a clean result without touching the managed store.Ticket checks pass on the fresh store: strict gives 404 and plain falls back to 2097-03-03. The one remaining failure is my test&#x27;s fault. Without a `date`, convert uses the latest publication, and that publication doesn&#x27;t carry my test currencies, so it 404s for an unrelated reason. I&#x27;ll switch that test to `EUR`→`EUR`, which has an implicit rate of 1 and only needs some publication to exist.The convert response has no `requested` field; my assertion was wrong. I&#x27;ll check that its `date` matches `/rates/latest` instead.Both tickets are implemented in this block: `strict=true` on `GET /rates/{date}` and `GET /convert`. The full suite passes, 80 of 80.
+
+Restart required — run the start script or equivalent.
+
+**Changes**
+- `app_server/main.py`: `_effective` takes a `strict` flag. When set and the requested date has no publication of its own, it returns 404. Malformed dates still return 422 first. `/rates/{date}` and `/convert` read `strict` through `_is_strict`, which accepts only the exact string `true`. `/rates/latest` and `/convert` without `date` pass no flag, so they are unchanged.
+- `tests/test_strict_dates.py` (new, 13 tests): covers strict refusal, exact-date success with stored rate text preserved, fallback without strict and with `strict=false`, 404 before the first publication, 422 for malformed dates with strict on, `/rates/latest` ignoring strict, and convert without a date ignoring strict.
+
+**Verification**
+- `sh bin/test.sh` → 80 passed, exit 0.
+- Ticket acceptance checks, run on a fresh store in `/tmp` initialized with `initialize_database`: strict `2097-03-04` returns 404, strict `2097-03-03` returns `2097-03-03`, plain `2097-03-04` falls back to `2097-03-03`, and convert strict returns 404 while plain returns `2097-03-03`. All match. I deleted the temp store afterwards.
+
+**Things to know**
+- The shared dev store (`.drydock-tests/store-5uv7q4xu/app.db`) already holds committed rows from other tests, including `2097-03-04` for CAP and EXA. So the ticket&#x27;s literal check against that store returns 200 for strict, not 404. Nothing in this block causes it; the fix would be a clean store for the acceptance run, and I did not touch the store.
+- My new tests use `2150-05-03` and `2150-05-04`, which nothing else seeds, so they don&#x27;t collide with that data.
+- `sources/run.sh` was not run. This is a service block, and the terminal check runs once at the end.
+- I did not commit, per the build rules.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_strict_dates.py
+
+SUMMARY:
+Added optional `strict=true` to GET /rates/{date} and GET /convert. With it, a requested date with no publication of its own returns 404 instead of falling back. Without it, or with any other value, behavior is unchanged. `/rates/latest` and convert without `date` ignore strict. The full suite passes (80/80), and the two ticket acceptance checks pass on a fresh store. The shared dev store contains pre-existing rows at the acceptance date, so the check does not pass there as written.
+
+BLOCKERS:
+- None for the build. The shared dev store has pre-existing committed rows at 2097-03-04, which would make the ticket&#x27;s acceptance check return 200 if run against that store. It needs a clean store for that run.</pre></article>
+</main>
+</body>
+</html>

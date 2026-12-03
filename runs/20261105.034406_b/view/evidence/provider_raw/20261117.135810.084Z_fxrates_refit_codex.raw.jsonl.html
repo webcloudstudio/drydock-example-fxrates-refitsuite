@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/provider_raw/20261117.135810.084Z_fxrates_refit_codex.raw.jsonl</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/provider_raw/20261117.135810.084Z_fxrates_refit_codex.raw.jsonl</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/provider_raw/20261117.135810.084Z_fxrates_refit_codex.raw.jsonl">Raw file</a></div></header>
+<article class="doc"><pre>{&quot;type&quot;:&quot;thread.started&quot;,&quot;thread_id&quot;:&quot;01a1e9cd-0624-7343-8022-715768133a6b&quot;}
+{&quot;type&quot;:&quot;turn.started&quot;}
+{&quot;type&quot;:&quot;item.completed&quot;,&quot;item&quot;:{&quot;id&quot;:&quot;item_0&quot;,&quot;type&quot;:&quot;agent_message&quot;,&quot;text&quot;:&quot;=== MANIFEST_ROWS ===\n## story 1: History order\nid:           ticket-006-history-order\nsummary:      Add optional ascending or descending ordering to the currency history endpoint.\nimplements:   changes/TICKET-006-Uat-History-Order.md\ncontext:      FEATURE-API-History.md, ARCHITECTURE.md, DATABASE.md\ndepends:\ninstructions: |\n  Update GET /history/{code} to accept an optional order query parameter limited to asc or desc.\n  Preserve ascending date order when order is omitted or asc; return the same points in newest-first order when order=desc.\n  Keep count, min, max, and mean invariant under ordering, using the existing history behavior and statistics rules.\n  Preserve existing date bounds, empty-range handling, and error behavior. Add or update tests covering desc reversal and unchanged summary statistics.\nstate:        pending\n=== END MANIFEST_ROWS ===&quot;}}
+{&quot;type&quot;:&quot;turn.completed&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:16381,&quot;cached_input_tokens&quot;:12800,&quot;cache_write_input_tokens&quot;:0,&quot;output_tokens&quot;:311,&quot;reasoning_output_tokens&quot;:121}}
+</pre></article>
+</main>
+</body>
+</html>

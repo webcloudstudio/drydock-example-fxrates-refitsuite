@@ -1,0 +1,27 @@
+I'll start by inspecting the build directory and the current state of the application files.The history route already exists, but it returns every point. The spec adds a default cap of the newest 100 points when no bounds are given, and that's the gap to close. Before editing, I'll get a baseline from the existing test suite.Baseline is green: 42 passed. Now I'll add the default newest-100 cap, applied only when neither bound is supplied.Next I'll add project tests for the new behavior, following the existing `committed_session` pattern with a currency code unique to each test.Now I'll run the full suite, which includes the new tests and the existing 42.All 48 pass. Next I'll run the four declared acceptance assertions for this story (the three `history-*` ones plus `uat-history-default-100`) in a scratch script outside the application tree, against a throwaway database.The 404 is from my scratch script, not the app. Outside the acceptance harness, `db_session()` rolls back on exit, so the seeded rows never reach the app. I'll switch the scratch script to `committed_session()`, which the project's own tests use.All four declared assertions pass. I'll clean up the scratch files and confirm the changed-file list from git.The history endpoint now returns at most the newest 100 points when no bounds are given. The project suite passes (48 tests, including 6 new ones), and the four declared history assertions pass.
+
+FILES CHANGED are listed below. I did not commit anything.
+
+**What changed**
+- `app_server/main.py`: added `DEFAULT_HISTORY_LIMIT = 100`. When neither `start` nor `end` is supplied, the points are cut to the newest 100 in ascending date order before count and statistics are computed. Bounded requests are not capped.
+- `tests/test_history_api.py`: new tests for the 201-point cap, exactly 100 points, summary over only the returned points, bounded requests not capped, a start-only bound not capped, and exact half-even mean.
+
+**Choice I made**
+- The spec says "when no bounds are supplied," so I applied the cap only when both `start` and `end` are absent. A request with only `start` or only `end` returns all matching points. If you meant any bound should lift the cap, that is a one-line change.
+
+**Checks run**
+- `sh bin/test.sh` (pytest -q): 42 passed before the change, 48 passed after.
+- The declared assertions `history-range`, `history-empty-range`, `history-errors`, and `uat-history-default-100` were run in a scratch script against a throwaway SQLite store with `committed_session`. All four passed. I did not run the Drydock harness itself, so its verdict is still pending.
+- I did not run `sources/run.sh`. It is the terminal story and is outside this block's scope.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_history_api.py
+
+SUMMARY:
+Added the default newest-100-point cap to `GET /history/{code}` for unbounded requests, with count and summary computed over the returned points. Added project tests covering the cap, boundaries, bounded requests, and exact mean. The full project suite passes (48 tests), and the four declared history assertions pass in a scratch run.
+
+BLOCKERS:
+- None.

@@ -1,0 +1,15 @@
+The `/currencies` route is in `app_server/main.py`, and `db.rates.list()` has no currency filter, so I'll apply the prefix filter on the rows the generated query returns.Next, I'll add tests beside the existing service tests for the prefix behaviour, using the TestClient and reading the JSON back.The full suite passes (67 tests, including the 4 new ones). I'll check that only the intended files changed.RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_currencies_prefix.py
+
+SUMMARY:
+- `GET /currencies` now takes an optional `prefix` query parameter. When it is supplied, the response keeps only currency codes that start with it, still sorted ascending. Without it the response is unchanged, and `base` is always `EUR`.
+- Rows still come only from the generated `db.rates.list()` call. The prefix is applied to those results in Python, because the generated list operation has no currency filter.
+- Prefix matching is case-sensitive, and an empty prefix behaves like no filter. I chose both because the ticket does not say otherwise and ISO codes are uppercase.
+- Added `tests/test_currencies_prefix.py` with four tests: the ticket's `QQ` case (`["QQA", "QQB"]`), a prefix with no match returning an empty list, the unfiltered list containing all seeded codes in sorted order, and case sensitivity. Each test reads back the JSON body.
+- Checks run: `sh bin/test.sh` → `67 passed in 1.67s`. This includes the existing `currencies-endpoint` and `currencies-empty-store` behaviour. I did not run `sources/run.sh`; the ticket's acceptance block was not run as a separate file, but its assertions are covered by the first and third new tests.
+
+BLOCKERS:
+- None.

@@ -1,0 +1,57 @@
+{
+  "events": [
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "blueprint_id": "b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c",
+        "criterion_id": "bb6f5b32-84de-5feb-acc6-d81635cf7849",
+        "environment_commit": "5b7ee106c1a4ced9c149f65e667ff6afaf812630",
+        "environment_sha256": "130dc8709b01aedf520c8a73a8b855513ca53eb6c87bb7834b9573c485190eac",
+        "event": "criterion",
+        "event_id": "3813be9c-fc06-4cc3-aeb7-6096f8f3b8a6",
+        "kind": "verification",
+        "recorded_at": "2026-11-25T03:38:39.050400+00:00",
+        "revision_sha256": "e445ca80c71799f8da5c81d393fcf507913213d9e9ae06c8a95b8adbb40ddc7c",
+        "schema_version": 1,
+        "source_commit": "985b8716a75e4e386af5fe9dc6102c8822b7d170",
+        "specification_revision": 1,
+        "status": "VALID"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c",
+        "event": "readiness",
+        "event_id": "94f83665-16a6-43c4-8ec0-103609fe6005:0",
+        "operation_id": "94f83665-16a6-43c4-8ec0-103609fe6005",
+        "reason": "criteria verified",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "READY_TO_BUILD"
+      }
+    }
+  ],
+  "expected_head": "c93ae7c1b06fcecee384a7755e1c13f8668b2f24",
+  "kind": "readiness",
+  "message": "Record FEATURE-API-Health-Stats_refit_002.md readiness READY_TO_BUILD",
+  "operation_id": "94f83665-16a6-43c4-8ec0-103609fe6005",
+  "payload": {
+    "blueprint": "FEATURE-API-Health-Stats",
+    "evidence_paths": [
+      "MANIFEST.md"
+    ],
+    "payload_sha256": "e5c9b6abfc7dc7e9481604f24781ba0f98c4488c7ca3bd050d3cec6ad29a81f6",
+    "request_id": "0b6c3a52-6f0e-4a8e-9d43-2a7b1f5e9c02",
+    "story": {
+      "blueprint": "FEATURE-API-Health-Stats.md",
+      "filename": "FEATURE-API-Health-Stats_refit_002.md",
+      "title": "Rename the service"
+    },
+    "ticket_id": "b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c"
+  },
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "c93ae7c1b06fcecee384a7755e1c13f8668b2f24",
+  "writes": {}
+}

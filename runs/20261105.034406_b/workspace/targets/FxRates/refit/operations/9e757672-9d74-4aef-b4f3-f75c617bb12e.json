@@ -1,0 +1,75 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "f49fb421-d495-40eb-8efc-63b0f71561ef",
+        "core_id": "99293ea3-3d76-4af6-a9b5-599a9e42a1d5",
+        "criteria": [
+          {
+            "criterion_id": "acf990e7-d415-5a5f-ba4a-44ae185fe0f2",
+            "local_id": "uat-history-order",
+            "revision_sha256": "889a535797320e3063c8ef9f221728043bc7906405abf1692428cff050602804"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "9e757672-9d74-4aef-b4f3-f75c617bb12e:0",
+        "operation_id": "9e757672-9d74-4aef-b4f3-f75c617bb12e",
+        "parent_revision": null,
+        "request_id": "abf8bdff-6619-4d1f-b4e5-dc93e505b593",
+        "revision": 1,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/changes/TICKET-006-Uat-History-Order.md",
+        "source_sha256": "985fc7350075351101b87364d7f40cb04f998fbc5077196ade48efddc5503be8"
+      }
+    },
+    {
+      "file": "requests.jsonl",
+      "record": {
+        "core_id": "99293ea3-3d76-4af6-a9b5-599a9e42a1d5",
+        "event": "request",
+        "event_id": "9e757672-9d74-4aef-b4f3-f75c617bb12e:1",
+        "operation_id": "9e757672-9d74-4aef-b4f3-f75c617bb12e",
+        "ordinal": 1,
+        "payload_sha256": "71ab78fe0a26b7bbeff96e607dae8773155c3be9783cb2263c9a2ff2980437a8",
+        "received_at": "2026-11-17T13:58:09.849240+00:00",
+        "request_id": "abf8bdff-6619-4d1f-b4e5-dc93e505b593",
+        "schema_version": 1,
+        "source_kind": "ticket-file",
+        "source_ref": "uat-history-order.md#1736f3ad823b",
+        "text": "---\ndrydock_id: TICKET-006\ndrydock_subject: History order\ndrydock_description: # History order Change GET /history/{code}: accept an optional `order` query parameter, `asc` or `desc`. `desc` returns the same points newest first. `asc` and no parameter keep ascending order. `count`, `min`, `max` and `mean` do not depen\ndrydock_create_dtm: 2026-11-17T13:58:09.844528+00:00\ndrydock_source_dtm: 2026-11-17T13:58:09.844528+00:00\ndrydock_source: ticket-file\ndrydock_source_ref: uat-history-order.md#1736f3ad823b\ndrydock_amends: FEATURE-API-History.md\ndrydock_kind: blueprint\ndrydock_operation: change\n---\n\n## Change\n\n# History order Change GET /history/{code}: accept an optional `order` query parameter, `asc` or `desc`. `desc` returns the same points newest first. `asc` and no parameter keep ascending order. `count`, `min`, `max` and `mean` do not depen\n\n## Contract Delta\n\nTo be established from the source ticket and the amended Blueprint.\n\n## Source Evidence\n\n# History order\n\nChange GET /history/{code}: accept an optional `order` query parameter, `asc` or\n`desc`. `desc` returns the same points newest first. `asc` and no parameter keep ascending order.\n`count`, `min`, `max` and `mean` do not depend on order.\n\n=== AC uat-history-order ===\nIntent: History order=desc returns the same points newest first.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\nfrom persistence.testing import db_session\n\nwith db_session() as db:\n    for day, usd in ((\"2097-07-01\", \"2\"), (\"2097-07-02\", \"3\"), (\"2097-07-03\", \"4\")):\n        db.rates.upsert(date=day, currency=\"USD\", rate=usd)\n        db.rates.upsert(date=day, currency=\"GBP\", rate=\"8\")\nclient = web_client()\n\nplain = client.get(\"/history/USD?start=2097-07-01&end=2097-07-03\").json()\ndesc = client.get(\"/history/USD?start=2097-07-01&end=2097-07-03&order=desc\").json()\nassert desc[\"points\"] == list(reversed(plain[\"points\"]))\nassert {k: desc[k] for k in (\"count\", \"min\", \"max\", \"mean\")} == {\n    k: plain[k] for k in (\"count\", \"min\", \"max\", \"mean\")\n}\n=== END AC uat-history-order ===\n\n## Acceptance Conditions\n\nTo be established during refit matching.\n\n## Impact\n\nOwner: FEATURE-API-History.md\n",
+        "ticket_id": "f49fb421-d495-40eb-8efc-63b0f71561ef"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "f49fb421-d495-40eb-8efc-63b0f71561ef",
+        "event": "readiness",
+        "event_id": "9e757672-9d74-4aef-b4f3-f75c617bb12e:2",
+        "operation_id": "9e757672-9d74-4aef-b4f3-f75c617bb12e",
+        "reason": "revision awaiting verification",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    }
+  ],
+  "expected_head": "7cadc09bbb263cd1a93acdb26d6a26a9a2224b16",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "9e757672-9d74-4aef-b4f3-f75c617bb12e",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "837afdb79b75651b6167a2c23afaa9791f9a67d7",
+  "writes": {
+    "blueprint/changes/TICKET-006-Uat-History-Order.md": {
+      "post_sha256": "fe33aa8b3b98d232c0a27da9dccd94427fe19baa311aa49eb2883bed29102ef6",
+      "pre_sha256": "3ad4a2c2194de13102e92cee76eaa8f09ecbbaa67765c100533cd95c47cc72c0"
+    }
+  }
+}

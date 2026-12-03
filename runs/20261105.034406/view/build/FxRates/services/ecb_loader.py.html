@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/services/ecb_loader.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/services/ecb_loader.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/services/ecb_loader.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Complete-file validation and loading for ECB history CSV files.&quot;&quot;&quot;
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from persistence import open_database
+from services.ecb_validation import count_parsed, parse_ecb_file
+
+
+def database_dsn() -&gt; str:
+    return os.environ.get(&quot;DATABASE_URL&quot;) or os.environ.get(&quot;DATABASE_PATH&quot;) or &quot;data/app.db&quot;
+
+
+def load_ecb_file(path: str | Path) -&gt; tuple[int, int]:
+    &quot;&quot;&quot;Validate a whole ECB CSV, then upsert accepted rates; return date and rate counts.&quot;&quot;&quot;
+    parsed = parse_ecb_file(path)
+    db = open_database(database_dsn())
+    try:
+        for date_text, currency, rate in parsed:
+            db.rates.upsert(date=date_text, currency=currency, rate=rate)
+    finally:
+        db.close()
+    return count_parsed(parsed)
+</pre></article>
+</main>
+</body>
+</html>

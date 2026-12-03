@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/changes/uat-rates-source.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/changes/uat-rates-source.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates/blueprint/changes/uat-rates-source.md">Raw file</a></div></header>
+<article class="doc"><h1>Record each rate&#x27;s source</h1>
+<p>Add a <code>source</code> column to the rates table: TEXT NOT NULL DEFAULT &#x27;ECB&#x27;. Every existing and loaded rate gets <code>ECB</code>. GET /rates/{date} and GET /rates/latest accept an optional <code>include=source</code> query parameter; with it the response adds <code>&quot;sources&quot;: {&lt;code&gt;: &lt;source&gt;, ...}</code> with one entry per returned rate. Without it the response is unchanged.</p>
+<p>=== AC uat-rates-source ===<br>Intent: Rates with include=source report each rate&#x27;s source; plain rates are unchanged.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: db.rates.upsert(date=&quot;2097-05-05&quot;, currency=&quot;USD&quot;, rate=&quot;2&quot;) db.rates.upsert(date=&quot;2097-05-05&quot;, currency=&quot;GBP&quot;, rate=&quot;4&quot;) client = web_client() body = client.get(&quot;/rates/2097-05-05?include=source&quot;).json() assert body[&quot;sources&quot;] == {code: &quot;ECB&quot; for code in body[&quot;rates&quot;]} assert &quot;sources&quot; not in client.get(&quot;/rates/2097-05-05&quot;).json() === END AC uat-rates-source ===</p></article>
+</main>
+</body>
+</html>

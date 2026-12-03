@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261125.033554.174Z_fxrates_refit_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261125.033554.174Z_fxrates_refit_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261125.033554.174Z_fxrates_refit_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>```
+=== MANIFEST_ROWS ===
+## story 1: Strict dates for rates
+id:           ticket-003-uat-strict-dates-rates
+summary:      Add optional strict=true handling to GET /rates/{date} that returns 404 when the requested date has no publication of its own.
+implements:   changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md
+context:      FEATURE-API-Rates.md, ARCHITECTURE.md, DATABASE.md
+depends:
+instructions: |
+  Implement only the FEATURE-API-Rates.md part of the request. Do not implement TICKET-002 (GET /convert), which belongs to FEATURE-API-Convert.md.
+
+  Add an optional `strict` query parameter to GET /rates/{date}. Parse `strict=true` as enabled; treat absence as the existing behavior.
+
+  - With strict=true and no stored publication dated exactly the requested date, return 404.
+  - With strict=true and a stored publication dated exactly the requested date, return 200 with the same body shape as today, where `date` equals the requested date.
+  - Without strict, keep the existing behavior unchanged: resolve to the latest stored publication on or before the requested date, and return 404 only when none exists on or before it.
+  - GET /rates/latest ignores `strict`. Its behavior is unchanged.
+  - Malformed calendar dates still return 422 regardless of `strict`.
+  - Resolve publications from stored data only. Do not hardcode dates or rates.
+  - Preserve each rate&#x27;s stored text in JSON.
+
+  Acceptance (from the ticket, uat-rates-strict): seed USD &quot;2&quot; and GBP &quot;4&quot; for 2097-03-03. Then GET /rates/2097-03-04?strict=true must return 404, GET /rates/2097-03-03?strict=true must return date 2097-03-03, and GET /rates/2097-03-04 without strict must return date 2097-03-03.
+state:        pending
+=== END MANIFEST_ROWS ===
+```</pre></article>
+</main>
+</body>
+</html>

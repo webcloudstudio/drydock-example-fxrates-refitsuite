@@ -1,0 +1,16 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status — workspace
+
+Target: FxRates
+   Phase:     Loop
+   State:     19 closed/implemented
+   Detail:    5 imported · 21 authored · metadata built
+   Analysis:  Ready · 11 stories · 0 questions · 0 blockers
+   Plan:      19 closed/implemented
+   Next Step: drydock refit FxRates BOTH <Scope> <Change>
+   11-25:     ✅  drydock build status FxRates
+   11-25:     ✅  drydock build FxRates --override --repair-attempts 6
+   11-25:     ✅  drydock refit FxRates
+   11-25:     ✅  drydock refit add FxRates FEATURE-API-Health-Stats.md - --request-id 0b6c3a52-6f0e-4a8e-9d43-2a7b1f5e9c01
+   11-25:     ❌  drydock refit FxRates
+

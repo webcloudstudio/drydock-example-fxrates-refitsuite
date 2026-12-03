@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-10.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-10.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-10.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 10 · Service (block-10)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-17</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 7373</li><li>execution id: 20261117.135031.197Z-14d093b0</li></ul>
+<h2>Stories built</h2>
+<ul><li>Verbose health (feature-api-health-stats-refit-001) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>FEATURE-API-Health-Stats_refit_001.md#05c9da62-71f1-5996-aeca-cfd76cd5626f: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats_refit_001.md#05c9da62-71f1-5996-aeca-cfd76cd5626f: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#e975eb61-e1f3-5ddc-aa5f-1a890cb53def: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#e975eb61-e1f3-5ddc-aa5f-1a890cb53def: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#e975eb61-e1f3-5ddc-aa5f-1a890cb53def: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#87547704-92f3-5e55-8ba5-0ea4d55a0aaf: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#87547704-92f3-5e55-8ba5-0ea4d55a0aaf: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#87547704-92f3-5e55-8ba5-0ea4d55a0aaf: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#db292c30-ed7d-5268-a9db-5d45468445f6: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#db292c30-ed7d-5268-a9db-5d45468445f6: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#db292c30-ed7d-5268-a9db-5d45468445f6: python-package=httpx2; scope=test; authorization=existing Target environment</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 812)</li><li>compass: COMPASS.md (SP 759)</li><li>implements: FEATURE-API-Health-Stats_refit_001.md (SP 260)</li><li>context: FEATURE-API-Health-Stats.md (SP 826)</li><li>context: ARCHITECTURE_compact.md (SP 177)</li><li>context: DATABASE_compact.md (SP 198)</li><li>stack: common_compact.md (SP 1079)</li><li>stack: fastapi_compact.md (SP 732)</li><li>stack: sqlite_compact.md (SP 2502)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>.drydock-tests/.gitignore</li><li>app_server/main.py</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>tests/test_api_contract.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: 05c9da62-71f1-5996-aeca-cfd76cd5626f (FEATURE-API-Health-Stats_refit_001.md)</li></ul>
+<p>intent: Verbose health names the service fxrates; plain health is unchanged. return code: 1 stderr: --- drydock: values at failure --- client = &lt;starlette.testclient.TestClient object at 0x7224d4205550&gt; --- drydock: end values --- Traceback (most recent call last): File &quot;05c9da62-71f1-5996-aeca-cfd76cd5626f.py&quot;, line 4, in &lt;module&gt; assert client.get(&quot;/health?verbose=true&quot;).json() == {&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fxrates&quot;} ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>GREEN (prepassed): e975eb61-e1f3-5ddc-aa5f-1a890cb53def (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: The health route is reachable and returns the service health response. return code: 0</p>
+<ul><li>GREEN (prepassed): 87547704-92f3-5e55-8ba5-0ea4d55a0aaf (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics report zero counts and null date bounds when the configured rates store has no rows. return code: 0</p>
+<ul><li>GREEN (prepassed): db292c30-ed7d-5268-a9db-5d45468445f6 (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics count the supplied publication dates and rows and derive their date bounds from stored data. return code: 0</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 05c9da62-71f1-5996-aeca-cfd76cd5626f (FEATURE-API-Health-Stats_refit_001.md)</li></ul>
+<p>intent: Verbose health names the service fxrates; plain health is unchanged. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/a0f7d8b9-27c9-4924-96c8-ca9773d491f5/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: e975eb61-e1f3-5ddc-aa5f-1a890cb53def (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: The health route is reachable and returns the service health response. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/a0f7d8b9-27c9-4924-96c8-ca9773d491f5/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 87547704-92f3-5e55-8ba5-0ea4d55a0aaf (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics report zero counts and null date bounds when the configured rates store has no rows. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/a0f7d8b9-27c9-4924-96c8-ca9773d491f5/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: db292c30-ed7d-5268-a9db-5d45468445f6 (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics count the supplied publication dates and rows and derive their date bounds from stored data. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/a0f7d8b9-27c9-4924-96c8-ca9773d491f5/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>app_server/main.py</li><li>tests/test_api_contract.py</li></ul>
+<p>SUMMARY: Added optional <code>verbose=true</code> health response. Plain <code>/health</code> remains unchanged. Tests and terminal conformance pass: 53 pytest tests, 35/35 checks.</p>
+<p>Python server change: restart required.</p>
+<p>BLOCKERS:</p>
+<ul><li>None</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "events": [],
+  "expected_head": "fb92ac09de0d21ef3dff6c52ac0cebcfe4ba2d0c",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "d3d38265-b82b-4499-9525-15e22be7ca17",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "581343260878a290d85962c4a3e85dc4909cf834",
+  "writes": {
+    "blueprint/changes/uat-history-order.md": {
+      "post_sha256": "1736f3ad823bef27e3ac5cb3ca1c69eddd13e16f4ee6704ecf039f863d6e8721",
+      "pre_sha256": "1736f3ad823bef27e3ac5cb3ca1c69eddd13e16f4ee6704ecf039f863d6e8721"
+    }
+  }
+}

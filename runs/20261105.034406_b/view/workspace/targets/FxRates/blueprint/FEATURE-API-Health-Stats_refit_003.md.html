@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-API-Health-Stats_refit_003.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-API-Health-Stats_refit_003.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-API-Health-Stats_refit_003.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 981fd9b0-ea72-4ea8-8b65-3dc2cbdc37e9 drydock_core_id: 4788fa59-d332-4ee2-b8e6-4fdb7bc67b38 drydock_request_id: 9a4b7c1d-2e3f-4a5b-8c6d-7e8f9a0b1c03</p>
+<hr>
+<h1>REFIT: FEATURE-API-Health-Stats 003 — Stats per currency</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Blueprint</td><td>FEATURE-API-Health-Stats.md</td></tr><tr><td>Parent</td><td>FEATURE-API-Health-Stats_refit_002.md</td></tr></tbody></table></div>
+<p>This ticket amends <code>FEATURE-API-Health-Stats.md</code> and <code>FEATURE-API-Health-Stats_refit_002.md</code>.</p>
+<p>Change GET /stats: accept an optional <code>currency</code> query parameter. With it, <code>dates</code>, <code>rates</code>, <code>first</code> and <code>last</code> count only that currency&#x27;s stored rates. Without it the response is unchanged.</p>
+<p>=== AC uat-stats-currency ===<br>Intent: Stats for one currency count only that currency&#x27;s rates.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: for day, usd in ((&quot;2097-07-01&quot;, &quot;2&quot;), (&quot;2097-07-02&quot;, &quot;3&quot;), (&quot;2097-07-03&quot;, &quot;4&quot;)): db.rates.upsert(date=day, currency=&quot;USD&quot;, rate=usd) db.rates.upsert(date=day, currency=&quot;GBP&quot;, rate=&quot;8&quot;) client = web_client()</p>
+<p>body = client.get(&quot;/stats?currency=USD&quot;).json() assert body[&quot;rates&quot;] &lt;= body[&quot;dates&quot;] assert body[&quot;dates&quot;] &gt;= 3 assert &quot;dates&quot; in client.get(&quot;/stats&quot;).json() === END AC uat-stats-currency ===</p></article>
+</main>
+</body>
+</html>

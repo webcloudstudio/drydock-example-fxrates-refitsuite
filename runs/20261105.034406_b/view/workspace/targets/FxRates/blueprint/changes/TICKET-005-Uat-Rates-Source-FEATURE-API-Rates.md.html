@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates/blueprint/changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_id: TICKET-005 drydock_subject: Record each rate&#x27;s source drydock_description: # Record each rate&#x27;s source Add a <code>source</code> column to the rates table: TEXT NOT NULL DEFAULT &#x27;ECB&#x27;. Every existing and loaded rate gets <code>ECB</code>. GET /rates/{date} and GET /rates/latest accept an optional <code>include=source</code> query parameter; with drydock_create_dtm: 2026-11-17T13:56:04.293934+00:00 drydock_source_dtm: 2026-11-17T13:56:04.293934+00:00 drydock_source: ticket-file drydock_source_ref: uat-rates-source.md#3572792f36f3@FEATURE-API-Rates.md drydock_amends: FEATURE-API-Rates.md drydock_kind: blueprint drydock_operation: change drydock_status: incorporated drydock_blueprint_id: 9bd0e1f1-9126-43f8-b026-c349bee43bdb drydock_core_id: 5dd0576c-59e9-439d-94a8-d0994fd8b37f drydock_request_id: 91098afb-67a5-4e32-bedf-f695a1a8ffe1</p>
+<hr>
+<h2>Change</h2>
+<h1>Record each rate&#x27;s source Add a <code>source</code> column to the rates table: TEXT NOT NULL DEFAULT &#x27;ECB&#x27;. Every existing and loaded rate gets <code>ECB</code>. GET /rates/{date} and GET /rates/latest accept an optional <code>include=source</code> query parameter; with</h1>
+<h2>Contract Delta</h2>
+<p>To be established from the source ticket and the amended Blueprint.</p>
+<h2>Source Evidence</h2>
+<h1>Record each rate&#x27;s source</h1>
+<p>Add a <code>source</code> column to the rates table: TEXT NOT NULL DEFAULT &#x27;ECB&#x27;. Every existing and loaded rate gets <code>ECB</code>. GET /rates/{date} and GET /rates/latest accept an optional <code>include=source</code> query parameter; with it the response adds <code>&quot;sources&quot;: {&lt;code&gt;: &lt;source&gt;, ...}</code> with one entry per returned rate. Without it the response is unchanged.</p>
+<h2>Split Scope</h2>
+<p>Request <code>uat-rates-source.md#3572792f36f3</code> names 2 owning Blueprints and is split into one ticket per owner. This ticket implements only the part of the request owned by <code>FEATURE-API-Rates.md</code>; the full request prose is kept for context. Sibling tickets: TICKET-004 (DATABASE.md). When a sibling is in the same build, the combined request is implemented across them; do not implement a sibling&#x27;s part here.</p>
+<p>=== AC uat-rates-source ===<br>Intent: Rates with include=source report each rate&#x27;s source; plain rates are unchanged.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: db.rates.upsert(date=&quot;2097-05-05&quot;, currency=&quot;USD&quot;, rate=&quot;2&quot;) db.rates.upsert(date=&quot;2097-05-05&quot;, currency=&quot;GBP&quot;, rate=&quot;4&quot;) client = web_client() body = client.get(&quot;/rates/2097-05-05?include=source&quot;).json() assert body[&quot;sources&quot;] == {code: &quot;ECB&quot; for code in body[&quot;rates&quot;]} assert &quot;sources&quot; not in client.get(&quot;/rates/2097-05-05&quot;).json() === END AC uat-rates-source ===</p>
+<h2>Acceptance Conditions</h2>
+<p>To be established during refit matching.</p>
+<h2>Impact</h2>
+<p>Owner: FEATURE-API-Rates.md</p></article>
+</main>
+</body>
+</html>

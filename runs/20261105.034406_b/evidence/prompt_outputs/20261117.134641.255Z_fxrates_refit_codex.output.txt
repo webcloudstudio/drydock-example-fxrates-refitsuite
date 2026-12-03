@@ -1,0 +1,11 @@
+=== MANIFEST_ROWS ===
+## story 1: Filter currencies by prefix
+id:           ticket-001-filter-currencies-by-prefix
+summary:      Add optional prefix filtering to GET /currencies.
+implements:   changes/TICKET-001-Uat-Currencies-Prefix.md
+context:      FEATURE-API-Currencies.md, ARCHITECTURE.md, DATABASE.md
+depends:
+instructions: |
+  Update GET /currencies to accept an optional prefix query parameter. When supplied, return only stored currency codes beginning with that prefix, sorted ascending, with base set to EUR. Without prefix, preserve the existing response behavior. Use the generated persistence library for rate access. Ensure the endpoint satisfies the ticket acceptance scenario, including retaining all matching and non-matching currencies in the unfiltered response.
+state:        pending
+=== END MANIFEST_ROWS ===

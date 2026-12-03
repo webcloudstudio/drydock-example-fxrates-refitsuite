@@ -1,0 +1,16 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: persistence-foundation
+git: baseline application d5172b27f3a4
+git: baseline FxRates 695d56eeeff4
+
+  DONE  story=persistence-foundation  state=closed/implemented  elapsed=0.8s
+git: block-2 | DATABASE.md | step_completed | app=unchanged target=89bca4408516
+git: build complete FxRates 2295fba7f779
+cleanup: removed 1 temporary build working copy
+
+result: 1 built, 0 failed, 0 unchanged
+elapsed: 1 second
+time: agent 0s (0 calls) · checks 0s (2 runs, 6 checks) · other 1s
+Target - committed project workspace git store

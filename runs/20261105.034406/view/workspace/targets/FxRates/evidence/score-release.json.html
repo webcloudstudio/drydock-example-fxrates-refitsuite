@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/score-release.json</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/score-release.json</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/score-release.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 5,
+  &quot;recorded_at&quot;: &quot;2026-11-25T03:46:48+00:00&quot;,
+  &quot;target&quot;: &quot;FxRates&quot;,
+  &quot;verdict&quot;: &quot;PASSED&quot;,
+  &quot;verdict_line&quot;: &quot;FxRates: PASSED \u2014 10 of 10&quot;,
+  &quot;statement&quot;: &quot;FxRates: PASSED \u2014 10 of 10\n\n  st-001  MET       [\&quot;sh\&quot;, \&quot;sources/run.sh\&quot;] exited 0; governed_gate full: return_code 0, &#x27;FxRates: 35 passed, 0 failed (of 35)&#x27;\n  st-002  MET       bin/test.sh: run now, exit 0, &#x27;112 passed in 2.38s&#x27;; sh -n bin/test.sh and dash -n bin/test.sh both succeed; bin/test.sh:1-11 uses set -eu, CDPATH=, cd --, and exec only\n  st-003  MET       probe: .drydock-probe/probe_st003.sh: load of bad file exit 3, &#x27;error: invalid rate on line 3&#x27;; probe: after replace, row (&#x27;2025-02-04&#x27;,&#x27;USD&#x27;,&#x27;1.1111&#x27;,&#x27;text&#x27;) replaced 1.0345; probe: 2025-02-03 USD (N/A) not stored; final COUNT 3 with no 2025-02-05 row; services/ecb_validation.py:parse_ecb_file validates all rows before any write; services/ecb_loader.py:load_ecb_file calls it before opening the database\n  st-004  MET       governed stdout: &#x27;PASS H1: GET /health&#x27; and no S1 failure line; app_server/main.py: health() returns {\&quot;status\&quot;: \&quot;ok\&quot;} when verbose is not &#x27;true&#x27;; cli/commands.py:serve calls uvicorn.run with args.host (default 127.0.0.1) and args.port\n  st-005  MET       governed stdout: &#x27;PASS H5&#x27; (2025-01-18 resolves to 2025-01-17), &#x27;PASS H6&#x27; (2024-12-31 \u2192 404), &#x27;PASS L4&#x27; (2025-02-01 \u2192 2025-01-31), &#x27;PASS H16&#x27; (convert before first date \u2192 404); app_server/main.py:_effective picks max(date &lt;= requested) and raises 404 when none\n  st-006  MET       governed stdout: PASS H9, H10, H11, H12 (convert results), PASS H17, H18, L5 (history min/max/mean); app_server/main.py: Decimal(...) with quantize(..., rounding=ROUND_HALF_EVEN) in convert() and history()\n  st-007  MET       governed stdout: PASS H7 (422), H13 (404), H14 (422 missing amount), H15 (422 bad amount), H19 (404 HRK), H21 (422 bad start); probe: .drydock-probe/probe_422.py: /convert missing &#x27;from&#x27; \u2192 422, missing &#x27;to&#x27; \u2192 422, date 2025-02-30 \u2192 422\n  st-008  MET       services/ecb_loader.py:4 imports open_database from persistence; database_dsn() reads DATABASE_URL; persistence/db.py:717-725 selects the driver from the DSN scheme; schema.sql: \&quot;rate\&quot; TEXT NOT NULL; grep: no sqlite3/psycopg/float( use outside persistence/ in application code; probe: typeof(rate) = &#x27;text&#x27; for all stored rows\n  st-009  MET       [\&quot;unshare\&quot;, \&quot;-rn\&quot;, \&quot;sh\&quot;, \&quot;bin/test.sh\&quot;] exited 0; governed observation: unshare -rn sh bin/test.sh exit 0, &#x27;112 passed in 2.03s&#x27;\n  st-010  MET       tests/test_fetch_load_commands.py:test_fetch_command_extracts_and_loads_stubbed_archive (patch of download_archive, asserts code 0 and stored row); tests/test_fetch_load_commands.py:test_fetch_download_failure_returns_operational_error (OSError stub, asserts code 1); bin/test.sh run now: 112 passed\n  reported: Build directory has uncommitted changes&quot;,
+  &quot;complete&quot;: true,
+  &quot;governed_gate&quot;: {
+    &quot;name&quot;: &quot;full&quot;,
+    &quot;outcome&quot;: &quot;PASS&quot;,
+    &quot;argv&quot;: [
+      &quot;sh&quot;,
+      &quot;sources/run.sh&quot;
+    ],
+    &quot;return_code&quot;: 0,
+    &quot;duration_ms&quot;: 2513,
+    &quot;detail&quot;: &quot;&quot;,
+    &quot;timed_out&quot;: false,
+    &quot;build_identity&quot;: &quot;7d276f71d52f83ec&quot;,
+    &quot;stdout&quot;: &quot;PASS A1: fxrates init\nPASS A2: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/FxRates/sources/eurofxref-hist_2025-01.csv\nPASS A3: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/FxRates/sources/eurofxref-hist_2025-01.csv\nPASS A4: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/FxRates/sources/eurofxref-hist_bad.csv\nPASS A5: fxrates load /tmp/tmp.ZESCApAKkI/no-such-file.csv\nPASS U1: fxrates \nPASS U2: fxrates frobnicate\nPASS U3: fxrates load\nPASS U4: fxrates serve --port notaport\nPASS H1: GET /health\nPASS H2: GET /stats\nPASS H3: GET /currencies\nPASS H4: GET /rates/2025-01-17\nPASS H5: GET /rates/2025-01-18\nPASS H6: GET /rates/2024-12-31\nPASS H7: GET /rates/2025-13-01\nPASS H8: GET /rates/latest\nPASS H9: GET /convert?from=USD&amp;to=GBP&amp;amount=100&amp;date=2025-01-17\nPASS H10: GET /convert?from=EUR&amp;to=JPY&amp;amount=250.25&amp;date=2025-01-05\nPASS H11: GET /convert?from=GBP&amp;to=EUR&amp;amount=1000\nPASS H12: GET /convert?from=SEK&amp;to=CNY&amp;amount=12345.67&amp;date=2025-01-20\nPASS H13: GET /convert?from=USD&amp;to=XXX&amp;amount=1\nPASS H14: GET /convert?from=USD&amp;to=GBP\nPASS H15: GET /convert?from=USD&amp;to=GBP&amp;amount=abc\nPASS H16: GET /convert?from=USD&amp;to=GBP&amp;amount=10&amp;date=2024-12-01\nPASS H17: GET /history/USD?start=2025-01-20&amp;end=2025-01-24\nPASS H18: GET /history/CHF?start=2025-01-27\nPASS H19: GET /history/HRK\nPASS H20: GET /history/USD?start=2025-02-01\nPASS H21: GET /history/GBP?start=2025-01-31-x\nPASS L1: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/FxRates/sources/eurofxref-hist_2025-02-03_04.csv\nPASS L2: GET /stats\nPASS L3: GET /rates/latest\nPASS L4: GET /rates/2025-02-01\nPASS L5: GET /history/AUD?start=2025-01-30\nFxRates: 35 passed, 0 failed (of 35)\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  &quot;criteria&quot;: [
+    {
+      &quot;criterion_id&quot;: &quot;st-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The governed run of `sh sources/run.sh` exited 0 with all 35 checks passing against this tree.&quot;,
+      &quot;evidence&quot;: [
+        &quot;[\&quot;sh\&quot;, \&quot;sources/run.sh\&quot;] exited 0&quot;,
+        &quot;governed_gate full: return_code 0, &#x27;FxRates: 35 passed, 0 failed (of 35)&#x27;&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;`sh bin/test.sh` exits 0 with 112 tests passing, and the script parses under both sh and dash with no bashisms.&quot;,
+      &quot;evidence&quot;: [
+        &quot;bin/test.sh: run now, exit 0, &#x27;112 passed in 2.38s&#x27;&quot;,
+        &quot;sh -n bin/test.sh and dash -n bin/test.sh both succeed&quot;,
+        &quot;bin/test.sh:1-11 uses set -eu, CDPATH=, cd --, and exec only&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-003&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;A probe showed a valid load stored N/A-free rates as TEXT, a reload replaced the changed USD rate for the same date and currency, and a file with an invalid row exited 3 and stored none of its valid rows.&quot;,
+      &quot;evidence&quot;: [
+        &quot;probe: .drydock-probe/probe_st003.sh: load of bad file exit 3, &#x27;error: invalid rate on line 3&#x27;&quot;,
+        &quot;probe: after replace, row (&#x27;2025-02-04&#x27;,&#x27;USD&#x27;,&#x27;1.1111&#x27;,&#x27;text&#x27;) replaced 1.0345&quot;,
+        &quot;probe: 2025-02-03 USD (N/A) not stored; final COUNT 3 with no 2025-02-05 row&quot;,
+        &quot;services/ecb_validation.py:parse_ecb_file validates all rows before any write; services/ecb_loader.py:load_ecb_file calls it before opening the database&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-004&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The governed run started `fxrates serve --port` on 127.0.0.1 without the startup failure line and got 200 with {\&quot;status\&quot;:\&quot;ok\&quot;} from GET /health.&quot;,
+      &quot;evidence&quot;: [
+        &quot;governed stdout: &#x27;PASS H1: GET /health&#x27; and no S1 failure line&quot;,
+        &quot;app_server/main.py: health() returns {\&quot;status\&quot;: \&quot;ok\&quot;} when verbose is not &#x27;true&#x27;&quot;,
+        &quot;cli/commands.py:serve calls uvicorn.run with args.host (default 127.0.0.1) and args.port&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-005&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Requests for a non-publication date resolved to the latest earlier publication, and a date before the first publication returned 404.&quot;,
+      &quot;evidence&quot;: [
+        &quot;governed stdout: &#x27;PASS H5&#x27; (2025-01-18 resolves to 2025-01-17), &#x27;PASS H6&#x27; (2024-12-31 \u2192 404), &#x27;PASS L4&#x27; (2025-02-01 \u2192 2025-01-31), &#x27;PASS H16&#x27; (convert before first date \u2192 404)&quot;,
+        &quot;app_server/main.py:_effective picks max(date &lt;= requested) and raises 404 when none&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-006&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The /convert and /history known answers in sources/run.sh all matched, and the code uses Decimal with ROUND_HALF_EVEN.&quot;,
+      &quot;evidence&quot;: [
+        &quot;governed stdout: PASS H9, H10, H11, H12 (convert results), PASS H17, H18, L5 (history min/max/mean)&quot;,
+        &quot;app_server/main.py: Decimal(...) with quantize(..., rounding=ROUND_HALF_EVEN) in convert() and history()&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-007&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Malformed dates and amounts and missing required parameters returned 422, and unknown currencies returned 404, both in the governed run and in my probe.&quot;,
+      &quot;evidence&quot;: [
+        &quot;governed stdout: PASS H7 (422), H13 (404), H14 (422 missing amount), H15 (422 bad amount), H19 (404 HRK), H21 (422 bad start)&quot;,
+        &quot;probe: .drydock-probe/probe_422.py: /convert missing &#x27;from&#x27; \u2192 422, missing &#x27;to&#x27; \u2192 422, date 2025-02-30 \u2192 422&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-008&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;All database access goes through the shipped persistence library, with the engine chosen from DATABASE_URL, rates stored in TEXT columns, and no float arithmetic in application code.&quot;,
+      &quot;evidence&quot;: [
+        &quot;services/ecb_loader.py:4 imports open_database from persistence; database_dsn() reads DATABASE_URL&quot;,
+        &quot;persistence/db.py:717-725 selects the driver from the DSN scheme&quot;,
+        &quot;schema.sql: \&quot;rate\&quot; TEXT NOT NULL&quot;,
+        &quot;grep: no sqlite3/psycopg/float( use outside persistence/ in application code&quot;,
+        &quot;probe: typeof(rate) = &#x27;text&#x27; for all stored rows&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-009&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;`bin/test.sh` exited 0 with network namespace denied (`unshare -rn`), with 112 tests passing.&quot;,
+      &quot;evidence&quot;: [
+        &quot;[\&quot;unshare\&quot;, \&quot;-rn\&quot;, \&quot;sh\&quot;, \&quot;bin/test.sh\&quot;] exited 0&quot;,
+        &quot;governed observation: unshare -rn sh bin/test.sh exit 0, &#x27;112 passed in 2.03s&#x27;&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-010&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The test suite runs `fetch` with `services.ecb_fetch.download_archive` patched to a stub, covering a successful load (exit 0) and a failed download (exit 1).&quot;,
+      &quot;evidence&quot;: [
+        &quot;tests/test_fetch_load_commands.py:test_fetch_command_extracts_and_loads_stubbed_archive (patch of download_archive, asserts code 0 and stored row)&quot;,
+        &quot;tests/test_fetch_load_commands.py:test_fetch_download_failure_returns_operational_error (OSError stub, asserts code 1)&quot;,
+        &quot;bin/test.sh run now: 112 passed&quot;
+      ]
+    }
+  ],
+  &quot;guardrail_ids&quot;: [],
+  &quot;observations&quot;: [
+    {
+      &quot;criterion_id&quot;: &quot;st-001&quot;,
+      &quot;kind&quot;: &quot;command&quot;,
+      &quot;source&quot;: &quot;[\&quot;sh\&quot;, \&quot;sources/run.sh\&quot;]&quot;,
+      &quot;return_code&quot;: 0,
+      &quot;pinned&quot;: &quot;MET&quot;,
+      &quot;detail&quot;: &quot;[\&quot;sh\&quot;, \&quot;sources/run.sh\&quot;] exited 0&quot;,
+      &quot;output&quot;: &quot;PASS H8: GET /rates/latest\nPASS H9: GET /convert?from=USD&amp;to=GBP&amp;amount=100&amp;date=2025-01-17\nPASS H10: GET /convert?from=EUR&amp;to=JPY&amp;amount=250.25&amp;date=2025-01-05\nPASS H11: GET /convert?from=GBP&amp;to=EUR&amp;amount=1000\nPASS H12: GET /convert?from=SEK&amp;to=CNY&amp;amount=12345.67&amp;date=2025-01-20\nPASS H13: GET /convert?from=USD&amp;to=XXX&amp;amount=1\nPASS H14: GET /convert?from=USD&amp;to=GBP\nPASS H15: GET /convert?from=USD&amp;to=GBP&amp;amount=abc\nPASS H16: GET /convert?from=USD&amp;to=GBP&amp;amount=10&amp;date=2024-12-01\nPASS H17: GET /history/USD?start=2025-01-20&amp;end=2025-01-24\nPASS H18: GET /history/CHF?start=2025-01-27\nPASS H19: GET /history/HRK\nPASS H20: GET /history/USD?start=2025-02-01\nPASS H21: GET /history/GBP?start=2025-01-31-x\nPASS L1: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/FxRates/sources/eurofxref-hist_2025-02-03_04.csv\nPASS L2: GET /stats\nPASS L3: GET /rates/latest\nPASS L4: GET /rates/2025-02-01\nPASS L5: GET /history/AUD?start=2025-01-30\nFxRates: 35 passed, 0 failed (of 35)&quot;
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-009&quot;,
+      &quot;kind&quot;: &quot;command&quot;,
+      &quot;source&quot;: &quot;[\&quot;unshare\&quot;, \&quot;-rn\&quot;, \&quot;sh\&quot;, \&quot;bin/test.sh\&quot;]&quot;,
+      &quot;return_code&quot;: 0,
+      &quot;pinned&quot;: &quot;MET&quot;,
+      &quot;detail&quot;: &quot;[\&quot;unshare\&quot;, \&quot;-rn\&quot;, \&quot;sh\&quot;, \&quot;bin/test.sh\&quot;] exited 0&quot;,
+      &quot;output&quot;: &quot;........................................................................ [ 64%]\n........................................                                 [100%]\n112 passed in 2.03s&quot;
+    }
+  ],
+  &quot;blockers&quot;: [],
+  &quot;attestations&quot;: [],
+  &quot;kit_faults&quot;: [],
+  &quot;warnings&quot;: [
+    &quot;Build directory has uncommitted changes&quot;
+  ],
+  &quot;improvements&quot;: [
+    &quot;st-003 and st-004 are graded only through the governed grader&#x27;s transcript, and the grader does not check that a failed load leaves /stats unchanged. Add a stats check after A4 so &#x27;store nothing&#x27; is observable in the run itself.&quot;,
+    &quot;services/ecb_loader.py:load_ecb_file upserts each row as a separate database operation, with no single transaction around the file. Validation prevents partial stores for invalid input, but a database error mid-file would leave a partial load. The criterion does not cover that case; if it matters, state it and add a test.&quot;,
+    &quot;st-008 and st-010 are judged by reading rather than by a command. Naming the test ids (for example tests/test_fetch_load_commands.py::test_fetch_command_extracts_and_loads_stubbed_archive) would let st-010 be graded as a proof, not an inference.&quot;
+  ],
+  &quot;identities&quot;: {
+    &quot;code&quot;: &quot;13750f3df9697611823cde806c3c93e1d0151be6&quot;,
+    &quot;sea_trials&quot;: &quot;61c37099f28b462d12a5c4a7ea343875b807b18eda1e9a3f58491d80fe623f52&quot;,
+    &quot;blueprint&quot;: {
+      &quot;ARCHITECTURE.md&quot;: &quot;50874869ddf0098687586a1ae5a645292abb618574e9d7a92cd562d9b9bec5e6&quot;,
+      &quot;ARCHITECTURE_compact.md&quot;: &quot;d7a7c4e6541c8f9bffb173ccfd3c03382e1feafb13f3acc86974de4c8ca2fa32&quot;,
+      &quot;DATABASE.md&quot;: &quot;6e8fe73fa40625c2f8ff5a9226c6f106d080ecab7b7bbb4e5dc433aaa7baa9df&quot;,
+      &quot;DATABASE_compact.md&quot;: &quot;f7d222312794eb890000d72043d28e2607b476fb17987bd55164f0c450d0c43d&quot;,
+      &quot;FEATURE-API-Convert.md&quot;: &quot;741c852c27187300c6404af3a9a0ccdc1bd54320f8d1c8edfe05c34d0989b5f2&quot;,
+      &quot;FEATURE-API-Convert_compact.md&quot;: &quot;1121b52f379ca464c033b2611a0ccdc48ba48aca2f1ca928c5f95f1a01b85eb6&quot;,
+      &quot;FEATURE-API-Currencies.md&quot;: &quot;669c7c8479c9ff4d3fdf82abdef927f67cd32043e70bb23b1b1dff09f4d10fdd&quot;,
+      &quot;FEATURE-API-Health-Stats.md&quot;: &quot;caa0e8f6e54e5e5165485e908623c5b4f522ee1768d906bbec2c39cc548693f9&quot;,
+      &quot;FEATURE-API-Health-Stats_refit_001.md&quot;: &quot;64109737ad4c5be3a71fc719a0b7478d3d211dc2cd719a8de969890543880afb&quot;,
+      &quot;FEATURE-API-Health-Stats_refit_002.md&quot;: &quot;6d7e86d27d2566584308572f12db41cdddb58f843cd8661df02a97ba0851060a&quot;,
+      &quot;FEATURE-API-Health-Stats_refit_003.md&quot;: &quot;0b1d3ac58705ed280b4b3b148bcf0952386d0391087100e31ab70256d1b1d77e&quot;,
+      &quot;FEATURE-API-History.md&quot;: &quot;ea47330c8575c92835caec2dcd3abef4c46d696ab0938937b1943971276eccf0&quot;,
+      &quot;FEATURE-API-Rates.md&quot;: &quot;a172f85079fc29f9d326ce5db8a95cd63fb8a23c34744bb2682223da7deedfab&quot;,
+      &quot;FEATURE-CLI-Foundation.md&quot;: &quot;2b2f0c1f57b45549ab904346d39f4778d75131673263a78ffce9bf87aa4ca094&quot;,
+      &quot;FEATURE-Database-Init.md&quot;: &quot;cea857ce64e0b525b773e95654cad6bf5ac4b1f7260b657765803a7ef61406fd&quot;,
+      &quot;FEATURE-ECB-Fetch.md&quot;: &quot;a29ed3d249d71110636b720b39e882d2e2da3c5b16f7ee60f1c76edb5bca4b66&quot;,
+      &quot;FEATURE-ECB-Load-Command.md&quot;: &quot;7ca821bc2c102e4ab6d1221fbb97acb36c33365981516ca4e4df3f1e5b2b5d10&quot;,
+      &quot;FEATURE-ECB-Load-Command_refit_001.md&quot;: &quot;b0fcdd9923a22261f7860cc3663a96b172944f8af572d0fc93fb03c5c0bb4a67&quot;,
+      &quot;FEATURE-ECB-Loader.md&quot;: &quot;7a517f488b49e6a87aba85b05387e255ee1d7cca80a35ccbd81186b753d5bd42&quot;,
+      &quot;FEATURE-Test-Suite.md&quot;: &quot;c26b5495b30dbbc5da15d114458d687be4200f5df1d4922cff0eded616e0990e&quot;,
+      &quot;VERIFICATION.md&quot;: &quot;83373148467ea5fa027a0ccd314b38f4801e8eeb534d912d885ab46dbadd24bb&quot;
+    }
+  },
+  &quot;execution_id&quot;: &quot;20261125.034536.769Z-bf2984cc&quot;
+}
+</pre></article>
+</main>
+</body>
+</html>

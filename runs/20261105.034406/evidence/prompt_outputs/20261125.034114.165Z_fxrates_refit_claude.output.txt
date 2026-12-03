@@ -1,0 +1,20 @@
+```
+=== MANIFEST_ROWS ===
+## story 1: Record each rate's source in API responses
+id:           ticket-005-uat-rates-source-feature-api-rates
+summary:      Add optional include=source to GET /rates/{date} and GET /rates/latest, returning a sources map keyed by currency code.
+implements:   changes/TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md
+context:      FEATURE-API-Rates.md, ARCHITECTURE.md, DATABASE.md
+depends:
+instructions: |
+  Implement only the API part of the request. The `source` column on the rates table is owned by TICKET-004 (DATABASE.md) and must not be added here. If TICKET-004 is in the same build, read the `source` column it creates. Do not implement a sibling's part.
+
+  On GET /rates/{date} and GET /rates/latest, accept an optional `include=source` query parameter.
+  - With `include=source`, add `"sources": {<code>: <source>, ...}` to the response, with one entry for each returned rate in `rates`. Each value is the stored `source` for that rate (ECB for existing and loaded rates).
+  - Without `include=source`, the response must be unchanged. The `sources` key must be absent.
+  - Keep the existing behavior from FEATURE-API-Rates.md: date resolution, 404 and 422 handling, `requested`/`date`/`base` fields, and rate values preserved as stored text.
+
+  Acceptance: the ticket's `uat-rates-source` acceptance condition must pass. With `include=source`, `body["sources"] == {code: "ECB" for code in body["rates"]}`. Without it, `"sources"` is not in the response.
+state:        pending
+=== END MANIFEST_ROWS ===
+```

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_rates_source.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_rates_source.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_rates_source.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Optional include=source on GET /rates/{date} and GET /rates/latest.&quot;&quot;&quot;
+
+from app_server.testing import web_client
+from persistence.testing import committed_session
+
+# A date no other suite seeds; the shared store keeps committed rows across tests.
+PUBLICATION = &quot;2151-06-10&quot;
+CODES = (&quot;SRC&quot;, &quot;SRD&quot;)
+
+
+def _seed():
+    with committed_session() as db:
+        db.rates.upsert(date=PUBLICATION, currency=&quot;SRC&quot;, rate=&quot;1.25&quot;)
+        db.rates.upsert(date=PUBLICATION, currency=&quot;SRD&quot;, rate=&quot;9.5&quot;)
+
+
+def _stored_source(date, code):
+    with committed_session() as db:
+        row = db.rates.get(date=date, currency=code)
+        assert row is not None
+        return row.source
+
+
+def test_dated_rates_with_include_source_report_each_stored_source():
+    _seed()
+    body = web_client().get(f&quot;/rates/{PUBLICATION}&quot;, params={&quot;include&quot;: &quot;source&quot;}).json()
+    assert body[&quot;date&quot;] == PUBLICATION
+    assert set(body[&quot;sources&quot;]) == set(body[&quot;rates&quot;]) == set(CODES)
+    for code in CODES:
+        assert body[&quot;sources&quot;][code] == _stored_source(PUBLICATION, code)
+
+
+def test_dated_rates_with_include_source_report_ecb_for_loaded_rates():
+    _seed()
+    body = web_client().get(f&quot;/rates/{PUBLICATION}&quot;, params={&quot;include&quot;: &quot;source&quot;}).json()
+    assert body[&quot;sources&quot;] == {code: &quot;ECB&quot; for code in body[&quot;rates&quot;]}
+
+
+def test_dated_rates_without_include_omit_sources_key():
+    _seed()
+    body = web_client().get(f&quot;/rates/{PUBLICATION}&quot;).json()
+    assert &quot;sources&quot; not in body
+    assert body[&quot;rates&quot;][&quot;SRC&quot;] == &quot;1.25&quot;
+    assert body[&quot;rates&quot;][&quot;SRD&quot;] == &quot;9.5&quot;
+
+
+def test_dated_rates_with_unrecognised_include_value_omit_sources_key():
+    _seed()
+    body = web_client().get(f&quot;/rates/{PUBLICATION}&quot;, params={&quot;include&quot;: &quot;rates&quot;}).json()
+    assert &quot;sources&quot; not in body
+
+
+def test_dated_rates_with_include_source_keep_requested_and_effective_dates():
+    _seed()
+    requested = &quot;2151-06-12&quot;
+    body = web_client().get(f&quot;/rates/{requested}&quot;, params={&quot;include&quot;: &quot;source&quot;}).json()
+    assert body[&quot;requested&quot;] == requested
+    assert body[&quot;date&quot;] == PUBLICATION
+    assert body[&quot;base&quot;] == &quot;EUR&quot;
+    assert body[&quot;sources&quot;] == {code: &quot;ECB&quot; for code in body[&quot;rates&quot;]}
+
+
+def test_dated_rates_with_include_source_still_return_404_before_first_publication():
+    response = web_client().get(&quot;/rates/1900-01-01&quot;, params={&quot;include&quot;: &quot;source&quot;})
+    assert response.status_code == 404
+
+
+def test_dated_rates_with_include_source_still_return_422_for_malformed_date():
+    response = web_client().get(&quot;/rates/2151-13-01&quot;, params={&quot;include&quot;: &quot;source&quot;})
+    assert response.status_code == 422
+
+
+def test_latest_rates_with_include_source_report_sources_for_each_rate():
+    _seed()
+    body = web_client().get(&quot;/rates/latest&quot;, params={&quot;include&quot;: &quot;source&quot;}).json()
+    assert body[&quot;requested&quot;] == &quot;latest&quot;
+    assert body[&quot;base&quot;] == &quot;EUR&quot;
+    assert set(body[&quot;sources&quot;]) == set(body[&quot;rates&quot;])
+    assert body[&quot;sources&quot;] == {code: &quot;ECB&quot; for code in body[&quot;rates&quot;]}
+
+
+def test_latest_rates_without_include_omit_sources_key():
+    _seed()
+    body = web_client().get(&quot;/rates/latest&quot;).json()
+    assert &quot;sources&quot; not in body
+    assert body[&quot;requested&quot;] == &quot;latest&quot;
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+$ drydock refit integrate FxRates FEATURE-ECB-Load-Command.md --ticket c0c125e8-83d8-4a96-b5a8-11ffd8cc6900 -> 0
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Core 77903acf-e43a-4627-a14b-2f312530ced1@2 integrated
+  tickets: c0c125e8-83d8-4a96-b5a8-11ffd8cc6900
+  lifecycle: LOGICAL_DELETE; historical revisions retained
+  applied state: unchanged; unbuilt work remains owed
+$ drydock refit integrate FxRates FEATURE-API-Health-Stats.md --ticket b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c -> 0
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Core 4788fa59-d332-4ee2-b8e6-4fdb7bc67b38@2 integrated
+  tickets: b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c
+  lifecycle: LOGICAL_DELETE; historical revisions retained
+  applied state: unchanged; unbuilt work remains owed

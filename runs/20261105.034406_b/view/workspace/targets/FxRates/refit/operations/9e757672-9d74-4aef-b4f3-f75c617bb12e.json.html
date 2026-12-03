@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/refit/operations/9e757672-9d74-4aef-b4f3-f75c617bb12e.json</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/refit/operations/9e757672-9d74-4aef-b4f3-f75c617bb12e.json</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates/refit/operations/9e757672-9d74-4aef-b4f3-f75c617bb12e.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;events&quot;: [
+    {
+      &quot;file&quot;: &quot;specifications.jsonl&quot;,
+      &quot;record&quot;: {
+        &quot;blueprint_id&quot;: &quot;f49fb421-d495-40eb-8efc-63b0f71561ef&quot;,
+        &quot;core_id&quot;: &quot;99293ea3-3d76-4af6-a9b5-599a9e42a1d5&quot;,
+        &quot;criteria&quot;: [
+          {
+            &quot;criterion_id&quot;: &quot;acf990e7-d415-5a5f-ba4a-44ae185fe0f2&quot;,
+            &quot;local_id&quot;: &quot;uat-history-order&quot;,
+            &quot;revision_sha256&quot;: &quot;889a535797320e3063c8ef9f221728043bc7906405abf1692428cff050602804&quot;
+          }
+        ],
+        &quot;criteria_defect&quot;: &quot;&quot;,
+        &quot;event&quot;: &quot;revision&quot;,
+        &quot;event_id&quot;: &quot;9e757672-9d74-4aef-b4f3-f75c617bb12e:0&quot;,
+        &quot;operation_id&quot;: &quot;9e757672-9d74-4aef-b4f3-f75c617bb12e&quot;,
+        &quot;parent_revision&quot;: null,
+        &quot;request_id&quot;: &quot;abf8bdff-6619-4d1f-b4e5-dc93e505b593&quot;,
+        &quot;revision&quot;: 1,
+        &quot;role&quot;: &quot;ticket&quot;,
+        &quot;schema_version&quot;: 1,
+        &quot;source_commit&quot;: null,
+        &quot;source_path&quot;: &quot;blueprint/changes/TICKET-006-Uat-History-Order.md&quot;,
+        &quot;source_sha256&quot;: &quot;985fc7350075351101b87364d7f40cb04f998fbc5077196ade48efddc5503be8&quot;
+      }
+    },
+    {
+      &quot;file&quot;: &quot;requests.jsonl&quot;,
+      &quot;record&quot;: {
+        &quot;core_id&quot;: &quot;99293ea3-3d76-4af6-a9b5-599a9e42a1d5&quot;,
+        &quot;event&quot;: &quot;request&quot;,
+        &quot;event_id&quot;: &quot;9e757672-9d74-4aef-b4f3-f75c617bb12e:1&quot;,
+        &quot;operation_id&quot;: &quot;9e757672-9d74-4aef-b4f3-f75c617bb12e&quot;,
+        &quot;ordinal&quot;: 1,
+        &quot;payload_sha256&quot;: &quot;71ab78fe0a26b7bbeff96e607dae8773155c3be9783cb2263c9a2ff2980437a8&quot;,
+        &quot;received_at&quot;: &quot;2026-11-17T13:58:09.849240+00:00&quot;,
+        &quot;request_id&quot;: &quot;abf8bdff-6619-4d1f-b4e5-dc93e505b593&quot;,
+        &quot;schema_version&quot;: 1,
+        &quot;source_kind&quot;: &quot;ticket-file&quot;,
+        &quot;source_ref&quot;: &quot;uat-history-order.md#1736f3ad823b&quot;,
+        &quot;text&quot;: &quot;---\ndrydock_id: TICKET-006\ndrydock_subject: History order\ndrydock_description: # History order Change GET /history/{code}: accept an optional `order` query parameter, `asc` or `desc`. `desc` returns the same points newest first. `asc` and no parameter keep ascending order. `count`, `min`, `max` and `mean` do not depen\ndrydock_create_dtm: 2026-11-17T13:58:09.844528+00:00\ndrydock_source_dtm: 2026-11-17T13:58:09.844528+00:00\ndrydock_source: ticket-file\ndrydock_source_ref: uat-history-order.md#1736f3ad823b\ndrydock_amends: FEATURE-API-History.md\ndrydock_kind: blueprint\ndrydock_operation: change\n---\n\n## Change\n\n# History order Change GET /history/{code}: accept an optional `order` query parameter, `asc` or `desc`. `desc` returns the same points newest first. `asc` and no parameter keep ascending order. `count`, `min`, `max` and `mean` do not depen\n\n## Contract Delta\n\nTo be established from the source ticket and the amended Blueprint.\n\n## Source Evidence\n\n# History order\n\nChange GET /history/{code}: accept an optional `order` query parameter, `asc` or\n`desc`. `desc` returns the same points newest first. `asc` and no parameter keep ascending order.\n`count`, `min`, `max` and `mean` do not depend on order.\n\n=== AC uat-history-order ===\nIntent: History order=desc returns the same points newest first.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\nfrom persistence.testing import db_session\n\nwith db_session() as db:\n    for day, usd in ((\&quot;2097-07-01\&quot;, \&quot;2\&quot;), (\&quot;2097-07-02\&quot;, \&quot;3\&quot;), (\&quot;2097-07-03\&quot;, \&quot;4\&quot;)):\n        db.rates.upsert(date=day, currency=\&quot;USD\&quot;, rate=usd)\n        db.rates.upsert(date=day, currency=\&quot;GBP\&quot;, rate=\&quot;8\&quot;)\nclient = web_client()\n\nplain = client.get(\&quot;/history/USD?start=2097-07-01&amp;end=2097-07-03\&quot;).json()\ndesc = client.get(\&quot;/history/USD?start=2097-07-01&amp;end=2097-07-03&amp;order=desc\&quot;).json()\nassert desc[\&quot;points\&quot;] == list(reversed(plain[\&quot;points\&quot;]))\nassert {k: desc[k] for k in (\&quot;count\&quot;, \&quot;min\&quot;, \&quot;max\&quot;, \&quot;mean\&quot;)} == {\n    k: plain[k] for k in (\&quot;count\&quot;, \&quot;min\&quot;, \&quot;max\&quot;, \&quot;mean\&quot;)\n}\n=== END AC uat-history-order ===\n\n## Acceptance Conditions\n\nTo be established during refit matching.\n\n## Impact\n\nOwner: FEATURE-API-History.md\n&quot;,
+        &quot;ticket_id&quot;: &quot;f49fb421-d495-40eb-8efc-63b0f71561ef&quot;
+      }
+    },
+    {
+      &quot;file&quot;: &quot;specifications.jsonl&quot;,
+      &quot;record&quot;: {
+        &quot;blueprint_id&quot;: &quot;f49fb421-d495-40eb-8efc-63b0f71561ef&quot;,
+        &quot;event&quot;: &quot;readiness&quot;,
+        &quot;event_id&quot;: &quot;9e757672-9d74-4aef-b4f3-f75c617bb12e:2&quot;,
+        &quot;operation_id&quot;: &quot;9e757672-9d74-4aef-b4f3-f75c617bb12e&quot;,
+        &quot;reason&quot;: &quot;revision awaiting verification&quot;,
+        &quot;revision&quot;: 1,
+        &quot;schema_version&quot;: 1,
+        &quot;state&quot;: &quot;PROPOSED&quot;
+      }
+    }
+  ],
+  &quot;expected_head&quot;: &quot;7cadc09bbb263cd1a93acdb26d6a26a9a2224b16&quot;,
+  &quot;kind&quot;: &quot;sync&quot;,
+  &quot;message&quot;: &quot;Record Refit source revisions&quot;,
+  &quot;operation_id&quot;: &quot;9e757672-9d74-4aef-b4f3-f75c617bb12e&quot;,
+  &quot;payload&quot;: {},
+  &quot;phase&quot;: &quot;complete&quot;,
+  &quot;schema_version&quot;: 1,
+  &quot;source_commit&quot;: &quot;837afdb79b75651b6167a2c23afaa9791f9a67d7&quot;,
+  &quot;writes&quot;: {
+    &quot;blueprint/changes/TICKET-006-Uat-History-Order.md&quot;: {
+      &quot;post_sha256&quot;: &quot;fe33aa8b3b98d232c0a27da9dccd94427fe19baa311aa49eb2883bed29102ef6&quot;,
+      &quot;pre_sha256&quot;: &quot;3ad4a2c2194de13102e92cee76eaa8f09ecbbaa67765c100533cd95c47cc72c0&quot;
+    }
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

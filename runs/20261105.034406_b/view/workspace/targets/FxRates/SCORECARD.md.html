@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/SCORECARD.md</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/SCORECARD.md</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/FxRates/SCORECARD.md">Raw file</a></div></header>
+<article class="doc"><h1>Scorecard: FxRates</h1>
+<h2>Specification</h2>
+<blockquote><p><strong>NOT YET RUN</strong> drydock score spec FxRates</p></blockquote>
+<h2>Acceptance</h2>
+<blockquote><p><strong>PASSED</strong> drydock score ac FxRates · 2026-11-17T14:01:11.071+00:00</p></blockquote>
+<p>PASS 45   FAIL 0   UNVERIFIED 0   PREPASSED 1   (46 AC total)</p>
+<h2>Build</h2>
+<blockquote><p><strong>RECORDED</strong> drydock score build FxRates</p></blockquote>
+<p>Blocks: 13   Repaired: 1   Failed: 0<br>Tokens: 1,987,969 (cached 1,761,408, output 23,097)   Cache hit rate: 89.6%</p>
+<h2>Release</h2>
+<blockquote><p><strong>RELEASED</strong> drydock score release FxRates · 2026-11-17T14:03:22.085+00:00</p></blockquote>
+<ul><li>Verdict: PASSED</li></ul>
+<p>FxRates: PASSED — 10 of 10</p>
+<p>st-001  MET       [&quot;sh&quot;, &quot;sources/run.sh&quot;] exited 0; sources/run.sh exited 0; PASS: 35 passed, 0 failed st-002  MET       bin/test.sh invokes pytest and exits via set -e; bin/test.sh passed 59 tests st-003  MET       services/ecb_loader.py validates the complete file before persistence; probe: invalid load returned 3 with no partial row st-004  MET       probe: GET /health returned 200 with {&quot;status&quot;:&quot;ok&quot;} st-005  MET       app_server/main.py resolves the latest date on or before the request; probe: later request fell back; pre-publication request returned 404 st-006  MET       sources/run.sh: PASS H9-H12; sources/run.sh: PASS H17-H21; app_server/main.py uses Decimal and ROUND_HALF_EVEN st-007  MET       sources/run.sh: PASS H13-H16 and H21; probe: malformed amount returned 422 and unknown currency returned 404 st-008  MET       app_server/main.py and services/ecb_loader.py import persistence.open_database; schema.sql: rates.rate is TEXT; No direct database-driver access exists outside persistence st-009  MET       [&quot;unshare&quot;, &quot;-rn&quot;, &quot;sh&quot;, &quot;bin/test.sh&quot;] exited 0; unshare -rn sh bin/test.sh exited 0; 59 passed in 0.86s st-010  MET       tests/test_fetch_load_commands.py patches download_archive for success; tests/test_fetch_load_commands.py patches download_archive to raise OSError and asserts exit 1 reported: Build directory has uncommitted changes</p>
+<h2>Project acceptance</h2>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Type</th><th>Criterion</th><th>Verdict</th><th>Observed</th></tr></thead><tbody><tr><td>st-001</td><td>technical</td><td>The completed fxrates shall make sh sources/run.sh exit zero; that script&#x27;s exit status is the sole acceptance verdict.</td><td>MET</td><td>[&quot;sh&quot;, &quot;sources/run.sh&quot;] exited 0; sources/run.sh exited 0; PASS: 35 passed, 0 failed</td></tr><tr><td>st-002</td><td>technical</td><td>The application shall provide a POSIX-compatible bin/test.sh that exits zero when every automated test passes.</td><td>MET</td><td>bin/test.sh invokes pytest and exits via set -e; bin/test.sh passed 59 tests</td></tr><tr><td>st-003</td><td>behavioral</td><td>When an ECB history file is loaded, the application shall store every non-N/A rate as published text, replace rates already stored for the same date and currency, and, if any row is invalid, exit 3 and store nothing.</td><td>MET</td><td>services/ecb_loader.py validates the complete file before persistence; probe: invalid load returned 3 with no partial row</td></tr><tr><td>st-004</td><td>technical</td><td>When fxrates serve --port is run, the application shall answer GET /health on 127.0.0.1 at that port with status 200 and {&quot;status&quot;: &quot;ok&quot;}.</td><td>MET</td><td>probe: GET /health returned 200 with {&quot;status&quot;:&quot;ok&quot;}</td></tr><tr><td>st-005</td><td>behavioral</td><td>When rates or a conversion are requested for a date, the application shall use the latest publication date on or before it, and respond 404 when there is none.</td><td>MET</td><td>app_server/main.py resolves the latest date on or before the request; probe: later request fell back; pre-publication request returned 404</td></tr><tr><td>st-006</td><td>behavioral</td><td>The application shall compute /convert rates and results and /history statistics with exact decimal arithmetic rounded half to even, matching the known answers in sources/run.sh.</td><td>MET</td><td>sources/run.sh: PASS H9-H12; sources/run.sh: PASS H17-H21; app_server/main.py uses Decimal and ROUND_HALF_EVEN</td></tr><tr><td>st-007</td><td>behavioral</td><td>If a request has a malformed date or amount or lacks a required parameter, then the application shall respond 422; if it names an unknown currency, then it shall respond 404.</td><td>MET</td><td>sources/run.sh: PASS H13-H16 and H21; probe: malformed amount returned 422 and unknown currency returned 404</td></tr><tr><td>st-008</td><td>technical</td><td>The application shall reach the database only through the shipped persistence library, selected by DATABASE_URL, with rates stored as text and never as floating point.</td><td>MET</td><td>app_server/main.py and services/ecb_loader.py import persistence.open_database; schema.sql: rates.rate is TEXT; No direct database-driver access exists outside persistence</td></tr><tr><td>st-009</td><td>technical</td><td>The application&#x27;s bin/test.sh shall exit zero when run with network access denied.</td><td>MET</td><td>[&quot;unshare&quot;, &quot;-rn&quot;, &quot;sh&quot;, &quot;bin/test.sh&quot;] exited 0; unshare -rn sh bin/test.sh exited 0; 59 passed in 0.86s</td></tr><tr><td>st-010</td><td>technical</td><td>The application&#x27;s automated tests shall run fetch against a stubbed download, covering a successful load and a failed download that exits 1.</td><td>MET</td><td>tests/test_fetch_load_commands.py patches download_archive for success; tests/test_fetch_load_commands.py patches download_archive to raise OSError and asserts exit 1</td></tr></tbody></table></div>
+<p><strong>Advisory warnings:</strong></p>
+<ul><li>Build directory has uncommitted changes</li></ul>
+<p><strong>Material decisions:</strong></p>
+<ul><li>Organize the service as separate application, CLI, and persistence packages — </li></ul></article>
+</main>
+</body>
+</html>

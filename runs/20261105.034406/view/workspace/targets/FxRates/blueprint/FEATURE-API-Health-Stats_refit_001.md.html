@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-API-Health-Stats_refit_001.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-API-Health-Stats_refit_001.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-API-Health-Stats_refit_001.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 25dbefdb-6f55-47dd-8803-17e367accfc1 drydock_core_id: 4788fa59-d332-4ee2-b8e6-4fdb7bc67b38 drydock_request_id: 0b6c3a52-6f0e-4a8e-9d43-2a7b1f5e9c01</p>
+<hr>
+<h1>REFIT: FEATURE-API-Health-Stats 001 — Verbose health</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Blueprint</td><td>FEATURE-API-Health-Stats.md</td></tr><tr><td>Parent</td><td>FEATURE-API-Health-Stats.md</td></tr></tbody></table></div>
+<p>This ticket amends <code>FEATURE-API-Health-Stats.md</code>.</p>
+<p>Change GET /health: accept an optional <code>verbose=true</code> query parameter. With it the response is exactly <code>{&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fxrates&quot;}</code>. Without it the response is unchanged.</p>
+<p>=== AC uat-health-service-a ===<br>Intent: Verbose health names the service fxrates; plain health is unchanged.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client</p>
+<p>client = web_client() assert client.get(&quot;/health?verbose=true&quot;).json() == {&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fxrates&quot;} assert client.get(&quot;/health&quot;).json() == {&quot;status&quot;: &quot;ok&quot;} === END AC uat-health-service-a ===</p></article>
+</main>
+</body>
+</html>

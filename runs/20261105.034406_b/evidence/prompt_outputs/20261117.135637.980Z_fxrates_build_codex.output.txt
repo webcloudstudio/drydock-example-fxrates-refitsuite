@@ -1,0 +1,14 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+- tests/test_rates_persistence_foundation.py
+
+SUMMARY:
+Added `include=source` support to both rate endpoints. Plain responses remain unchanged; source mappings use persisted values. Tests pass: 55 pytest tests and all 35 harness checks.
+
+Restart required — run the start script or equivalent.
+
+BLOCKERS:
+- None

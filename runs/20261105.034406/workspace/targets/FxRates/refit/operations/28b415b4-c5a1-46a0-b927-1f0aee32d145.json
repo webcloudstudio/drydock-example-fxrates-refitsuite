@@ -1,0 +1,80 @@
+{
+  "events": [
+    {
+      "file": "requests.jsonl",
+      "record": {
+        "core_id": "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38",
+        "event": "request",
+        "event_id": "28b415b4-c5a1-46a0-b927-1f0aee32d145:0",
+        "operation_id": "28b415b4-c5a1-46a0-b927-1f0aee32d145",
+        "ordinal": 3,
+        "payload_sha256": "3e18560514d873dbe49763e888f11b902e292e50587b417e396305dc1cebbc68",
+        "received_at": "2026-11-25T03:42:55.349790+00:00",
+        "request_id": "9a4b7c1d-2e3f-4a5b-8c6d-7e8f9a0b1c03",
+        "schema_version": 1,
+        "source_kind": "refit-add",
+        "source_ref": "blueprint/FEATURE-API-Health-Stats_refit_003.md",
+        "text": "# Stats per currency\n\nChange GET /stats: accept an optional `currency` query parameter. With it, `dates`,\n`rates`, `first` and `last` count only that currency's stored rates. Without it the response is\nunchanged.\n\n=== AC uat-stats-currency ===\nIntent: Stats for one currency count only that currency's rates.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\nfrom persistence.testing import db_session\n\nwith db_session() as db:\n    for day, usd in ((\"2097-07-01\", \"2\"), (\"2097-07-02\", \"3\"), (\"2097-07-03\", \"4\")):\n        db.rates.upsert(date=day, currency=\"USD\", rate=usd)\n        db.rates.upsert(date=day, currency=\"GBP\", rate=\"8\")\nclient = web_client()\n\nbody = client.get(\"/stats?currency=USD\").json()\nassert body[\"rates\"] <= body[\"dates\"]\nassert body[\"dates\"] >= 3\nassert \"dates\" in client.get(\"/stats\").json()\n=== END AC uat-stats-currency ===\n",
+        "ticket_id": "74bb3ad2-e21d-4cd7-9baf-2460f18bcfc5"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "74bb3ad2-e21d-4cd7-9baf-2460f18bcfc5",
+        "core_id": "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38",
+        "criteria": [
+          {
+            "criterion_id": "a3e72ad3-964a-57f8-a4aa-dd390525ddd7",
+            "local_id": "uat-stats-currency",
+            "revision_sha256": "878164598996ae1db1ba91d6bb0b2d7f191e096a602cc7e35808f92bdb3c89bb"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "28b415b4-c5a1-46a0-b927-1f0aee32d145:1",
+        "operation_id": "28b415b4-c5a1-46a0-b927-1f0aee32d145",
+        "parent_revision": null,
+        "request_id": "9a4b7c1d-2e3f-4a5b-8c6d-7e8f9a0b1c03",
+        "revision": 1,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-Health-Stats_refit_003.md",
+        "source_sha256": "c57d4df17402a406829a73aa25a0191e4b52cb1357365f4c7731c3c1cae7f2f1"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "74bb3ad2-e21d-4cd7-9baf-2460f18bcfc5",
+        "event": "readiness",
+        "event_id": "28b415b4-c5a1-46a0-b927-1f0aee32d145:2",
+        "operation_id": "28b415b4-c5a1-46a0-b927-1f0aee32d145",
+        "reason": "revision awaiting verification",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    }
+  ],
+  "expected_head": "a6af8d06871776388f57e340eedcdd5d6a0595f4",
+  "kind": "intake",
+  "message": "Add FEATURE-API-Health-Stats_refit_003.md",
+  "operation_id": "28b415b4-c5a1-46a0-b927-1f0aee32d145",
+  "payload": {
+    "blueprint": "FEATURE-API-Health-Stats",
+    "payload_sha256": "3e18560514d873dbe49763e888f11b902e292e50587b417e396305dc1cebbc68",
+    "request_id": "9a4b7c1d-2e3f-4a5b-8c6d-7e8f9a0b1c03",
+    "ticket_id": "74bb3ad2-e21d-4cd7-9baf-2460f18bcfc5"
+  },
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "136c194b3220a823a9435007a3eab6f8cebbbd75",
+  "writes": {
+    "blueprint/FEATURE-API-Health-Stats_refit_003.md": {
+      "post_sha256": "0b1d3ac58705ed280b4b3b148bcf0952386d0391087100e31ab70256d1b1d77e",
+      "pre_sha256": null
+    }
+  }
+}

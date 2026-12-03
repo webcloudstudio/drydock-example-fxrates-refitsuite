@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_currencies_prefix.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_currencies_prefix.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_currencies_prefix.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Behavioral coverage for the optional prefix filter on GET /currencies.&quot;&quot;&quot;
+from app_server.testing import web_client
+from persistence.testing import committed_session
+
+
+def _seed(codes):
+    with committed_session() as db:
+        for code in codes:
+            db.rates.upsert(date=&quot;2096-01-02&quot;, currency=code, rate=&quot;2&quot;)
+
+
+def test_prefix_returns_only_matching_currencies_ascending():
+    _seed([&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;])
+    body = web_client().get(&quot;/currencies&quot;, params={&quot;prefix&quot;: &quot;QQ&quot;}).json()
+    assert body[&quot;base&quot;] == &quot;EUR&quot;
+    assert body[&quot;currencies&quot;] == [&quot;QQA&quot;, &quot;QQB&quot;]
+
+
+def test_prefix_with_no_match_returns_empty_list():
+    _seed([&quot;QQA&quot;])
+    response = web_client().get(&quot;/currencies&quot;, params={&quot;prefix&quot;: &quot;NOPE&quot;})
+    assert response.status_code == 200
+    assert response.json() == {&quot;base&quot;: &quot;EUR&quot;, &quot;currencies&quot;: []}
+
+
+def test_absent_prefix_returns_full_sorted_list():
+    _seed([&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;])
+    everything = web_client().get(&quot;/currencies&quot;).json()[&quot;currencies&quot;]
+    assert {&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;} &lt;= set(everything)
+    assert everything == sorted(everything)
+
+
+def test_prefix_is_case_sensitive_and_matches_whole_code_start():
+    _seed([&quot;QQA&quot;, &quot;QXA&quot;])
+    body = web_client().get(&quot;/currencies&quot;, params={&quot;prefix&quot;: &quot;qq&quot;}).json()
+    assert body[&quot;currencies&quot;] == []
+    body = web_client().get(&quot;/currencies&quot;, params={&quot;prefix&quot;: &quot;QQA&quot;}).json()
+    assert &quot;QQA&quot; in body[&quot;currencies&quot;] and &quot;QXA&quot; not in body[&quot;currencies&quot;]
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261125.034536.769Z_fxrates_score-release_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261125.034536.769Z_fxrates_score-release_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261125.034536.769Z_fxrates_score-release_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>I&#x27;ll start by looking at the tree layout and the acceptance script, since most trials depend on what those reference.The glob is dominated by `.venv`. I&#x27;ll list only tracked files and read the acceptance script.The acceptance script is a full HTTP and CLI grader, and the governed run already passed 35/35. Next I&#x27;ll read the test runner, the entrypoint, the app and the persistence layer so I can judge the remaining trials from source.The persistence output was truncated, so I&#x27;ll read the remaining persistence files and the services in smaller pieces, plus the fetch tests for st-010.The loader validates the whole file before any write, which bears on st-003. Next I&#x27;ll check the fetch tests for st-010, search for any direct database access outside the persistence library for st-008, and look at the sqlite engine.The fetch tests stub `download_archive` and cover both the success and the exit-1 failure path. Persistence goes through `open_database`, and the only direct `sqlite3` use is inside the shipped library. Now I&#x27;ll check the bad fixture, the upsert path, and the probe directory before writing any probe.The bad fixture has `1.0x` on its second data row, so it should be rejected with nothing stored. The governed run does not check replacement or the no-partial-store rule directly, so I&#x27;ll probe those, and separately run the test runner and a POSIX syntax check.The probe confirms replacement, text storage, N/A skipping, and that a bad file stores nothing. The test runner exits 0 and parses under both `sh` and `dash`. Last, I&#x27;ll confirm the engine selection path for st-008 and probe the one 422 case the governed run doesn&#x27;t cover (a missing `from` parameter).```json
+{
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;st-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The governed run of `sh sources/run.sh` exited 0 with all 35 checks passing against this tree.&quot;,
+      &quot;evidence&quot;: [&quot;governed_gate full: return_code 0, &#x27;FxRates: 35 passed, 0 failed (of 35)&#x27;&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;st-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;`sh bin/test.sh` exits 0 with 112 tests passing, and the script parses under both sh and dash with no bashisms.&quot;,
+      &quot;evidence&quot;: [&quot;bin/test.sh: run now, exit 0, &#x27;112 passed in 2.38s&#x27;&quot;, &quot;sh -n bin/test.sh and dash -n bin/test.sh both succeed&quot;, &quot;bin/test.sh:1-11 uses set -eu, CDPATH=, cd --, and exec only&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;st-003&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;A probe showed a valid load stored N/A-free rates as TEXT, a reload replaced the changed USD rate for the same date and currency, and a file with an invalid row exited 3 and stored none of its valid rows.&quot;,
+      &quot;evidence&quot;: [&quot;probe: .drydock-probe/probe_st003.sh: load of bad file exit 3, &#x27;error: invalid rate on line 3&#x27;&quot;, &quot;probe: after replace, row (&#x27;2025-02-04&#x27;,&#x27;USD&#x27;,&#x27;1.1111&#x27;,&#x27;text&#x27;) replaced 1.0345&quot;, &quot;probe: 2025-02-03 USD (N/A) not stored; final COUNT 3 with no 2025-02-05 row&quot;, &quot;services/ecb_validation.py:parse_ecb_file validates all rows before any write; services/ecb_loader.py:load_ecb_file calls it before opening the database&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;st-004&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The governed run started `fxrates serve --port` on 127.0.0.1 without the startup failure line and got 200 with {\&quot;status\&quot;:\&quot;ok\&quot;} from GET /health.&quot;,
+      &quot;evidence&quot;: [&quot;governed stdout: &#x27;PASS H1: GET /health&#x27; and no S1 failure line&quot;, &quot;app_server/main.py: health() returns {\&quot;status\&quot;: \&quot;ok\&quot;} when verbose is not &#x27;true&#x27;&quot;, &quot;cli/commands.py:serve calls uvicorn.run with args.host (default 127.0.0.1) and args.port&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;st-005&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Requests for a non-publication date resolved to the latest earlier publication, and a date before the first publication returned 404.&quot;,
+      &quot;evidence&quot;: [&quot;governed stdout: &#x27;PASS H5&#x27; (2025-01-18 resolves to 2025-01-17), &#x27;PASS H6&#x27; (2024-12-31 → 404), &#x27;PASS L4&#x27; (2025-02-01 → 2025-01-31), &#x27;PASS H16&#x27; (convert before first date → 404)&quot;, &quot;app_server/main.py:_effective picks max(date &lt;= requested) and raises 404 when none&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;st-006&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The /convert and /history known answers in sources/run.sh all matched, and the code uses Decimal with ROUND_HALF_EVEN.&quot;,
+      &quot;evidence&quot;: [&quot;governed stdout: PASS H9, H10, H11, H12 (convert results), PASS H17, H18, L5 (history min/max/mean)&quot;, &quot;app_server/main.py: Decimal(...) with quantize(..., rounding=ROUND_HALF_EVEN) in convert() and history()&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;st-007&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Malformed dates and amounts and missing required parameters returned 422, and unknown currencies returned 404, both in the governed run and in my probe.&quot;,
+      &quot;evidence&quot;: [&quot;governed stdout: PASS H7 (422), H13 (404), H14 (422 missing amount), H15 (422 bad amount), H19 (404 HRK), H21 (422 bad start)&quot;, &quot;probe: .drydock-probe/probe_422.py: /convert missing &#x27;from&#x27; → 422, missing &#x27;to&#x27; → 422, date 2025-02-30 → 422&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;st-008&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;All database access goes through the shipped persistence library, with the engine chosen from DATABASE_URL, rates stored in TEXT columns, and no float arithmetic in application code.&quot;,
+      &quot;evidence&quot;: [&quot;services/ecb_loader.py:4 imports open_database from persistence; database_dsn() reads DATABASE_URL&quot;, &quot;persistence/db.py:717-725 selects the driver from the DSN scheme&quot;, &quot;schema.sql: \&quot;rate\&quot; TEXT NOT NULL&quot;, &quot;grep: no sqlite3/psycopg/float( use outside persistence/ in application code&quot;, &quot;probe: typeof(rate) = &#x27;text&#x27; for all stored rows&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;st-009&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;`bin/test.sh` exited 0 with network namespace denied (`unshare -rn`), with 112 tests passing.&quot;,
+      &quot;evidence&quot;: [&quot;governed observation: unshare -rn sh bin/test.sh exit 0, &#x27;112 passed in 2.03s&#x27;&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;st-010&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The test suite runs `fetch` with `services.ecb_fetch.download_archive` patched to a stub, covering a successful load (exit 0) and a failed download (exit 1).&quot;,
+      &quot;evidence&quot;: [&quot;tests/test_fetch_load_commands.py:test_fetch_command_extracts_and_loads_stubbed_archive (patch of download_archive, asserts code 0 and stored row)&quot;, &quot;tests/test_fetch_load_commands.py:test_fetch_download_failure_returns_operational_error (OSError stub, asserts code 1)&quot;, &quot;bin/test.sh run now: 112 passed&quot;]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;st-003 and st-004 are graded only through the governed grader&#x27;s transcript, and the grader does not check that a failed load leaves /stats unchanged. Add a stats check after A4 so &#x27;store nothing&#x27; is observable in the run itself.&quot;,
+    &quot;services/ecb_loader.py:load_ecb_file upserts each row as a separate database operation, with no single transaction around the file. Validation prevents partial stores for invalid input, but a database error mid-file would leave a partial load. The criterion does not cover that case; if it matters, state it and add a test.&quot;,
+    &quot;st-008 and st-010 are judged by reading rather than by a command. Naming the test ids (for example tests/test_fetch_load_commands.py::test_fetch_command_extracts_and_loads_stubbed_archive) would let st-010 be graded as a proof, not an inference.&quot;
+  ]
+}
+```</pre></article>
+</main>
+</body>
+</html>

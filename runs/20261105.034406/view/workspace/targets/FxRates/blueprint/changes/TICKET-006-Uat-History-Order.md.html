@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/changes/TICKET-006-Uat-History-Order.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/changes/TICKET-006-Uat-History-Order.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates/blueprint/changes/TICKET-006-Uat-History-Order.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_id: TICKET-006 drydock_subject: History order drydock_description: # History order Change GET /history/{code}: accept an optional <code>order</code> query parameter, <code>asc</code> or <code>desc</code>. <code>desc</code> returns the same points newest first. <code>asc</code> and no parameter keep ascending order. <code>count</code>, <code>min</code>, <code>max</code> and <code>mean</code> do not depen drydock_create_dtm: 2026-11-25T03:42:56.041614+00:00 drydock_source_dtm: 2026-11-25T03:42:56.041614+00:00 drydock_source: ticket-file drydock_source_ref: uat-history-order.md#1736f3ad823b drydock_amends: FEATURE-API-History.md drydock_kind: blueprint drydock_operation: change drydock_status: incorporated drydock_blueprint_id: 2ed8b9a0-5b45-40c5-b054-df41e6670e8c drydock_core_id: 99293ea3-3d76-4af6-a9b5-599a9e42a1d5 drydock_request_id: 402f0a47-23f9-4a35-bd2b-919a70b4f14e</p>
+<hr>
+<h2>Change</h2>
+<h1>History order Change GET /history/{code}: accept an optional <code>order</code> query parameter, <code>asc</code> or <code>desc</code>. <code>desc</code> returns the same points newest first. <code>asc</code> and no parameter keep ascending order. <code>count</code>, <code>min</code>, <code>max</code> and <code>mean</code> do not depen</h1>
+<h2>Contract Delta</h2>
+<p>To be established from the source ticket and the amended Blueprint.</p>
+<h2>Source Evidence</h2>
+<h1>History order</h1>
+<p>Change GET /history/{code}: accept an optional <code>order</code> query parameter, <code>asc</code> or <code>desc</code>. <code>desc</code> returns the same points newest first. <code>asc</code> and no parameter keep ascending order. <code>count</code>, <code>min</code>, <code>max</code> and <code>mean</code> do not depend on order.</p>
+<p>=== AC uat-history-order ===<br>Intent: History order=desc returns the same points newest first.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: for day, usd in ((&quot;2097-07-01&quot;, &quot;2&quot;), (&quot;2097-07-02&quot;, &quot;3&quot;), (&quot;2097-07-03&quot;, &quot;4&quot;)): db.rates.upsert(date=day, currency=&quot;USD&quot;, rate=usd) db.rates.upsert(date=day, currency=&quot;GBP&quot;, rate=&quot;8&quot;) client = web_client()</p>
+<p>plain = client.get(&quot;/history/USD?start=2097-07-01&amp;end=2097-07-03&quot;).json() desc = client.get(&quot;/history/USD?start=2097-07-01&amp;end=2097-07-03&amp;order=desc&quot;).json() assert desc[&quot;points&quot;] == list(reversed(plain[&quot;points&quot;])) assert {k: desc[k] for k in (&quot;count&quot;, &quot;min&quot;, &quot;max&quot;, &quot;mean&quot;)} == { k: plain[k] for k in (&quot;count&quot;, &quot;min&quot;, &quot;max&quot;, &quot;mean&quot;) } === END AC uat-history-order ===</p>
+<h2>Acceptance Conditions</h2>
+<p>To be established during refit matching.</p>
+<h2>Impact</h2>
+<p>Owner: FEATURE-API-History.md</p></article>
+</main>
+</body>
+</html>

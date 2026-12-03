@@ -1,0 +1,26 @@
+Current state: `load` is implemented in `services/ecb_loader.py` with the full validation rules inline, and `dispatch` has no `validate` branch. Let me get a baseline test run before changing anything.Baseline is green (48 passed). My plan: move the existing row-validation logic into a shared `services/ecb_validation.py` that never touches the database, have `load_ecb_file` delegate to it (behavior unchanged), and add a `validate` branch to the dispatcher.Now the loader delegates to the shared parser, keeping its public `load_ecb_file` and `database_dsn` names.Next, the dispatcher branch. I'll read `commands.py` first so the edit is anchored on its current text.Now the tests. They follow the project's style: act through `cli_runner`, read back the result, and check the DB is untouched via the fixture rather than trusting the exit code alone.Running the full suite, including the new validate tests and the existing load/fetch tests that now go through the refactored loader.63 passed (48 existing + 15 new), no regressions. Now I'll run the four declared `validate` acceptance checks verbatim, plus a real process invocation of `./fxrates validate` to confirm exit codes and stream separation outside the in-process runner.The `validate` command is in place and the full suite passes (63 tests, up from 48). I did not run `sources/run.sh`, since it is a terminal story and is not part of this block.
+
+- **Checks run:** `sh bin/test.sh` → 63 passed, exit 0. The four declared `validate` acceptance checks pass when run verbatim. Real `./fxrates validate` processes give the expected results: valid file exits 0 with `dates,rates` / `22,176`; `eurofxref-hist_bad.csv` exits 3 with empty stdout and `error: invalid rate on line 3`; a missing file exits 1; no argument exits 2.
+- **Design:** The row-validation rules moved out of `services/ecb_loader.py` into a new `services/ecb_validation.py`, which never opens a database. `load_ecb_file` now calls that parser and then does its upserts, so `load` behaves as before, and the existing load/fetch tests still pass. `validate` is a new branch in `cli/commands.py` that calls only the validator.
+- **Tests:** `tests/test_validate_command.py` has 15 tests. They cover valid and invalid files, N/A handling, the exit codes, and that a configured database file is never created. They also check that a valid file stores no rows.
+- **Open choice:** The "physical row" number comes from the CSV record index, as `load` already numbers rows. The two match for ECB files because they contain no embedded newlines. I did not switch to a true physical line count.
+
+Changes are uncommitted in the build directory. `sources/` is untouched.
+
+<blueprint-decisions>
+[{"spec":"FEATURE-ECB-Load-Command_refit_001.md","severity":"Low","subject":"Row numbering in validate diagnostics","decision":"Options were a true physical line count or the CSV record index already used by load. I reused load's record-index numbering through the shared parser, so validate and load report the same row numbers. These coincide for ECB files, which contain no quoted embedded newlines. Acceptable, or should a physical line counter be introduced on replan?"}]
+</blueprint-decisions>
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- services/ecb_validation.py
+- services/ecb_loader.py
+- cli/commands.py
+- tests/test_validate_command.py
+
+SUMMARY:
+Added `./fxrates validate <csv>`. It reuses the complete ECB validation rules, extracted from the loader into `services/ecb_validation.py`, which opens no database. `load_ecb_file` now delegates to that parser and keeps its behavior. The validate branch prints `dates,rates` and the counts on success (exit 0), exits 3 with empty stdout and a one-line stderr diagnostic naming the row on invalid input, exits 1 for a missing or unreadable file, and exits 2 for a missing or extra argument. Verification: `sh bin/test.sh` gave 63 passed, exit 0. The four declared validate acceptance checks pass verbatim, and the CLI processes behave as specified. Nothing was committed.
+
+BLOCKERS:
+- None.

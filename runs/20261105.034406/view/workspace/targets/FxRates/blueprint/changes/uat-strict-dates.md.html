@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/changes/uat-strict-dates.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/changes/uat-strict-dates.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates/blueprint/changes/uat-strict-dates.md">Raw file</a></div></header>
+<article class="doc"><h1>Strict dates for rates and convert</h1>
+<p>Both GET /rates/{date} and GET /convert accept an optional <code>strict=true</code> query parameter. With it, a requested date that has no publication of its own returns 404 instead of falling back to the latest earlier publication. Without it, both responses are unchanged. <code>/rates/latest</code> and <code>/convert</code> without <code>date</code> ignore <code>strict</code>.</p>
+<p>=== AC uat-rates-strict ===<br>Intent: Strict rates refuse a date without its own publication; plain rates fall back.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: db.rates.upsert(date=&quot;2097-03-03&quot;, currency=&quot;USD&quot;, rate=&quot;2&quot;) db.rates.upsert(date=&quot;2097-03-03&quot;, currency=&quot;GBP&quot;, rate=&quot;4&quot;) client = web_client()</p>
+<p>assert client.get(&quot;/rates/2097-03-04?strict=true&quot;).status_code == 404 assert client.get(&quot;/rates/2097-03-03?strict=true&quot;).json()[&quot;date&quot;] == &quot;2097-03-03&quot; assert client.get(&quot;/rates/2097-03-04&quot;).json()[&quot;date&quot;] == &quot;2097-03-03&quot; === END AC uat-rates-strict ===</p>
+<p>=== AC uat-convert-strict ===<br>Intent: Strict convert refuses a date without its own publication; plain convert falls back.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: db.rates.upsert(date=&quot;2097-03-03&quot;, currency=&quot;USD&quot;, rate=&quot;2&quot;) db.rates.upsert(date=&quot;2097-03-03&quot;, currency=&quot;GBP&quot;, rate=&quot;4&quot;) client = web_client()</p>
+<p>url = &quot;/convert?from=USD&amp;to=GBP&amp;amount=1&amp;date=2097-03-04&quot; assert client.get(url + &quot;&amp;strict=true&quot;).status_code == 404 assert client.get(url).json()[&quot;date&quot;] == &quot;2097-03-03&quot; === END AC uat-convert-strict ===</p></article>
+</main>
+</body>
+</html>

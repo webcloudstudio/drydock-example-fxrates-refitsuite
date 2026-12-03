@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/refit/operations/dd098813-9c56-4f78-9a9f-9e749d0b7eb3.json</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/refit/operations/dd098813-9c56-4f78-9a9f-9e749d0b7eb3.json</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates/refit/operations/dd098813-9c56-4f78-9a9f-9e749d0b7eb3.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;events&quot;: [
+    {
+      &quot;file&quot;: &quot;requests.jsonl&quot;,
+      &quot;record&quot;: {
+        &quot;core_id&quot;: &quot;4788fa59-d332-4ee2-b8e6-4fdb7bc67b38&quot;,
+        &quot;event&quot;: &quot;request&quot;,
+        &quot;event_id&quot;: &quot;dd098813-9c56-4f78-9a9f-9e749d0b7eb3:0&quot;,
+        &quot;operation_id&quot;: &quot;dd098813-9c56-4f78-9a9f-9e749d0b7eb3&quot;,
+        &quot;ordinal&quot;: 3,
+        &quot;payload_sha256&quot;: &quot;3e18560514d873dbe49763e888f11b902e292e50587b417e396305dc1cebbc68&quot;,
+        &quot;received_at&quot;: &quot;2026-11-17T13:58:09.184933+00:00&quot;,
+        &quot;request_id&quot;: &quot;9a4b7c1d-2e3f-4a5b-8c6d-7e8f9a0b1c03&quot;,
+        &quot;schema_version&quot;: 1,
+        &quot;source_kind&quot;: &quot;refit-add&quot;,
+        &quot;source_ref&quot;: &quot;blueprint/FEATURE-API-Health-Stats_refit_003.md&quot;,
+        &quot;text&quot;: &quot;# Stats per currency\n\nChange GET /stats: accept an optional `currency` query parameter. With it, `dates`,\n`rates`, `first` and `last` count only that currency&#x27;s stored rates. Without it the response is\nunchanged.\n\n=== AC uat-stats-currency ===\nIntent: Stats for one currency count only that currency&#x27;s rates.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\nfrom persistence.testing import db_session\n\nwith db_session() as db:\n    for day, usd in ((\&quot;2097-07-01\&quot;, \&quot;2\&quot;), (\&quot;2097-07-02\&quot;, \&quot;3\&quot;), (\&quot;2097-07-03\&quot;, \&quot;4\&quot;)):\n        db.rates.upsert(date=day, currency=\&quot;USD\&quot;, rate=usd)\n        db.rates.upsert(date=day, currency=\&quot;GBP\&quot;, rate=\&quot;8\&quot;)\nclient = web_client()\n\nbody = client.get(\&quot;/stats?currency=USD\&quot;).json()\nassert body[\&quot;rates\&quot;] &lt;= body[\&quot;dates\&quot;]\nassert body[\&quot;dates\&quot;] &gt;= 3\nassert \&quot;dates\&quot; in client.get(\&quot;/stats\&quot;).json()\n=== END AC uat-stats-currency ===\n&quot;,
+        &quot;ticket_id&quot;: &quot;981fd9b0-ea72-4ea8-8b65-3dc2cbdc37e9&quot;
+      }
+    },
+    {
+      &quot;file&quot;: &quot;specifications.jsonl&quot;,
+      &quot;record&quot;: {
+        &quot;blueprint_id&quot;: &quot;981fd9b0-ea72-4ea8-8b65-3dc2cbdc37e9&quot;,
+        &quot;core_id&quot;: &quot;4788fa59-d332-4ee2-b8e6-4fdb7bc67b38&quot;,
+        &quot;criteria&quot;: [
+          {
+            &quot;criterion_id&quot;: &quot;a72dc622-22b7-5333-8202-f9d382c3828c&quot;,
+            &quot;local_id&quot;: &quot;uat-stats-currency&quot;,
+            &quot;revision_sha256&quot;: &quot;878164598996ae1db1ba91d6bb0b2d7f191e096a602cc7e35808f92bdb3c89bb&quot;
+          }
+        ],
+        &quot;criteria_defect&quot;: &quot;&quot;,
+        &quot;event&quot;: &quot;revision&quot;,
+        &quot;event_id&quot;: &quot;dd098813-9c56-4f78-9a9f-9e749d0b7eb3:1&quot;,
+        &quot;operation_id&quot;: &quot;dd098813-9c56-4f78-9a9f-9e749d0b7eb3&quot;,
+        &quot;parent_revision&quot;: null,
+        &quot;request_id&quot;: &quot;9a4b7c1d-2e3f-4a5b-8c6d-7e8f9a0b1c03&quot;,
+        &quot;revision&quot;: 1,
+        &quot;role&quot;: &quot;ticket&quot;,
+        &quot;schema_version&quot;: 1,
+        &quot;source_commit&quot;: null,
+        &quot;source_path&quot;: &quot;blueprint/FEATURE-API-Health-Stats_refit_003.md&quot;,
+        &quot;source_sha256&quot;: &quot;c57d4df17402a406829a73aa25a0191e4b52cb1357365f4c7731c3c1cae7f2f1&quot;
+      }
+    },
+    {
+      &quot;file&quot;: &quot;specifications.jsonl&quot;,
+      &quot;record&quot;: {
+        &quot;blueprint_id&quot;: &quot;981fd9b0-ea72-4ea8-8b65-3dc2cbdc37e9&quot;,
+        &quot;event&quot;: &quot;readiness&quot;,
+        &quot;event_id&quot;: &quot;dd098813-9c56-4f78-9a9f-9e749d0b7eb3:2&quot;,
+        &quot;operation_id&quot;: &quot;dd098813-9c56-4f78-9a9f-9e749d0b7eb3&quot;,
+        &quot;reason&quot;: &quot;revision awaiting verification&quot;,
+        &quot;revision&quot;: 1,
+        &quot;schema_version&quot;: 1,
+        &quot;state&quot;: &quot;PROPOSED&quot;
+      }
+    }
+  ],
+  &quot;expected_head&quot;: &quot;c43e1863e39cd240e565b650672758fa8727c463&quot;,
+  &quot;kind&quot;: &quot;intake&quot;,
+  &quot;message&quot;: &quot;Add FEATURE-API-Health-Stats_refit_003.md&quot;,
+  &quot;operation_id&quot;: &quot;dd098813-9c56-4f78-9a9f-9e749d0b7eb3&quot;,
+  &quot;payload&quot;: {
+    &quot;blueprint&quot;: &quot;FEATURE-API-Health-Stats&quot;,
+    &quot;payload_sha256&quot;: &quot;3e18560514d873dbe49763e888f11b902e292e50587b417e396305dc1cebbc68&quot;,
+    &quot;request_id&quot;: &quot;9a4b7c1d-2e3f-4a5b-8c6d-7e8f9a0b1c03&quot;,
+    &quot;ticket_id&quot;: &quot;981fd9b0-ea72-4ea8-8b65-3dc2cbdc37e9&quot;
+  },
+  &quot;phase&quot;: &quot;complete&quot;,
+  &quot;schema_version&quot;: 1,
+  &quot;source_commit&quot;: &quot;07a9fc8d8234734fd38de28cc9425628d2eaff16&quot;,
+  &quot;writes&quot;: {
+    &quot;blueprint/FEATURE-API-Health-Stats_refit_003.md&quot;: {
+      &quot;post_sha256&quot;: &quot;57d38f9d03108a6df9cfd3498988efa1000994b8135ee478a49475aeebe882f6&quot;,
+      &quot;pre_sha256&quot;: null
+    }
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<reusable-compact filename="FEATURE-API-Convert.md">
+Provides GET /convert. Required `from`, `to`, and `amount`; amount must match `[0-9]+(\.[0-9]+)?`. Optional `date` selects the latest publication on or before it; `strict=true` requires an exact publication when `date` is supplied. Without `date`, strict is ignored and latest publication is used. Currency codes are case-insensitive and response codes are uppercase. EUR has implicit rate 1. Missing effective rates return 404; invalid or missing inputs return 422. Use stored text rates with Decimal arithmetic, round cross-rate half-even to six decimals and result half-even to two decimals, and preserve the supplied amount string.
+</reusable-compact>
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+
+SUMMARY:
+Implemented case-insensitive currency conversion with uppercase response codes and exact Decimal rounding. Added regression coverage. `sh bin/test.sh`: 56 passed. `sh sources/run.sh`: 35 passed.
+
+BLOCKERS:
+- None.

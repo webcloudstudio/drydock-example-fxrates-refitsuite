@@ -1,0 +1,18 @@
+=== MANIFEST_ROWS ===
+## story 1: History order
+id:           ticket-006-uat-history-order
+summary:      Add optional order=asc|desc to GET /history/{code}, with desc returning the same points newest first.
+implements:   changes/TICKET-006-Uat-History-Order.md
+context:      FEATURE-API-History.md, ARCHITECTURE.md, DATABASE.md
+depends:
+instructions: |
+  Amend GET /history/{code} in the history endpoint to accept an optional `order` query parameter with values `asc` or `desc`.
+  - `desc`: return the same points as the request would otherwise return, sorted newest first (date descending).
+  - `asc` and an omitted `order`: keep the existing ascending-by-date behavior unchanged.
+  - Selection is unchanged. Bounds (`start`, `end`, inclusive), the default newest-100 limit when no bounds are supplied, and the empty-range and 404 rules all apply before ordering. With the default limit, `desc` returns the newest 100 points, newest first.
+  - `count`, `min`, `max` and `mean` must be identical regardless of `order`. Compute them over the same point set; do not recompute them from the reversed list in a way that could change them.
+  - Values other than `asc`, `desc` or absent are not specified by the ticket. Reject them with 422, consistent with the existing malformed-query handling. Document this choice in the implementation.
+  - Preserve published rate text, exact Decimal statistics, and the existing response shape.
+  - Verify against the ticket's acceptance condition `uat-history-order`: for the same bounds, `order=desc` `points` equals the reversed plain `points`, and `count`, `min`, `max` and `mean` match the plain response.
+state:        pending
+=== END MANIFEST_ROWS ===

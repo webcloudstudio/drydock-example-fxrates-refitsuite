@@ -1,0 +1,18 @@
+Implemented both stories.
+
+Tests:
+- `pytest -q tests/test_api_contract.py` — 18 passed
+- `sh bin/test.sh` — 59 passed
+- `git diff --check` — passed
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+
+SUMMARY:
+Added currency-filtered `/stats` and validated `/history` ordering with `asc`/`desc`, preserving summary statistics.
+
+BLOCKERS:
+- None

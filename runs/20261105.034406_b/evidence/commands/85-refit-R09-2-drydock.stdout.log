@@ -1,0 +1,14 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Refitting: FxRates
+2026-11-17 08:56:04 EST  Calling CODEX/gpt-5.6-luna (refit)...
+  Completed CODEX/gpt-5.6-luna (refit)  rc=0
+  [change set]      TICKET-004-Uat-Rates-Source-DATABASE.md  contract derived: FEATURE-ECB-001, FEATURE-ECB-002, FEATURE-ECB-003 -> rebuild
+2026-11-17 08:56:10 EST  Calling CODEX/gpt-5.6-luna (refit)...
+  Completed CODEX/gpt-5.6-luna (refit)  rc=0
+2026-11-17 08:56:22 EST  Calling CODEX/gpt-5.6-luna (refit)...
+  Completed CODEX/gpt-5.6-luna (refit)  rc=0
+  [conformed]       TICKET-004-Uat-Rates-Source-DATABASE.md  20261117.135610.671Z-43c75e6f
+  [conformed]       TICKET-005-Uat-Rates-Source-FEATURE-API-Rates.md  20261117.135622.096Z-6560a4e3
+  [revision]        blueprint/changes/TICKET-004-Uat-Rates-Source-DATABASE.md: revision 2
+
+RESULT: 2 conformed, 0 skipped, 0 failed, 0 proposed, 1 revised, 0 reset, 0 blocked

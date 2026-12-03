@@ -1,0 +1,17 @@
+<blueprint-decisions>
+[{"spec":"FEATURE-API-Health-Stats_refit_004.md","severity":"Material","subject":"Verbose stats color","decision":"Implemented color orange because refit 004 is the latest authoritative specification."}]
+</blueprint-decisions>
+
+AC_BROKEN: 11dbb3a0-5b08-5e4c-bf77-03ea63793778
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+
+SUMMARY:
+Implemented verbose `/stats` with `color: orange`; all 54 project tests pass.
+
+BLOCKERS:
+- Blue and orange criteria conflict for identical input. Restart required.

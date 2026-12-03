@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/100-refit-R10-5-build-1.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/100-refit-R10-5-build-1.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/100-refit-R10-5-build-1.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: api-convert
+git: baseline FxRates eeab0d8c4111
+
+BLOCK block-3  name=&quot;Block 3 · Service&quot;  calls_max=7
+  story=api-convert  &quot;Convert amounts between currencies with exact decimal arithmetic.&quot;
+  gates=ecb-loader,api-currencies,api-foundation,api-rates,api-history,init-command
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-3 | FEATURE-API-Convert.md | call=1 | app=e570815cd354 target=6c2ca6c7e148
+    result=ok  rc=0  execution=20261125.034311.133Z-56068eb9
+    status  4/4 checks passed
+      story=api-convert  4/4 checks passed
+        check=bf1d093a-f3dc-5818-a715-63848d5cd800  PASS
+        check=5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d  PASS
+        check=7afe4016-47cd-5f01-8cb9-62f45e8fe3f3  PASS
+        check=b82e4d6f-e7ca-5fc2-944b-c2370245bcfb  PASS
+git: block-3 | FEATURE-API-Convert.md | call=1 | app=unchanged target=829aba1ecf76
+
+  DONE  story=api-convert  state=closed/implemented  execution=20261125.034311.133Z-56068eb9  elapsed=47.2s
+git: block-3 | FEATURE-API-Convert.md | step_completed | app=unchanged target=ecd34f501545
+
+BLOCK block-13  name=&quot;Block 13 · Service&quot;  calls_max=7
+  story=feature-api-health-stats-refit-003  &quot;Stats per currency&quot;
+  story=ticket-006-uat-history-order  &quot;History order&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-13 | FEATURE-API-Health-Stats_refit_003.md, changes/TICKET-006-Uat-History-Order.md | call=1 | app=13750f3df969 target=24684b0d5071
+    result=ok  rc=0  execution=20261125.034403.347Z-62d3063a
+    status  10/10 checks passed
+      story=feature-api-health-stats-refit-003  10/10 checks passed
+        check=65e6dbc3-0abf-519f-ae5f-45cfab6920e9  PASS
+        check=e975eb61-e1f3-5ddc-aa5f-1a890cb53def  PASS
+        check=87547704-92f3-5e55-8ba5-0ea4d55a0aaf  PASS
+        check=db292c30-ed7d-5268-a9db-5d45468445f6  PASS
+        check=a3e72ad3-964a-57f8-a4aa-dd390525ddd7  PASS
+        check=f8f78590-20e1-5eff-9af5-be7950bc494b  PASS
+        check=34b66b3a-4b9a-5288-8e7d-50bb446b3b9c  PASS
+        check=35f32569-dd92-5888-b737-0c4fecf5e524  PASS
+        check=c874874c-c77f-5efe-81d8-ac351ff500f6  PASS
+        check=bb6f5b32-84de-5feb-acc6-d81635cf7849  PASS
+git: block-13 | FEATURE-API-Health-Stats_refit_003.md, changes/TICKET-006-Uat-History-Order.md | call=1 | app=unchanged target=3d9d3d4f35b5
+
+  DONE  story=feature-api-health-stats-refit-003  state=closed/implemented  execution=20261125.034403.347Z-62d3063a  elapsed=1m13s
+git: block-13 | FEATURE-API-Health-Stats_refit_003.md, changes/TICKET-006-Uat-History-Order.md | step_completed | app=unchanged target=5aedf57e7c93
+git: build complete FxRates b4009ba7cd5f
+cleanup: removed 1 temporary build working copy
+
+result: 3 built, 0 failed, 0 unchanged
+elapsed: 2 minutes 1 second
+time: agent 1m37s (2 calls) · checks 22s (5 runs, 29 checks) · other 3s
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

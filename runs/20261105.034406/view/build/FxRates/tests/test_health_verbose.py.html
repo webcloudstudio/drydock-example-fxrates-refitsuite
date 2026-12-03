@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_health_verbose.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_health_verbose.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_health_verbose.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Behavioral coverage for the verbose health response (FEATURE-API-Health-Stats refit 001).&quot;&quot;&quot;
+from app_server.testing import web_client
+
+
+def test_verbose_health_names_the_service():
+    response = web_client().get(&quot;/health&quot;, params={&quot;verbose&quot;: &quot;true&quot;})
+    assert response.status_code == 200
+    assert response.json() == {&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fx-rates&quot;}
+
+
+def test_plain_health_is_unchanged():
+    response = web_client().get(&quot;/health&quot;)
+    assert response.status_code == 200
+    assert response.json() == {&quot;status&quot;: &quot;ok&quot;}
+
+
+def test_non_true_verbose_values_return_plain_health():
+    client = web_client()
+    for value in (&quot;false&quot;, &quot;1&quot;, &quot;TRUE&quot;, &quot;&quot;):
+        assert client.get(&quot;/health&quot;, params={&quot;verbose&quot;: value}).json() == {&quot;status&quot;: &quot;ok&quot;}
+</pre></article>
+</main>
+</body>
+</html>

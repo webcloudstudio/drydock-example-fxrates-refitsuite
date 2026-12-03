@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_strict_dates.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_strict_dates.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_strict_dates.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Strict date resolution for GET /rates/{date} and GET /convert.&quot;&quot;&quot;
+
+from app_server.testing import web_client
+from persistence.testing import committed_session
+
+# Dates no other suite seeds; the shared store keeps committed rows across tests.
+PUBLISHED = &quot;2150-05-03&quot;
+MISSING = &quot;2150-05-04&quot;
+
+
+def _seed():
+    with committed_session() as db:
+        db.rates.upsert(date=PUBLISHED, currency=&quot;SDU&quot;, rate=&quot;2.0&quot;)
+        db.rates.upsert(date=PUBLISHED, currency=&quot;SDG&quot;, rate=&quot;4.50&quot;)
+
+
+def _convert_url_params(date=None, strict=None):
+    params = {&quot;from&quot;: &quot;SDU&quot;, &quot;to&quot;: &quot;SDG&quot;, &quot;amount&quot;: &quot;1&quot;}
+    if date is not None:
+        params[&quot;date&quot;] = date
+    if strict is not None:
+        params[&quot;strict&quot;] = strict
+    return params
+
+
+# --- GET /rates/{date} ---
+
+def test_rates_strict_refuses_date_without_its_own_publication():
+    _seed()
+    response = web_client().get(f&quot;/rates/{MISSING}&quot;, params={&quot;strict&quot;: &quot;true&quot;})
+    assert response.status_code == 404
+
+
+def test_rates_strict_returns_exact_publication_with_preserved_text():
+    _seed()
+    response = web_client().get(f&quot;/rates/{PUBLISHED}&quot;, params={&quot;strict&quot;: &quot;true&quot;})
+    assert response.status_code == 200
+    body = response.json()
+    assert body[&quot;date&quot;] == PUBLISHED
+    assert body[&quot;requested&quot;] == PUBLISHED
+    assert body[&quot;base&quot;] == &quot;EUR&quot;
+    assert body[&quot;rates&quot;][&quot;SDG&quot;] == &quot;4.50&quot;
+
+
+def test_rates_without_strict_falls_back_to_earlier_publication():
+    _seed()
+    response = web_client().get(f&quot;/rates/{MISSING}&quot;)
+    assert response.status_code == 200
+    assert response.json()[&quot;date&quot;] == PUBLISHED
+
+
+def test_rates_strict_false_falls_back_like_absent_strict():
+    _seed()
+    response = web_client().get(f&quot;/rates/{MISSING}&quot;, params={&quot;strict&quot;: &quot;false&quot;})
+    assert response.status_code == 200
+    assert response.json()[&quot;date&quot;] == PUBLISHED
+
+
+def test_rates_strict_keeps_not_found_before_first_publication():
+    _seed()
+    response = web_client().get(&quot;/rates/1900-01-01&quot;, params={&quot;strict&quot;: &quot;true&quot;})
+    assert response.status_code == 404
+
+
+def test_rates_strict_malformed_date_is_unprocessable():
+    _seed()
+    response = web_client().get(&quot;/rates/2150-13-01&quot;, params={&quot;strict&quot;: &quot;true&quot;})
+    assert response.status_code == 422
+
+
+def test_rates_latest_ignores_strict():
+    _seed()
+    response = web_client().get(&quot;/rates/latest&quot;, params={&quot;strict&quot;: &quot;true&quot;})
+    assert response.status_code == 200
+    assert response.json()[&quot;requested&quot;] == &quot;latest&quot;
+
+
+# --- GET /convert ---
+
+def test_convert_strict_refuses_date_without_its_own_publication():
+    _seed()
+    response = web_client().get(
+        &quot;/convert&quot;, params=_convert_url_params(date=MISSING, strict=&quot;true&quot;)
+    )
+    assert response.status_code == 404
+
+
+def test_convert_strict_accepts_exact_publication():
+    _seed()
+    response = web_client().get(
+        &quot;/convert&quot;, params=_convert_url_params(date=PUBLISHED, strict=&quot;true&quot;)
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body[&quot;date&quot;] == PUBLISHED
+    assert body[&quot;rate&quot;] == &quot;2.250000&quot;
+    assert body[&quot;result&quot;] == &quot;2.25&quot;
+
+
+def test_convert_without_strict_falls_back_to_earlier_publication():
+    _seed()
+    response = web_client().get(
+        &quot;/convert&quot;, params=_convert_url_params(date=MISSING)
+    )
+    assert response.status_code == 200
+    assert response.json()[&quot;date&quot;] == PUBLISHED
+
+
+def test_convert_strict_false_falls_back_like_absent_strict():
+    _seed()
+    response = web_client().get(
+        &quot;/convert&quot;, params=_convert_url_params(date=MISSING, strict=&quot;false&quot;)
+    )
+    assert response.status_code == 200
+    assert response.json()[&quot;date&quot;] == PUBLISHED
+
+
+def test_convert_strict_without_date_ignores_strict():
+    _seed()
+    # EUR has an implicit rate of 1, so this succeeds whenever any publication exists.
+    client = web_client()
+    latest = client.get(&quot;/rates/latest&quot;).json()[&quot;date&quot;]
+    response = client.get(
+        &quot;/convert&quot;,
+        params={&quot;from&quot;: &quot;EUR&quot;, &quot;to&quot;: &quot;EUR&quot;, &quot;amount&quot;: &quot;1&quot;, &quot;strict&quot;: &quot;true&quot;},
+    )
+    assert response.status_code == 200
+    assert response.json()[&quot;date&quot;] == latest
+    assert response.json()[&quot;result&quot;] == &quot;1.00&quot;
+
+
+def test_convert_strict_malformed_date_is_unprocessable():
+    _seed()
+    response = web_client().get(
+        &quot;/convert&quot;, params=_convert_url_params(date=&quot;2150-02-30&quot;, strict=&quot;true&quot;)
+    )
+    assert response.status_code == 422
+</pre></article>
+</main>
+</body>
+</html>

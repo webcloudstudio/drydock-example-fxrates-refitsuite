@@ -1,0 +1,38 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Build report: FxRates
+  evidence: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/workspace/targets/FxRates/evidence
+  usage:    /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/workspace/logs/llm.jsonl
+
+  Blueprint acceptance (last `score ac`): PASS 45  FAIL 0  UNVERIFIED 0  PREPASSED 1  (46 AC)
+
+  Block                     Build AC  Calls     Cached  Uncached     Hit  Output    Time
+  ──────────────────────────────────────────────────────────────────────────────────────
+  ✓ Block 2 · Foundational       3/3      1          0         0       —       0      0s
+  ✓ Block 1 · Foundational       2/2      1          0         0       —       0      0s
+  ✓ Block 4 · Service            6/6      1          0         0       —       0      0s
+  ✓ Block 5 · Service            1/1      2          0         0       —       0      0s
+  ✓ Block 6 · Service            1/1      1          0         0       —       0      0s
+  ✓ Block 7 · Service            8/8      1    475,150        26  100.0%  11,916  1m 02s
+  ✓ Block 8 · Service            3/3      1    199,053        14  100.0%   3,538     22s
+  ✓ Block 9 · Service            7/7      1    851,127        36  100.0%  17,880  1m 39s
+  ✓ Block 10 · Service           4/4      1    191,161        14  100.0%   3,367     25s
+  ✓ Block 11 · Service           4/5      1    126,419        10  100.0%   4,049     25s
+  ✓ Block 12 · Service           9/9      1    621,729        32  100.0%  13,712  1m 16s
+  ✓ Block 3 · Service            4/4      1    415,627        20  100.0%   6,419     39s
+  ✓ Block 13 · Service         10/10      1    340,593        18  100.0%  11,036     56s
+  ──────────────────────────────────────────────────────────────────────────────────────
+  TOTAL                        62/63     14  3,220,859       170  100.0%  71,917  6m 48s
+
+  Blocks: 13/13 verified · 12 on first call · 1 repaired
+  Model:  gpt-6-luna, haiku
+  Tokens: 3,220,859 cached · 170 uncached · 71,917 out
+
+  Repairs
+    Block 5 · Service [block-5]
+      initial build  incomplete 0/1 AC · 43/45 cases · 0 in · — hit · 0s
+                     not yet passing: abe60271-cc2b-50c6-bcd3-51e07fde9de3
+      repair 1       built      1/1 AC · 0 in · — hit · 0s
+
+  Note: 6 execution(s) have no usage record; their tokens read as zero.
+

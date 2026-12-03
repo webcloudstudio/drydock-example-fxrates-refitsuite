@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261117.135810.084Z_fxrates_refit_codex.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261117.135810.084Z_fxrates_refit_codex.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261117.135810.084Z_fxrates_refit_codex.prompt.md">Raw file</a></div></header>
+<article class="doc"><h1>System Instructions</h1>
+<p>This prompt is divided into three sections:</p>
+<ol><li><strong>System Instructions</strong> (this section) — structural orientation only. Do not treat this</li></ol>
+<p>section as task input.</p>
+<ol><li><strong>Input Context</strong> — begins with the heading <code># Input Context</code>. All blocks are wrapped in</li></ol>
+<p><code>&lt;pblock&gt;</code> tags. Two block types:</p>
+<ul><li>File blocks: <code>&lt;pblock filename=&quot;&lt;name&gt;&quot; role=&quot;&lt;role&gt;&quot; guidance=&quot;...&quot;&gt;</code> — optional</li></ul>
+<p><code>guidance</code> attribute carries context-specific instructions; content is in a fenced block.</p>
+<ul><li>Metadata/section blocks: <code>&lt;pblock label=&quot;&lt;label&gt;&quot; kind=&quot;&lt;kind&gt;&quot;&gt;</code> — job parameters,</li></ul>
+<p>rules, instructions, or group headers.</p>
+<ol><li><strong>Agent Task</strong> — begins with the heading <code># Agent Task</code>. Defines your persona, constraints,</li></ol>
+<p>and required outputs. Read all input context before acting on this section.</p>
+<h1>Input Context</h1>
+<p>&lt;pblock label=&quot;Refit job&quot; kind=&quot;job&quot;&gt;</p>
+<h2>Refit job</h2>
+<ul><li>TICKET_PATH: changes/TICKET-006-Uat-History-Order.md</li><li>DATE: 2026-11-17</li><li>AMENDS: FEATURE-API-History.md</li><li>DEPENDS_ON: FEATURE-API-History.md, ARCHITECTURE.md, DATABASE.md</li><li>SCOPE: amending</li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;changes/TICKET-006-Uat-History-Order.md&quot; role=&quot;change ticket&quot;&gt;</p>
+<pre><code>---
+drydock_id: TICKET-006
+drydock_subject: History order
+drydock_description: # History order Change GET /history/{code}: accept an optional `order` query parameter, `asc` or `desc`. `desc` returns the same points newest first. `asc` and no parameter keep ascending order. `count`, `min`, `max` and `mean` do not depen
+drydock_create_dtm: 2026-11-17T13:58:09.844528+00:00
+drydock_source_dtm: 2026-11-17T13:58:09.844528+00:00
+drydock_source: ticket-file
+drydock_source_ref: uat-history-order.md#1736f3ad823b
+drydock_amends: FEATURE-API-History.md
+drydock_kind: blueprint
+drydock_operation: change
+drydock_status: pending
+drydock_blueprint_id: f49fb421-d495-40eb-8efc-63b0f71561ef
+drydock_core_id: 99293ea3-3d76-4af6-a9b5-599a9e42a1d5
+drydock_request_id: abf8bdff-6619-4d1f-b4e5-dc93e505b593
+---
+
+## Change
+
+# History order Change GET /history/{code}: accept an optional `order` query parameter, `asc` or `desc`. `desc` returns the same points newest first. `asc` and no parameter keep ascending order. `count`, `min`, `max` and `mean` do not depen
+
+## Contract Delta
+
+To be established from the source ticket and the amended Blueprint.
+
+## Source Evidence
+
+# History order
+
+Change GET /history/{code}: accept an optional `order` query parameter, `asc` or
+`desc`. `desc` returns the same points newest first. `asc` and no parameter keep ascending order.
+`count`, `min`, `max` and `mean` do not depend on order.
+
+=== AC uat-history-order ===
+Intent: History order=desc returns the same points newest first.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+with db_session() as db:
+    for day, usd in ((&quot;2097-07-01&quot;, &quot;2&quot;), (&quot;2097-07-02&quot;, &quot;3&quot;), (&quot;2097-07-03&quot;, &quot;4&quot;)):
+        db.rates.upsert(date=day, currency=&quot;USD&quot;, rate=usd)
+        db.rates.upsert(date=day, currency=&quot;GBP&quot;, rate=&quot;8&quot;)
+client = web_client()
+
+plain = client.get(&quot;/history/USD?start=2097-07-01&amp;end=2097-07-03&quot;).json()
+desc = client.get(&quot;/history/USD?start=2097-07-01&amp;end=2097-07-03&amp;order=desc&quot;).json()
+assert desc[&quot;points&quot;] == list(reversed(plain[&quot;points&quot;]))
+assert {k: desc[k] for k in (&quot;count&quot;, &quot;min&quot;, &quot;max&quot;, &quot;mean&quot;)} == {
+    k: plain[k] for k in (&quot;count&quot;, &quot;min&quot;, &quot;max&quot;, &quot;mean&quot;)
+}
+=== END AC uat-history-order ===
+
+## Acceptance Conditions
+
+To be established during refit matching.
+
+## Impact
+
+Owner: FEATURE-API-History.md</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;FEATURE-API-History.md&quot; role=&quot;parent spec&quot; guidance=&quot;Feature Specification&quot;&gt;</p>
+<pre><code>---
+drydock_blueprint_id: 99293ea3-3d76-4af6-a9b5-599a9e42a1d5
+drydock_core_id: 99293ea3-3d76-4af6-a9b5-599a9e42a1d5
+---
+# FEATURE: API Currency History
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261105 V1 |
+| Description | Returns a currency&#x27;s stored rate history and summary statistics. |
+| Depends On  | ARCHITECTURE.md, DATABASE.md |
+| Provides    | GET /history/{code} |
+| Consumes    | app_server.create_app, rates.list |
+
+## Purpose
+
+Provide `GET /history/{code}` with optional `start` and `end` date bounds. Bounds are inclusive, and returned points are ordered by date ascending.
+
+## Behavior
+
+- Return `currency`, `base` (`EUR`), `count`, `min`, `max`, `mean`, and `points`.
+- Each point contains the publication `date` and its stored `rate` text.
+- Select minimum and maximum by numeric rate value while returning the original stored text.
+- Compute the mean using `Decimal`, round half-even to six decimal places, and return exactly six decimal places as a JSON string.
+- For a known currency with no points in the requested range, return count zero, null summaries, and an empty points array.
+- Return 404 only if the currency has no stored history at all, including EUR.
+- Return 422 for malformed date bounds.
+
+## Database Interface
+
+- `FEATURE-ECB-002` — read: list rates with optional date and currency filters - supplies: `date`, `currency` - returns: `date`, `currency`, `rate`
+
+## Programmatic Acceptance
+
+=== AC history-range ===
+Intent: The history endpoint returns points within inclusive bounds, in ascending date order, with summaries derived from the stored rate values.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from decimal import Decimal, ROUND_HALF_EVEN
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+values = [
+    (&quot;2099-01-03&quot;, &quot;ZZZ&quot;, &quot;1.5&quot;),
+    (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;0.943&quot;),
+    (&quot;2099-01-04&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;),
+]
+with db_session() as db:
+    for date, currency, rate in values:
+        db.rates.upsert(date=date, currency=currency, rate=rate)
+
+client = web_client()
+response = client.get(&quot;/history/ZZZ&quot;, params={&quot;start&quot;: &quot;2099-01-02&quot;, &quot;end&quot;: &quot;2099-01-04&quot;})
+assert response.status_code == 200
+body = response.json()
+ordered = sorted(values, key=lambda item: item[0])
+rates = [Decimal(rate) for _, _, rate in ordered]
+mean = (sum(rates) / len(rates)).quantize(Decimal(&quot;0.000001&quot;), rounding=ROUND_HALF_EVEN)
+assert body[&quot;points&quot;] == [{&quot;date&quot;: date, &quot;rate&quot;: rate} for date, _, rate in ordered]
+assert body[&quot;min&quot;] == min(zip(rates, [rate for _, _, rate in ordered]))[1]
+assert body[&quot;max&quot;] == max(zip(rates, [rate for _, _, rate in ordered]))[1]
+assert body[&quot;mean&quot;] == f&quot;{mean:.6f}&quot;
+assert body[&quot;count&quot;] == len(ordered)
+=== END AC history-range ===
+
+=== AC history-empty-range ===
+Intent: A known currency with history outside the requested bounds returns the specified empty-range shape rather than 404.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+with db_session() as db:
+    db.rates.upsert(date=&quot;2099-02-01&quot;, currency=&quot;ZZZ&quot;, rate=&quot;1.2&quot;)
+
+response = web_client().get(&quot;/history/ZZZ&quot;, params={&quot;start&quot;: &quot;2099-03-01&quot;})
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;count&quot;] == 0
+assert body[&quot;min&quot;] is None and body[&quot;max&quot;] is None and body[&quot;mean&quot;] is None
+assert body[&quot;points&quot;] == []
+=== END AC history-empty-range ===
+
+=== AC history-errors ===
+Intent: Malformed date bounds receive 422, while a currency with no stored history receives 404.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+with db_session() as db:
+    db.rates.upsert(date=&quot;2099-04-01&quot;, currency=&quot;ZZZ&quot;, rate=&quot;1&quot;)
+
+client = web_client()
+assert client.get(&quot;/history/ZZZ&quot;, params={&quot;start&quot;: &quot;2099-13-01&quot;}).status_code == 422
+assert client.get(&quot;/history/ZZZ&quot;, params={&quot;end&quot;: &quot;bad-date&quot;}).status_code == 422
+assert client.get(&quot;/history/NOH&quot;).status_code == 404
+=== END AC history-errors ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Preserve published rate text in points and min/max values.
+- Use exact decimal arithmetic for statistics; do not use floating point.
+- Keep bounds inclusive and points ordered by date ascending.
+- Distinguish an empty bounded range from a currency with no history.
+
+## Default history limit
+
+When no bounds are supplied, return at most the newest 100 points in ascending date order. Calculate count and statistics over the returned points. All other history behavior remains unchanged.
+
+=== AC uat-history-default-100 ===
+Intent: Unbounded currency history returns the newest 100 points when more are available.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from datetime import date, timedelta
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+start = date(2098, 1, 1)
+with db_session() as db:
+    for n in range(201):
+        db.rates.upsert(date=(start + timedelta(days=n)).isoformat(), currency=&quot;QZX&quot;, rate=&quot;2&quot;)
+response = web_client().get(&quot;/history/QZX&quot;)
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;count&quot;] == 100
+assert len(body[&quot;points&quot;]) == 100
+assert body[&quot;points&quot;][0][&quot;date&quot;] == (start + timedelta(days=201 - 100)).isoformat()
+assert body[&quot;points&quot;][-1][&quot;date&quot;] == (start + timedelta(days=200)).isoformat()
+=== END AC uat-history-default-100 ===</code></pre>
+<p>&lt;/pblock&gt;</p>
+<h1>Agent Task</h1>
+<p>You are a Drydock Scrum Master planning a verified change ticket into the build.</p>
+<h2>Your task</h2>
+<p>You receive a change ticket and its parent Blueprint spec. The ticket is final: it was written and its acceptance criteria verified before this step, and Drydock keeps it exactly as it is. Emit the Manifest story rows that build it. Do not rewrite, reformat or restate the ticket.</p>
+<hr>
+<h2>Output contract</h2>
+<p>Emit exactly one artifact block and nothing else. No preamble. No explanation. No commentary outside the block.</p>
+<pre><code>=== MANIFEST_ROWS ===
+{manifest story blocks}
+=== END MANIFEST_ROWS ===</code></pre>
+<p>Plan from the ticket, the parent spec and the job block alone. Nothing else is required: when a dependency&#x27;s story id is unknown, list the parent spec in <code>context:</code> and leave <code>depends:</code> empty. A missing contract file, Manifest, story id or section heading is never a reason to refuse.</p>
+<p>Refuse only when the ticket cannot be built as written, because it contradicts its parent spec or itself. Then emit, instead of the rows:</p>
+<pre><code>=== REFIT_ERROR.txt ===
+Error type: {conflict|insufficient-specification}
+Reason:
+- {specific contradiction, quoting the ticket and the parent spec}
+Required action:
+- {what the Commander must change in the ticket}
+=== END REFIT_ERROR.txt ===</code></pre>
+<hr>
+<h3>DATABASE change set</h3>
+<p>When <code>AMENDS</code> is <code>DATABASE.md</code> and the ticket carries <code>## Change Set</code>, the change set was written and verified before this step: its SQL, its derived <code>## Contract Changes</code> and its <code>## Programmatic Acceptance</code> are final, and Drydock applies them at build. Do not restate, alter or extend them. Emit the Manifest rows as for any other ticket.</p>
+<hr>
+<h2>Manifest rows</h2>
+<p>For each deliverable in the ticket, emit one story block. Use the <code>DEPENDS_ON</code> value from the job block as the basis for the <code>depends:</code> field — map filenames to the manifest ids of the stories that implement those files. When in doubt, list the parent spec filename in <code>context:</code> and leave <code>depends:</code> empty.</p>
+<pre><code>## story 1: {Name}
+id:           ticket-{NNN}-{slug}
+summary:      One-line description.
+implements:   {TICKET_PATH}
+context:      {AMENDS}, ARCHITECTURE.md
+depends:      {parent story ids from DEPENDS_ON, if known}
+instructions: |
+  {Specific build instructions derived from the ticket body and acceptance criteria.}
+state:        pending</code></pre>
+<p>Rules (complete as stated here):</p>
+<ul><li>If the job block supplies <code>STORY_IDS</code>, emit exactly those ids — one story block per id, in the order given — and invent no others. A ticket authored by <code>drydock refit --sources</code> already owns named stories in the Manifest; emitting different ids would append duplicates of work that already exists instead of updating it.</li><li><code>id</code> must be a stable lowercase slug unique within the manifest.</li><li><code>implements</code> always references the change ticket path, not the parent spec.</li><li><code>state</code> is always <code>pending</code>.</li><li>Do not emit <code>type</code>, <code>kind</code>, <code>phase</code>, <code>block</code>, <code>stack_mode</code>, <code>size</code>, <code>budget</code> or <code>acceptance</code>. Drydock computes the schedule.</li><li>Do not emit <code>ac</code> blocks. Acceptance Criteria remain in the ticket.</li><li>Derive <code>instructions:</code> from the ticket body and its acceptance criteria; the ticket itself is not changed.</li></ul></article>
+</main>
+</body>
+</html>

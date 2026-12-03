@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261125.033804.568Z_fxrates_build_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261125.033804.568Z_fxrates_build_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261125.033804.568Z_fxrates_build_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>I&#x27;ll start by inspecting the build directory and the current application code.The health route is a one-liner, and `tests/test_service_block.py` already asserts the plain response. I&#x27;ll check that test and the existing `strict` handling so the new parameter matches the codebase&#x27;s conventions.The existing `strict` parameter treats only the literal `&quot;true&quot;` as enabled, so I&#x27;ll follow that for `verbose`. I&#x27;ll make the route change and add a dedicated test file.Now I&#x27;ll run the project&#x27;s declared test command, which is the full offline suite, along with the new AC&#x27;s exact assertions.The suite passes (83 tests, including the three new ones). Next I&#x27;ll run the declared acceptance criterion verbatim to confirm it passes.RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_health_verbose.py
+
+SUMMARY:
+- `GET /health` now accepts an optional `verbose` query parameter. Only the literal `verbose=true` returns `{&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fxrates&quot;}`. Any other value, or no parameter, returns the unchanged `{&quot;status&quot;: &quot;ok&quot;}`. This matches how the existing `strict` parameter is parsed.
+- Added `tests/test_health_verbose.py` with three tests: verbose response, plain response unchanged, and non-`true` values returning the plain response.
+
+Checks run:
+- `sh bin/test.sh` → 83 passed, exit 0 (includes the 3 new tests).
+- Declared acceptance criterion `uat-health-service-a`, run verbatim against `web_client()` → PASS.
+
+Not run: `sh sources/run.sh`. The Verification Protocol reserves it for the terminal story, so it is not part of this block.
+
+Nothing was committed, and no files under `sources/` or the protected Drydock paths were touched.
+
+&lt;blueprint-decisions&gt;
+[{&quot;spec&quot;:&quot;FEATURE-API-Health-Stats_refit_001.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Accepted values for verbose&quot;,&quot;decision&quot;:&quot;The spec names only verbose=true. I enabled the verbose response only for the exact string \&quot;true\&quot;, matching the existing strict parameter. Values such as \&quot;1\&quot; or \&quot;TRUE\&quot; return the plain response. Is that acceptable?&quot;}]
+&lt;/blueprint-decisions&gt;</pre></article>
+</main>
+</body>
+</html>

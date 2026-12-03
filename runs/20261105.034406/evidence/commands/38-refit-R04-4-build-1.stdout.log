@@ -1,0 +1,33 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: ticket-002-convert-strict-dates, ticket-003-uat-strict-dates-rates
+git: baseline FxRates 1ad8bdecee90
+
+BLOCK block-9  name="Block 9 · Service"  calls_max=7
+  story=ticket-002-convert-strict-dates  "API Convert strict dates"
+  story=ticket-003-uat-strict-dates-rates  "Strict dates for rates"
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-9 | changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md, changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md | call=1 | app=1dd1769217be target=f4e5b97b18b8
+    result=ok  rc=0  execution=20261125.033608.083Z-a63a5771
+    status  7/7 checks passed
+      story=ticket-002-convert-strict-dates  7/7 checks passed
+        check=bf1d093a-f3dc-5818-a715-63848d5cd800  PASS
+        check=5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d  PASS
+        check=c335e5bd-af83-5099-aaa9-e7a8a3fb51a6  PASS
+        check=d697fdd1-ea3c-5778-b915-8e2af0c78837  PASS
+        check=dedf6d7b-3761-563b-bfd8-82082e699dde  PASS
+        check=a2c4908b-073a-5eb7-91ed-e76b5bb01bb6  PASS
+        check=b82e4d6f-e7ca-5fc2-944b-c2370245bcfb  PASS
+git: block-9 | changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md, changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md | call=1 | app=unchanged target=580f5988dbd7
+
+  DONE  story=ticket-002-convert-strict-dates  state=closed/implemented  execution=20261125.033608.083Z-a63a5771  elapsed=1m51s
+git: block-9 | changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md, changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md | step_completed | app=unchanged target=c8b38bb31204
+git: build complete FxRates 46e355d20567
+cleanup: removed 1 temporary build working copy
+
+result: 2 built, 0 failed, 0 unchanged
+elapsed: 1 minute 51 seconds
+time: agent 1m40s (1 calls) · checks 11s (2 runs, 14 checks) · other 1s
+Target - committed project workspace git store

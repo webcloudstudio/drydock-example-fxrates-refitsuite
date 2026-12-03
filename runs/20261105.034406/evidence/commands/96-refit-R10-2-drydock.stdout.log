@@ -1,0 +1,10 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Refitting: FxRates
+2026-11-24 22:42:56 EST  Calling CLAUDE/haiku (refit)...
+
+  Completed CLAUDE/claude-haiku-5-5 (refit)  rc=0
+  [conformed]       TICKET-006-Uat-History-Order.md  20261125.034256.304Z-1a24993e
+  [integrated]      blueprint/FEATURE-API-Convert.md <- TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md (LOGICAL_DELETE)
+  [reset:drift]  FEATURE-API-Convert.md: 1 blocks -> pending (api-convert)
+
+RESULT: 1 conformed, 0 skipped, 0 failed, 0 proposed, 0 revised, 1 reset, 0 blocked

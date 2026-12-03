@@ -1,0 +1,21 @@
+Implemented the unbounded history limit: newest 100 points, returned ascending, with summaries calculated over those points.
+
+Tests passed:
+
+- Focused: 12 passed
+- Full suite: 43 passed
+- `sources/run.sh`: 35 passed
+
+Restart required — Python server code changed.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+
+SUMMARY:
+Added newest-100 history behavior and regression coverage.
+
+BLOCKERS:
+- None

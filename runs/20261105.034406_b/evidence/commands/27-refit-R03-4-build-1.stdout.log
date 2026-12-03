@@ -1,0 +1,28 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: ticket-001-filter-currencies-by-prefix
+git: baseline FxRates 5285771d354a
+
+BLOCK block-8  name="Block 8 · Service"  calls_max=7
+  story=ticket-001-filter-currencies-by-prefix  "Filter currencies by prefix"
+
+  [call 1/7]  kind=initial  llm=codex/gpt-5.6-luna
+git: block-8 | changes/TICKET-001-Uat-Currencies-Prefix.md | call=1 | app=42eac22b50da target=c824382acc68
+    result=ok  rc=0  execution=20261117.134652.393Z-d6f61f99
+    status  3/3 checks passed
+      story=ticket-001-filter-currencies-by-prefix  3/3 checks passed
+        check=3e9da123-2d89-5b81-bc17-7a593843df30  PASS
+        check=a70daa55-007a-538d-b4b1-3477bf87d066  PASS
+        check=9039a2ee-16ce-5bcc-8d4b-9184e5940f25  PASS
+git: block-8 | changes/TICKET-001-Uat-Currencies-Prefix.md | call=1 | app=unchanged target=08d191cab39f
+
+  DONE  story=ticket-001-filter-currencies-by-prefix  state=closed/implemented  execution=20261117.134652.393Z-d6f61f99  elapsed=1m00s
+git: block-8 | changes/TICKET-001-Uat-Currencies-Prefix.md | step_completed | app=unchanged target=e281edde99a1
+git: build complete FxRates 75e142bb526c
+cleanup: removed 1 candidate
+
+result: 1 built, 0 failed, 0 unchanged
+elapsed: 1 minute
+time: agent 55s (1 calls) · checks 5s (2 runs, 6 checks) · other 1s
+Target - committed project workspace git store

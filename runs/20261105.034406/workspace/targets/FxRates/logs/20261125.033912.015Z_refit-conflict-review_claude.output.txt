@@ -1,0 +1,25 @@
+```json
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "pair_id": "77df0a977a2c0fd78373f4817421c16dfec97f22708b7ae495723980c164780e",
+      "earlier": {
+        "criterion_id": "2eb42b16-e561-5e52-9f32-2db9f59d3f1d",
+        "revision_sha256": "778618cc43d9e93212c0e6c94bbc670731c417077e90d856e73eb9bc94cb35fe"
+      },
+      "later": {
+        "criterion_id": "bb6f5b32-84de-5feb-acc6-d81635cf7849",
+        "revision_sha256": "e445ca80c71799f8da5c81d393fcf507913213d9e9ae06c8a95b8adbb40ddc7c"
+      },
+      "verdict": "incompatible",
+      "rationale": "Both criteria check the same input, GET /health?verbose=true, and the same plain-health behavior, GET /health, which both require to return {\"status\": \"ok\"}. For the verbose request, the earlier criterion requires the response to equal {\"status\": \"ok\", \"service\": \"fxrates\"}, while the later criterion requires {\"status\": \"ok\", \"service\": \"fx-rates\"}. No response can satisfy both, so the two requirements are mutually exclusive under the same conditions and the earlier criterion is retired by the later one. This verdict rests on the criterion assertions themselves; the measured PASS/FAIL outcomes and the commit chronology were not used as the basis. The decision remains provisional until the remaining governing criteria and independent gates pass.",
+      "evidence_refs": [
+        "b90d2a2a-7104-491d-b0f0-db5ebb5fdca2",
+        "4fc0519c-93a3-4f53-beb7-099089f6ec56",
+        "8e3cc5dd-7d0a-4d08-b11f-5491cc9df9e9"
+      ]
+    }
+  ]
+}
+```

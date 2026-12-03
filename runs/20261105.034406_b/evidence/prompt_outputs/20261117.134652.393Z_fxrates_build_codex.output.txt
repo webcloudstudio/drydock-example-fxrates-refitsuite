@@ -1,0 +1,21 @@
+Implemented optional `prefix` filtering for `GET /currencies`, preserving sorted unfiltered results and `base: EUR`.
+
+Tests passed:
+
+- `pytest -q tests/test_api_contract.py` — 7 passed
+- `sh bin/test.sh` — 48 passed
+- `sh sources/run.sh` — 35 passed
+
+Restart required — Python server code changed.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+
+SUMMARY:
+Added prefix filtering and regression coverage.
+
+BLOCKERS:
+- None

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-API-Convert_compact.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-API-Convert_compact.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-API-Convert_compact.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 9ba171d2-cc63-4b94-b2a8-417241f291bf drydock_core_id: 9ba171d2-cc63-4b94-b2a8-417241f291bf</p>
+<hr>
+<p>&lt;!-- Compacted from FEATURE-API-Convert.md sha256=6dffbad9a4ffe4b30be11749c82f460a088d3b1a24bc6db7cc7f041bb2a28133 on 2026-11-17 by drydock build agent --&gt;</p>
+<p>Provides GET /convert. Required <code>from</code>, <code>to</code>, and <code>amount</code>; amount must match <code>[0-9]+(\.[0-9]+)?</code>. Optional <code>date</code> selects the latest publication on or before it; <code>strict=true</code> requires an exact publication when <code>date</code> is supplied. Without <code>date</code>, strict is ignored and latest publication is used. Currency codes are case-insensitive and response codes are uppercase. EUR has implicit rate 1. Missing effective rates return 404; invalid or missing inputs return 422. Use stored text rates with Decimal arithmetic, round cross-rate half-even to six decimals and result half-even to two decimals, and preserve the supplied amount string.</p></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/refit/operations/f364f9aa-c122-4f4a-84ff-17e2ae4aa421.json</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/refit/operations/f364f9aa-c122-4f4a-84ff-17e2ae4aa421.json</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates/refit/operations/f364f9aa-c122-4f4a-84ff-17e2ae4aa421.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;events&quot;: [
+    {
+      &quot;file&quot;: &quot;requests.jsonl&quot;,
+      &quot;record&quot;: {
+        &quot;core_id&quot;: &quot;4788fa59-d332-4ee2-b8e6-4fdb7bc67b38&quot;,
+        &quot;event&quot;: &quot;request&quot;,
+        &quot;event_id&quot;: &quot;f364f9aa-c122-4f4a-84ff-17e2ae4aa421:0&quot;,
+        &quot;operation_id&quot;: &quot;f364f9aa-c122-4f4a-84ff-17e2ae4aa421&quot;,
+        &quot;ordinal&quot;: 2,
+        &quot;payload_sha256&quot;: &quot;e5c9b6abfc7dc7e9481604f24781ba0f98c4488c7ca3bd050d3cec6ad29a81f6&quot;,
+        &quot;received_at&quot;: &quot;2026-11-25T03:38:38.914605+00:00&quot;,
+        &quot;request_id&quot;: &quot;0b6c3a52-6f0e-4a8e-9d43-2a7b1f5e9c02&quot;,
+        &quot;schema_version&quot;: 1,
+        &quot;source_kind&quot;: &quot;refit-add&quot;,
+        &quot;source_ref&quot;: &quot;blueprint/FEATURE-API-Health-Stats_refit_002.md&quot;,
+        &quot;text&quot;: &quot;# Rename the service\n\nChange GET /health: accept an optional `verbose=true` query parameter. With it the\nresponse is exactly `{\&quot;status\&quot;: \&quot;ok\&quot;, \&quot;service\&quot;: \&quot;fx-rates\&quot;}`. Without it the response is\nunchanged.\n\n=== AC uat-health-service-b ===\nIntent: Verbose health names the service fx-rates; plain health is unchanged.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\n\nclient = web_client()\nassert client.get(\&quot;/health?verbose=true\&quot;).json() == {\&quot;status\&quot;: \&quot;ok\&quot;, \&quot;service\&quot;: \&quot;fx-rates\&quot;}\nassert client.get(\&quot;/health\&quot;).json() == {\&quot;status\&quot;: \&quot;ok\&quot;}\n=== END AC uat-health-service-b ===\n&quot;,
+        &quot;ticket_id&quot;: &quot;b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c&quot;
+      }
+    },
+    {
+      &quot;file&quot;: &quot;specifications.jsonl&quot;,
+      &quot;record&quot;: {
+        &quot;blueprint_id&quot;: &quot;b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c&quot;,
+        &quot;core_id&quot;: &quot;4788fa59-d332-4ee2-b8e6-4fdb7bc67b38&quot;,
+        &quot;criteria&quot;: [
+          {
+            &quot;criterion_id&quot;: &quot;bb6f5b32-84de-5feb-acc6-d81635cf7849&quot;,
+            &quot;local_id&quot;: &quot;uat-health-service-b&quot;,
+            &quot;revision_sha256&quot;: &quot;e445ca80c71799f8da5c81d393fcf507913213d9e9ae06c8a95b8adbb40ddc7c&quot;
+          }
+        ],
+        &quot;criteria_defect&quot;: &quot;&quot;,
+        &quot;event&quot;: &quot;revision&quot;,
+        &quot;event_id&quot;: &quot;f364f9aa-c122-4f4a-84ff-17e2ae4aa421:1&quot;,
+        &quot;operation_id&quot;: &quot;f364f9aa-c122-4f4a-84ff-17e2ae4aa421&quot;,
+        &quot;parent_revision&quot;: null,
+        &quot;request_id&quot;: &quot;0b6c3a52-6f0e-4a8e-9d43-2a7b1f5e9c02&quot;,
+        &quot;revision&quot;: 1,
+        &quot;role&quot;: &quot;ticket&quot;,
+        &quot;schema_version&quot;: 1,
+        &quot;source_commit&quot;: null,
+        &quot;source_path&quot;: &quot;blueprint/FEATURE-API-Health-Stats_refit_002.md&quot;,
+        &quot;source_sha256&quot;: &quot;63de8031810cc73cc788ba5151b2f8d4b6d5f34f42465274b39323dc64967073&quot;
+      }
+    },
+    {
+      &quot;file&quot;: &quot;specifications.jsonl&quot;,
+      &quot;record&quot;: {
+        &quot;blueprint_id&quot;: &quot;b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c&quot;,
+        &quot;event&quot;: &quot;readiness&quot;,
+        &quot;event_id&quot;: &quot;f364f9aa-c122-4f4a-84ff-17e2ae4aa421:2&quot;,
+        &quot;operation_id&quot;: &quot;f364f9aa-c122-4f4a-84ff-17e2ae4aa421&quot;,
+        &quot;reason&quot;: &quot;revision awaiting verification&quot;,
+        &quot;revision&quot;: 1,
+        &quot;schema_version&quot;: 1,
+        &quot;state&quot;: &quot;PROPOSED&quot;
+      }
+    }
+  ],
+  &quot;expected_head&quot;: &quot;93d7b697866a64a7b2882c0e71b7a7093a002aa2&quot;,
+  &quot;kind&quot;: &quot;intake&quot;,
+  &quot;message&quot;: &quot;Add FEATURE-API-Health-Stats_refit_002.md&quot;,
+  &quot;operation_id&quot;: &quot;f364f9aa-c122-4f4a-84ff-17e2ae4aa421&quot;,
+  &quot;payload&quot;: {
+    &quot;blueprint&quot;: &quot;FEATURE-API-Health-Stats&quot;,
+    &quot;payload_sha256&quot;: &quot;e5c9b6abfc7dc7e9481604f24781ba0f98c4488c7ca3bd050d3cec6ad29a81f6&quot;,
+    &quot;request_id&quot;: &quot;0b6c3a52-6f0e-4a8e-9d43-2a7b1f5e9c02&quot;,
+    &quot;ticket_id&quot;: &quot;b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c&quot;
+  },
+  &quot;phase&quot;: &quot;complete&quot;,
+  &quot;schema_version&quot;: 1,
+  &quot;source_commit&quot;: &quot;985b8716a75e4e386af5fe9dc6102c8822b7d170&quot;,
+  &quot;writes&quot;: {
+    &quot;blueprint/FEATURE-API-Health-Stats_refit_002.md&quot;: {
+      &quot;post_sha256&quot;: &quot;6d7e86d27d2566584308572f12db41cdddb58f843cd8661df02a97ba0851060a&quot;,
+      &quot;pre_sha256&quot;: null
+    }
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

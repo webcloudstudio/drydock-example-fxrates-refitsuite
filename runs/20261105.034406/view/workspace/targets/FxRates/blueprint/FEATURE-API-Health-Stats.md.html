@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-API-Health-Stats.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-API-Health-Stats.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-API-Health-Stats.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 4788fa59-d332-4ee2-b8e6-4fdb7bc67b38 drydock_core_id: 4788fa59-d332-4ee2-b8e6-4fdb7bc67b38</p>
+<hr>
+<h1>FEATURE: API Health and Statistics</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Provides service health and stored-rate statistics endpoints.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md, DATABASE.md</td></tr><tr><td>Provides</td><td>GET /health, GET /stats</td></tr><tr><td>Consumes</td><td>app_server.create_app, rates.list</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Provide a health response and statistics derived from the configured rates store. Statistics report distinct publication dates, stored rate rows, and the earliest and latest publication dates. An empty store reports null date bounds.</p>
+<h2>Behavior</h2>
+<ul><li><code>GET /health</code> returns status 200 with a JSON object whose status is <code>ok</code>.</li><li><code>GET /stats</code> returns status 200 with date count, rate count, and first and last publication dates.</li><li>When the store has no rates, the date and rate counts are zero and both bounds are null.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC health-endpoint ===<br>Intent: The health route is reachable and returns the service health response.<br>Requires: python-package=pytest; scope=test<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client</p>
+<p>client = web_client() response = client.get(&quot;/health&quot;) assert response.status_code == 200 assert response.json()[&quot;status&quot;] == &quot;ok&quot; === END AC health-endpoint ===</p>
+<p>=== AC stats-empty-store ===<br>Intent: Statistics report zero counts and null date bounds when the configured rates store has no rows.<br>Requires: python-package=pytest; scope=test<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: db.rates.list()</p>
+<p>client = web_client() response = client.get(&quot;/stats&quot;) assert response.status_code == 200 body = response.json() assert body[&quot;dates&quot;] == 0 assert body[&quot;rates&quot;] == 0 assert body[&quot;first&quot;] is None assert body[&quot;last&quot;] is None === END AC stats-empty-store ===</p>
+<p>=== AC stats-populated-store ===<br>Intent: Statistics count the supplied publication dates and rows and derive their date bounds from stored data.<br>Requires: python-package=pytest; scope=test<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>rows = [ (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;0.943&quot;), (&quot;2099-01-02&quot;, &quot;YYY&quot;, &quot;1.5&quot;), (&quot;2099-01-04&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;), ] with db_session() as db: for date, currency, rate in rows: db.rates.upsert(date=date, currency=currency, rate=rate)</p>
+<p>client = web_client() response = client.get(&quot;/stats&quot;) assert response.status_code == 200 body = response.json() assert body[&quot;dates&quot;] == len({date for date, currency, rate in rows}) assert body[&quot;rates&quot;] == len(rows) assert body[&quot;first&quot;] == min(date for date, currency, rate in rows) assert body[&quot;last&quot;] == max(date for date, currency, rate in rows) === END AC stats-populated-store ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Derive all statistics from persisted rates; do not hardcode counts or date bounds.</li><li>Use the declared persistence operations and do not open a database driver directly.</li></ul>
+<h2>Integrated ticket FEATURE-API-Health-Stats_refit_002 (b0ecf9e0-3442-4f3e-8fa5-3024ba32af1c, created 2026-11-25T03:38:38.914605+00:00)</h2>
+<blockquote><p>Integrated into this Blueprint by explicit integration at 2026-11-25T03:45:14.620007+00:00. Implement this change as part of this Blueprint. Its acceptance criteria are part of this Blueprint&#x27;s acceptance.</p></blockquote>
+<h1>REFIT: FEATURE-API-Health-Stats 002 — Rename the service</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Blueprint</td><td>FEATURE-API-Health-Stats.md</td></tr><tr><td>Parent</td><td>FEATURE-API-Health-Stats_refit_001.md</td></tr></tbody></table></div>
+<p>This ticket amends <code>FEATURE-API-Health-Stats.md</code> and <code>FEATURE-API-Health-Stats_refit_001.md</code>.</p>
+<p>Change GET /health: accept an optional <code>verbose=true</code> query parameter. With it the response is exactly <code>{&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fx-rates&quot;}</code>. Without it the response is unchanged.</p>
+<p>=== AC integrated-bb6f5b32-84de-5feb-acc6-d81635cf7849 ===<br>Intent: Verbose health names the service fx-rates; plain health is unchanged.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client</p>
+<p>client = web_client() assert client.get(&quot;/health?verbose=true&quot;).json() == {&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fx-rates&quot;} assert client.get(&quot;/health&quot;).json() == {&quot;status&quot;: &quot;ok&quot;} === END AC integrated-bb6f5b32-84de-5feb-acc6-d81635cf7849 ===</p></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates/blueprint/changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_id: TICKET-002 drydock_subject: Strict dates for rates and convert drydock_description: # Strict dates for rates and convert Both GET /rates/{date} and GET /convert accept an optional <code>strict=true</code> query parameter. With it, a requested date that has no publication of its own returns 404 instead of falling back to the latest ea drydock_create_dtm: 2026-11-25T03:35:44.388134+00:00 drydock_source_dtm: 2026-11-25T03:35:44.388134+00:00 drydock_source: ticket-file drydock_source_ref: uat-strict-dates.md#cd5f5dafc9af@FEATURE-API-Convert.md drydock_amends: FEATURE-API-Convert.md drydock_kind: blueprint drydock_operation: change drydock_status: incorporated drydock_blueprint_id: c925f1e5-f17b-4ea4-8f7d-a30def969edb drydock_core_id: 5b25bcbe-3a8b-4e47-857c-82a0732eb644 drydock_request_id: c68aa128-9d28-411b-ae53-435a09a9ac1b</p>
+<hr>
+<h2>Change</h2>
+<h1>Strict dates for rates and convert Both GET /rates/{date} and GET /convert accept an optional <code>strict=true</code> query parameter. With it, a requested date that has no publication of its own returns 404 instead of falling back to the latest ea</h1>
+<h2>Contract Delta</h2>
+<p>To be established from the source ticket and the amended Blueprint.</p>
+<h2>Source Evidence</h2>
+<h1>Strict dates for rates and convert</h1>
+<p>Both GET /rates/{date} and GET /convert accept an optional <code>strict=true</code> query parameter. With it, a requested date that has no publication of its own returns 404 instead of falling back to the latest earlier publication. Without it, both responses are unchanged. <code>/rates/latest</code> and <code>/convert</code> without <code>date</code> ignore <code>strict</code>.</p>
+<h2>Split Scope</h2>
+<p>Request <code>uat-strict-dates.md#cd5f5dafc9af</code> names 2 owning Blueprints and is split into one ticket per owner. This ticket implements only the part of the request owned by <code>FEATURE-API-Convert.md</code>; the full request prose is kept for context. Sibling tickets: TICKET-003 (FEATURE-API-Rates.md). When a sibling is in the same build, the combined request is implemented across them; do not implement a sibling&#x27;s part here.</p>
+<p>=== AC uat-convert-strict ===<br>Intent: Strict convert refuses a date without its own publication; plain convert falls back.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: db.rates.upsert(date=&quot;2097-03-03&quot;, currency=&quot;USD&quot;, rate=&quot;2&quot;) db.rates.upsert(date=&quot;2097-03-03&quot;, currency=&quot;GBP&quot;, rate=&quot;4&quot;) client = web_client()</p>
+<p>url = &quot;/convert?from=USD&amp;to=GBP&amp;amount=1&amp;date=2097-03-04&quot; assert client.get(url + &quot;&amp;strict=true&quot;).status_code == 404 assert client.get(url).json()[&quot;date&quot;] == &quot;2097-03-03&quot; === END AC uat-convert-strict ===</p>
+<h2>Acceptance Conditions</h2>
+<p>To be established during refit matching.</p>
+<h2>Impact</h2>
+<p>Owner: FEATURE-API-Convert.md</p></article>
+</main>
+</body>
+</html>

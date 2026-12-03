@@ -1,0 +1,21 @@
+Implemented the service rename: verbose `/health` now returns `"service": "fx-rates"` while plain health is unchanged.
+
+Checks passed:
+
+- Focused tests: 6 passed
+- `sh bin/test.sh`: 53 passed
+- `sh sources/run.sh`: 35 passed
+
+Restart required — Python server code changed.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+
+SUMMARY:
+Updated verbose health service name and regression test.
+
+BLOCKERS:
+- None

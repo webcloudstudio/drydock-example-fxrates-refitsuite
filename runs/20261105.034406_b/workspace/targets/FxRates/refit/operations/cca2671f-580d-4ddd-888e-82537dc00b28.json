@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "4d1481ac-711d-4581-9c39-a8843034bd72",
+        "core_id": "5b25bcbe-3a8b-4e47-857c-82a0732eb644",
+        "criteria": [
+          {
+            "criterion_id": "a21a724d-85a1-5d86-818d-4f3e7a322468",
+            "local_id": "uat-convert-strict",
+            "revision_sha256": "5fc2aa05ef45ac4b69798bf18d6283f670f5208117f2094308c4fd05e6adf6a6"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "cca2671f-580d-4ddd-888e-82537dc00b28:0",
+        "operation_id": "cca2671f-580d-4ddd-888e-82537dc00b28",
+        "parent_revision": null,
+        "request_id": "d1b18d04-8ade-4be9-a9eb-6c5f970c3a7f",
+        "revision": 1,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md",
+        "source_sha256": "7c4c74bdaaab9c8d57d4cf07a08de0238b53b1c45d574e6d6923d72bb1666e81"
+      }
+    },
+    {
+      "file": "requests.jsonl",
+      "record": {
+        "core_id": "5b25bcbe-3a8b-4e47-857c-82a0732eb644",
+        "event": "request",
+        "event_id": "cca2671f-580d-4ddd-888e-82537dc00b28:1",
+        "operation_id": "cca2671f-580d-4ddd-888e-82537dc00b28",
+        "ordinal": 1,
+        "payload_sha256": "d05aada86616b6805a2bcd272818c237c5de119c0dffbe4a51b36967cffc64fc",
+        "received_at": "2026-11-17T13:47:55.839918+00:00",
+        "request_id": "d1b18d04-8ade-4be9-a9eb-6c5f970c3a7f",
+        "schema_version": 1,
+        "source_kind": "ticket-file",
+        "source_ref": "uat-strict-dates.md#cd5f5dafc9af@FEATURE-API-Convert.md",
+        "text": "---\ndrydock_id: TICKET-002\ndrydock_subject: Strict dates for rates and convert\ndrydock_description: # Strict dates for rates and convert Both GET /rates/{date} and GET /convert accept an optional `strict=true` query parameter. With it, a requested date that has no publication of its own returns 404 instead of falling back to the latest ea\ndrydock_create_dtm: 2026-11-17T13:47:55.836526+00:00\ndrydock_source_dtm: 2026-11-17T13:47:55.836526+00:00\ndrydock_source: ticket-file\ndrydock_source_ref: uat-strict-dates.md#cd5f5dafc9af@FEATURE-API-Convert.md\ndrydock_amends: FEATURE-API-Convert.md\ndrydock_kind: blueprint\ndrydock_operation: change\n---\n\n## Change\n\n# Strict dates for rates and convert Both GET /rates/{date} and GET /convert accept an optional `strict=true` query parameter. With it, a requested date that has no publication of its own returns 404 instead of falling back to the latest ea\n\n## Contract Delta\n\nTo be established from the source ticket and the amended Blueprint.\n\n## Source Evidence\n\n# Strict dates for rates and convert\n\nBoth GET /rates/{date} and GET /convert accept an optional `strict=true` query\nparameter. With it, a requested date that has no publication of its own returns 404 instead of\nfalling back to the latest earlier publication. Without it, both responses are unchanged.\n`/rates/latest` and `/convert` without `date` ignore `strict`.\n\n## Split Scope\n\nRequest `uat-strict-dates.md#cd5f5dafc9af` names 2 owning Blueprints and is split into one ticket per owner. This ticket implements only the part of the request owned by `FEATURE-API-Convert.md`; the full request prose is kept for context. Sibling tickets: TICKET-003 (FEATURE-API-Rates.md). When a sibling is in the same build, the combined request is implemented across them; do not implement a sibling's part here.\n\n=== AC uat-convert-strict ===\nIntent: Strict convert refuses a date without its own publication; plain convert falls back.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\nfrom persistence.testing import db_session\n\nwith db_session() as db:\n    db.rates.upsert(date=\"2097-03-03\", currency=\"USD\", rate=\"2\")\n    db.rates.upsert(date=\"2097-03-03\", currency=\"GBP\", rate=\"4\")\nclient = web_client()\n\nurl = \"/convert?from=USD&to=GBP&amount=1&date=2097-03-04\"\nassert client.get(url + \"&strict=true\").status_code == 404\nassert client.get(url).json()[\"date\"] == \"2097-03-03\"\n=== END AC uat-convert-strict ===\n\n## Acceptance Conditions\n\nTo be established during refit matching.\n\n## Impact\n\nOwner: FEATURE-API-Convert.md\n",
+        "ticket_id": "4d1481ac-711d-4581-9c39-a8843034bd72"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "4d1481ac-711d-4581-9c39-a8843034bd72",
+        "event": "readiness",
+        "event_id": "cca2671f-580d-4ddd-888e-82537dc00b28:2",
+        "operation_id": "cca2671f-580d-4ddd-888e-82537dc00b28",
+        "reason": "revision awaiting verification",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "75b573f7-696b-4e9a-a4ff-b04a06433b44",
+        "core_id": "5dd0576c-59e9-439d-94a8-d0994fd8b37f",
+        "criteria": [
+          {
+            "criterion_id": "5947b801-1af7-5566-9594-bfaa7bbc75aa",
+            "local_id": "uat-rates-strict",
+            "revision_sha256": "096b067e9bc923cec5f5d0365b8a0ba2a0bf4e68c1ede871a70a5fbcf0132dcb"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "cca2671f-580d-4ddd-888e-82537dc00b28:3",
+        "operation_id": "cca2671f-580d-4ddd-888e-82537dc00b28",
+        "parent_revision": null,
+        "request_id": "e7228cc2-7d80-46e9-a7ca-4d8bdf761c92",
+        "revision": 1,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md",
+        "source_sha256": "bc66522132a15f91bf0f5dc84b950c9f51fa305bd98532a9ed84b9ee052e27aa"
+      }
+    },
+    {
+      "file": "requests.jsonl",
+      "record": {
+        "core_id": "5dd0576c-59e9-439d-94a8-d0994fd8b37f",
+        "event": "request",
+        "event_id": "cca2671f-580d-4ddd-888e-82537dc00b28:4",
+        "operation_id": "cca2671f-580d-4ddd-888e-82537dc00b28",
+        "ordinal": 1,
+        "payload_sha256": "541448f0cd4819862ef35e772f7d2235d8dfc0b64d5242cad32863f298abf502",
+        "received_at": "2026-11-17T13:47:55.840304+00:00",
+        "request_id": "e7228cc2-7d80-46e9-a7ca-4d8bdf761c92",
+        "schema_version": 1,
+        "source_kind": "ticket-file",
+        "source_ref": "uat-strict-dates.md#cd5f5dafc9af@FEATURE-API-Rates.md",
+        "text": "---\ndrydock_id: TICKET-003\ndrydock_subject: Strict dates for rates and convert\ndrydock_description: # Strict dates for rates and convert Both GET /rates/{date} and GET /convert accept an optional `strict=true` query parameter. With it, a requested date that has no publication of its own returns 404 instead of falling back to the latest ea\ndrydock_create_dtm: 2026-11-17T13:47:55.836623+00:00\ndrydock_source_dtm: 2026-11-17T13:47:55.836623+00:00\ndrydock_source: ticket-file\ndrydock_source_ref: uat-strict-dates.md#cd5f5dafc9af@FEATURE-API-Rates.md\ndrydock_amends: FEATURE-API-Rates.md\ndrydock_kind: blueprint\ndrydock_operation: change\n---\n\n## Change\n\n# Strict dates for rates and convert Both GET /rates/{date} and GET /convert accept an optional `strict=true` query parameter. With it, a requested date that has no publication of its own returns 404 instead of falling back to the latest ea\n\n## Contract Delta\n\nTo be established from the source ticket and the amended Blueprint.\n\n## Source Evidence\n\n# Strict dates for rates and convert\n\nBoth GET /rates/{date} and GET /convert accept an optional `strict=true` query\nparameter. With it, a requested date that has no publication of its own returns 404 instead of\nfalling back to the latest earlier publication. Without it, both responses are unchanged.\n`/rates/latest` and `/convert` without `date` ignore `strict`.\n\n## Split Scope\n\nRequest `uat-strict-dates.md#cd5f5dafc9af` names 2 owning Blueprints and is split into one ticket per owner. This ticket implements only the part of the request owned by `FEATURE-API-Rates.md`; the full request prose is kept for context. Sibling tickets: TICKET-002 (FEATURE-API-Convert.md). When a sibling is in the same build, the combined request is implemented across them; do not implement a sibling's part here.\n\n=== AC uat-rates-strict ===\nIntent: Strict rates refuse a date without its own publication; plain rates fall back.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\nfrom persistence.testing import db_session\n\nwith db_session() as db:\n    db.rates.upsert(date=\"2097-03-03\", currency=\"USD\", rate=\"2\")\n    db.rates.upsert(date=\"2097-03-03\", currency=\"GBP\", rate=\"4\")\nclient = web_client()\n\nassert client.get(\"/rates/2097-03-04?strict=true\").status_code == 404\nassert client.get(\"/rates/2097-03-03?strict=true\").json()[\"date\"] == \"2097-03-03\"\nassert client.get(\"/rates/2097-03-04\").json()[\"date\"] == \"2097-03-03\"\n=== END AC uat-rates-strict ===\n\n## Acceptance Conditions\n\nTo be established during refit matching.\n\n## Impact\n\nOwner: FEATURE-API-Rates.md\n",
+        "ticket_id": "75b573f7-696b-4e9a-a4ff-b04a06433b44"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "75b573f7-696b-4e9a-a4ff-b04a06433b44",
+        "event": "readiness",
+        "event_id": "cca2671f-580d-4ddd-888e-82537dc00b28:5",
+        "operation_id": "cca2671f-580d-4ddd-888e-82537dc00b28",
+        "reason": "revision awaiting verification",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    }
+  ],
+  "expected_head": "0bdf1abc4080aacb084e0a0896bf2fd961eb9f2f",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "cca2671f-580d-4ddd-888e-82537dc00b28",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "a4b6218ea3267f9830b058bf8bb71709cd0a3527",
+  "writes": {
+    "blueprint/changes/TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md": {
+      "post_sha256": "5cf08722a153987057777969800f75f8b6baf2dda49b84def742cbe85706fb0c",
+      "pre_sha256": "fc9cfee0735a7b9aa7deec27d0349b82049374e1b507553347ba0cb42f13ec34"
+    },
+    "blueprint/changes/TICKET-003-Uat-Strict-Dates-FEATURE-API-Rates.md": {
+      "post_sha256": "17d3c50cb962d963d8c2a28afdf188a06133ff3b2ade89a590dfc882a84e48bb",
+      "pre_sha256": "92768f78a4f01da72e99f37c6da4c215381eb11b8db1c302a6edf25142d15d0f"
+    },
+    "blueprint/changes/uat-strict-dates.md": {
+      "post_sha256": "cd5f5dafc9af4d3f44786dfb47d669dd4286a81c2b999c2dfaedbd6a6b8fb8ff",
+      "pre_sha256": "cd5f5dafc9af4d3f44786dfb47d669dd4286a81c2b999c2dfaedbd6a6b8fb8ff"
+    }
+  }
+}

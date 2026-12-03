@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_api_contract.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_api_contract.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_api_contract.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;HTTP status and parsed response contracts for the public API.&quot;&quot;&quot;
+
+from datetime import date, timedelta
+
+from app_server.testing import web_client
+from persistence.testing import committed_session
+
+
+def _seed(date, currency, rate):
+    with committed_session() as db:
+        db.rates.upsert(date=date, currency=currency, rate=rate)
+
+
+def test_health_verbose_includes_service_without_changing_plain_response():
+    client = web_client()
+
+    verbose = client.get(&quot;/health&quot;, params={&quot;verbose&quot;: &quot;true&quot;})
+    plain = client.get(&quot;/health&quot;)
+
+    assert verbose.status_code == 200
+    assert verbose.json() == {&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fx-rates&quot;}
+    assert plain.status_code == 200
+    assert plain.json() == {&quot;status&quot;: &quot;ok&quot;}
+
+
+def test_stats_and_latest_response_are_query_derived():
+    _seed(&quot;2099-03-01&quot;, &quot;TST&quot;, &quot;1.2500&quot;)
+    client = web_client()
+    stats = client.get(&quot;/stats&quot;)
+    assert stats.status_code == 200
+    assert stats.json()[&quot;last&quot;] &gt;= &quot;2099-03-01&quot;
+    latest = client.get(&quot;/rates/2099-03-01&quot;)
+    assert latest.status_code == 200
+    assert latest.json()[&quot;date&quot;] == &quot;2099-03-01&quot;
+    assert latest.json()[&quot;rates&quot;][&quot;TST&quot;] == &quot;1.2500&quot;
+
+
+def test_stats_currency_filter_counts_only_requested_currency():
+    with committed_session() as db:
+        for day in (&quot;2097-07-01&quot;, &quot;2097-07-02&quot;, &quot;2097-07-03&quot;):
+            db.rates.upsert(date=day, currency=&quot;USD&quot;, rate=&quot;2&quot;)
+            db.rates.upsert(date=day, currency=&quot;GBP&quot;, rate=&quot;8&quot;)
+
+    client = web_client()
+    filtered = client.get(&quot;/stats&quot;, params={&quot;currency&quot;: &quot;USD&quot;})
+    unfiltered = client.get(&quot;/stats&quot;)
+
+    assert filtered.status_code == 200
+    assert filtered.json()[&quot;dates&quot;] == 3
+    assert filtered.json()[&quot;rates&quot;] == 3
+    assert filtered.json()[&quot;first&quot;] == &quot;2097-07-01&quot;
+    assert filtered.json()[&quot;last&quot;] == &quot;2097-07-03&quot;
+    assert unfiltered.status_code == 200
+    assert unfiltered.json()[&quot;rates&quot;] &gt;= 6
+
+
+def test_history_desc_reverses_points_without_changing_summary():
+    with committed_session() as db:
+        for day, rate in ((&quot;2097-07-01&quot;, &quot;2&quot;), (&quot;2097-07-02&quot;, &quot;3&quot;), (&quot;2097-07-03&quot;, &quot;4&quot;)):
+            db.rates.upsert(date=day, currency=&quot;ORD&quot;, rate=rate)
+
+    client = web_client()
+    plain = client.get(&quot;/history/ORD&quot;, params={&quot;start&quot;: &quot;2097-07-01&quot;, &quot;end&quot;: &quot;2097-07-03&quot;})
+    descending = client.get(&quot;/history/ORD&quot;, params={&quot;start&quot;: &quot;2097-07-01&quot;, &quot;end&quot;: &quot;2097-07-03&quot;, &quot;order&quot;: &quot;desc&quot;})
+    explicit_ascending = client.get(&quot;/history/ORD&quot;, params={&quot;start&quot;: &quot;2097-07-01&quot;, &quot;end&quot;: &quot;2097-07-03&quot;, &quot;order&quot;: &quot;asc&quot;})
+
+    assert plain.status_code == 200
+    assert descending.status_code == 200
+    assert explicit_ascending.status_code == 200
+    assert descending.json()[&quot;points&quot;] == list(reversed(plain.json()[&quot;points&quot;]))
+    assert explicit_ascending.json() == plain.json()
+    assert {key: descending.json()[key] for key in (&quot;count&quot;, &quot;min&quot;, &quot;max&quot;, &quot;mean&quot;)} == {
+        key: plain.json()[key] for key in (&quot;count&quot;, &quot;min&quot;, &quot;max&quot;, &quot;mean&quot;)
+    }
+
+
+def test_history_rejects_invalid_order():
+    _seed(&quot;2097-08-01&quot;, &quot;ORDERR&quot;, &quot;1&quot;)
+
+    assert web_client().get(&quot;/history/ORDERR&quot;, params={&quot;order&quot;: &quot;sideways&quot;}).status_code == 422
+
+
+def test_rate_effective_date_before_first_publication_is_not_found():
+    response = web_client().get(&quot;/rates/1900-01-01&quot;)
+    assert response.status_code == 404
+
+
+def test_rates_strict_date_requires_an_exact_publication():
+    _seed(&quot;2097-03-03&quot;, &quot;STR&quot;, &quot;2&quot;)
+    client = web_client()
+
+    strict_missing = client.get(&quot;/rates/2097-03-04&quot;, params={&quot;strict&quot;: &quot;true&quot;})
+    assert strict_missing.status_code == 404
+
+    strict_exact = client.get(&quot;/rates/2097-03-03&quot;, params={&quot;strict&quot;: &quot;true&quot;})
+    assert strict_exact.status_code == 200
+    assert strict_exact.json()[&quot;date&quot;] == &quot;2097-03-03&quot;
+
+    fallback = client.get(&quot;/rates/2097-03-04&quot;)
+    assert fallback.status_code == 200
+    assert fallback.json()[&quot;date&quot;] == &quot;2097-03-03&quot;
+
+
+def test_convert_strict_date_requires_an_exact_publication():
+    _seed(&quot;2097-03-05&quot;, &quot;SFR&quot;, &quot;2&quot;)
+    _seed(&quot;2097-03-05&quot;, &quot;SGB&quot;, &quot;4&quot;)
+    client = web_client()
+
+    strict_missing = client.get(
+        &quot;/convert&quot;,
+        params={&quot;from&quot;: &quot;SFR&quot;, &quot;to&quot;: &quot;SGB&quot;, &quot;amount&quot;: &quot;1&quot;, &quot;date&quot;: &quot;2097-03-06&quot;, &quot;strict&quot;: &quot;true&quot;},
+    )
+    assert strict_missing.status_code == 404
+
+    fallback = client.get(
+        &quot;/convert&quot;,
+        params={&quot;from&quot;: &quot;SFR&quot;, &quot;to&quot;: &quot;SGB&quot;, &quot;amount&quot;: &quot;1&quot;, &quot;date&quot;: &quot;2097-03-06&quot;},
+    )
+    assert fallback.status_code == 200
+    assert fallback.json()[&quot;date&quot;] == &quot;2097-03-05&quot;
+
+
+def test_convert_normalizes_currency_codes_and_preserves_amount_text():
+    _seed(&quot;2097-07-02&quot;, &quot;USD&quot;, &quot;3&quot;)
+    _seed(&quot;2097-07-02&quot;, &quot;GBP&quot;, &quot;8&quot;)
+    client = web_client()
+
+    upper = client.get(
+        &quot;/convert&quot;,
+        params={&quot;from&quot;: &quot;USD&quot;, &quot;to&quot;: &quot;GBP&quot;, &quot;amount&quot;: &quot;2.00&quot;, &quot;date&quot;: &quot;2097-07-02&quot;},
+    )
+    lower = client.get(
+        &quot;/convert&quot;,
+        params={&quot;from&quot;: &quot;usd&quot;, &quot;to&quot;: &quot;gbp&quot;, &quot;amount&quot;: &quot;2.00&quot;, &quot;date&quot;: &quot;2097-07-02&quot;},
+    )
+
+    assert upper.status_code == 200
+    assert lower.status_code == 200
+    assert lower.json() == upper.json()
+    assert lower.json()[&quot;from&quot;] == &quot;USD&quot;
+    assert lower.json()[&quot;to&quot;] == &quot;GBP&quot;
+    assert lower.json()[&quot;amount&quot;] == &quot;2.00&quot;
+    assert lower.json()[&quot;rate&quot;] == &quot;2.666667&quot;
+    assert lower.json()[&quot;result&quot;] == &quot;5.33&quot;
+
+
+def test_latest_rates_ignores_strict_query_parameter():
+    _seed(&quot;9999-12-30&quot;, &quot;SLT&quot;, &quot;3&quot;)
+    client = web_client()
+    strict = client.get(&quot;/rates/latest&quot;, params={&quot;strict&quot;: &quot;true&quot;})
+    plain = client.get(&quot;/rates/latest&quot;)
+    assert strict.status_code == 200
+    assert plain.status_code == 200
+    assert strict.json() == plain.json()
+
+
+def test_convert_without_date_ignores_strict_query_parameter():
+    _seed(&quot;9999-12-31&quot;, &quot;SNT&quot;, &quot;5&quot;)
+    client = web_client()
+    strict = client.get(
+        &quot;/convert&quot;,
+        params={&quot;from&quot;: &quot;SNT&quot;, &quot;to&quot;: &quot;EUR&quot;, &quot;amount&quot;: &quot;1&quot;, &quot;strict&quot;: &quot;true&quot;},
+    )
+    plain = client.get(&quot;/convert&quot;, params={&quot;from&quot;: &quot;SNT&quot;, &quot;to&quot;: &quot;EUR&quot;, &quot;amount&quot;: &quot;1&quot;})
+    assert strict.status_code == 200
+    assert plain.status_code == 200
+    assert strict.json() == plain.json()
+
+
+def test_convert_requires_parameters_and_rejects_unknown_codes():
+    client = web_client()
+    assert client.get(&quot;/convert&quot;).status_code == 422
+    assert client.get(
+        &quot;/convert&quot;, params={&quot;from&quot;: &quot;EUR&quot;, &quot;to&quot;: &quot;NOPE&quot;, &quot;amount&quot;: &quot;1&quot;}
+    ).status_code == 404
+    assert client.get(
+        &quot;/convert&quot;, params={&quot;from&quot;: &quot;EUR&quot;, &quot;to&quot;: &quot;EUR&quot;, &quot;amount&quot;: &quot;-1&quot;}
+    ).status_code == 422
+
+
+def test_history_empty_range_and_invalid_end_date():
+    _seed(&quot;2099-04-01&quot;, &quot;RNG&quot;, &quot;2.00&quot;)
+    client = web_client()
+    empty = client.get(&quot;/history/RNG&quot;, params={&quot;start&quot;: &quot;2099-04-02&quot;})
+    assert empty.status_code == 200
+    assert empty.json() == {
+        &quot;currency&quot;: &quot;RNG&quot;, &quot;base&quot;: &quot;EUR&quot;, &quot;count&quot;: 0,
+        &quot;min&quot;: None, &quot;max&quot;: None, &quot;mean&quot;: None, &quot;points&quot;: [],
+    }
+    assert client.get(&quot;/history/RNG&quot;, params={&quot;end&quot;: &quot;bad&quot;}).status_code == 422
+
+
+def test_history_unknown_currency_is_not_found():
+    assert web_client().get(&quot;/history/ZZQ&quot;).status_code == 404
+
+
+def test_unbounded_history_returns_newest_100_points_in_ascending_order():
+    first = date(2098, 1, 1)
+    with committed_session() as db:
+        for offset in range(101):
+            db.rates.upsert(
+                date=(first + timedelta(days=offset)).isoformat(),
+                currency=&quot;CAP&quot;,
+                rate=&quot;2&quot;,
+            )
+
+    response = web_client().get(&quot;/history/CAP&quot;)
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body[&quot;count&quot;] == 100
+    assert len(body[&quot;points&quot;]) == 100
+    assert body[&quot;points&quot;][0][&quot;date&quot;] == (first + timedelta(days=1)).isoformat()
+    assert body[&quot;points&quot;][-1][&quot;date&quot;] == (first + timedelta(days=100)).isoformat()
+
+
+def test_currencies_prefix_filters_codes_and_unfiltered_response_remains_complete():
+    with committed_session() as db:
+        for currency in (&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;):
+            db.rates.upsert(date=&quot;2096-01-02&quot;, currency=currency, rate=&quot;2&quot;)
+
+    client = web_client()
+
+    filtered = client.get(&quot;/currencies&quot;, params={&quot;prefix&quot;: &quot;QQ&quot;})
+    assert filtered.status_code == 200
+    assert filtered.json() == {&quot;base&quot;: &quot;EUR&quot;, &quot;currencies&quot;: [&quot;QQA&quot;, &quot;QQB&quot;]}
+
+    unfiltered = client.get(&quot;/currencies&quot;)
+    assert unfiltered.status_code == 200
+    currencies = unfiltered.json()
+    assert currencies[&quot;base&quot;] == &quot;EUR&quot;
+    assert {&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;} &lt;= set(currencies[&quot;currencies&quot;])
+    assert currencies[&quot;currencies&quot;] == sorted(currencies[&quot;currencies&quot;])
+
+
+def test_rate_source_is_included_only_when_requested():
+    _seed(&quot;2097-05-05&quot;, &quot;SRC&quot;, &quot;2&quot;)
+    client = web_client()
+
+    included = client.get(&quot;/rates/2097-05-05&quot;, params={&quot;include&quot;: &quot;source&quot;})
+    plain = client.get(&quot;/rates/2097-05-05&quot;)
+
+    assert included.status_code == 200
+    assert included.json()[&quot;sources&quot;] == {&quot;SRC&quot;: &quot;ECB&quot;}
+    assert plain.status_code == 200
+    assert &quot;sources&quot; not in plain.json()
+
+
+def test_latest_rate_source_is_included_when_requested():
+    _seed(&quot;2097-05-06&quot;, &quot;LTS&quot;, &quot;3&quot;)
+    response = web_client().get(&quot;/rates/latest&quot;, params={&quot;include&quot;: &quot;source&quot;})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body[&quot;sources&quot;] == {code: &quot;ECB&quot; for code in body[&quot;rates&quot;]}
+</pre></article>
+</main>
+</body>
+</html>

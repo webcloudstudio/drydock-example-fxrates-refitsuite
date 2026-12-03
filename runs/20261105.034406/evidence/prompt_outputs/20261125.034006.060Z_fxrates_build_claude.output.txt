@@ -1,0 +1,23 @@
+The candidate was restored to baseline, so I'll reapply the same change.RESULT: FAILED
+
+The stories conflict, so only one of them can pass. I reapplied the orange (refit 004) implementation after the restore. The blue criterion still fails, and I have not weakened it.
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_stats_verbose.py
+
+SUMMARY:
+- `GET /stats` accepts an optional `verbose` query parameter. Only the literal `verbose=true` adds `"color": "orange"`. Other values and the plain request are unchanged.
+- The color is the constant `STATS_COLOR = "orange"`. Counts and bounds still come from `_rows()`.
+- Added `tests/test_stats_verbose.py` with four tests covering the verbose color, plain stats without a color, non-`true` values, and the constant.
+- `sh bin/test.sh`: 87 passed, exit 0 (83 existing plus 4 new).
+- Declared AC `uat-stats-color-orange`: passes. The response satisfies `verbose == {**plain, "color": "orange"}` and `"color" not in plain`.
+- Declared AC `uat-stats-color-blue`: fails. The same verbose response cannot equal both `{**plain, "color": "blue"}` and `{**plain, "color": "orange"}`.
+- I did not run `sources/run.sh`, because it is a terminal story. I did not commit.
+
+Decision for the blueprint owner: I treated refit 004 as superseding refit 003, the same way refit 002 renamed refit 001's value. If blue should win instead, change `STATS_COLOR` and the orange test expectation.
+
+AC_BROKEN: uat-stats-color-blue
+
+FAILURE_SUMMARY: uat-stats-color-blue contradicts uat-stats-color-orange; both assert different colors on the same verbose /stats response.
+FAILURE_DETAIL: The criterion ran successfully. The request returned a valid response, and only the assertion `verbose == {**plain, "color": "blue"}` failed. Since the orange criterion requires `"color": "orange"` on that same response, no implementation can pass both. The blueprint owner needs to retire refit 003 or confirm that orange supersedes blue. Until then, uat-stats-color-blue remains a known conflict and cannot be made to pass without breaking uat-stats-color-orange.

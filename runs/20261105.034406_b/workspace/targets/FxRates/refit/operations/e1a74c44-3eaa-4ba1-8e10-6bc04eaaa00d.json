@@ -1,0 +1,80 @@
+{
+  "events": [
+    {
+      "file": "requests.jsonl",
+      "record": {
+        "core_id": "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38",
+        "event": "request",
+        "event_id": "e1a74c44-3eaa-4ba1-8e10-6bc04eaaa00d:0",
+        "operation_id": "e1a74c44-3eaa-4ba1-8e10-6bc04eaaa00d",
+        "ordinal": 2,
+        "payload_sha256": "e5c9b6abfc7dc7e9481604f24781ba0f98c4488c7ca3bd050d3cec6ad29a81f6",
+        "received_at": "2026-11-17T13:51:29.001548+00:00",
+        "request_id": "0b6c3a52-6f0e-4a8e-9d43-2a7b1f5e9c02",
+        "schema_version": 1,
+        "source_kind": "refit-add",
+        "source_ref": "blueprint/FEATURE-API-Health-Stats_refit_002.md",
+        "text": "# Rename the service\n\nChange GET /health: accept an optional `verbose=true` query parameter. With it the\nresponse is exactly `{\"status\": \"ok\", \"service\": \"fx-rates\"}`. Without it the response is\nunchanged.\n\n=== AC uat-health-service-b ===\nIntent: Verbose health names the service fx-rates; plain health is unchanged.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\n\nclient = web_client()\nassert client.get(\"/health?verbose=true\").json() == {\"status\": \"ok\", \"service\": \"fx-rates\"}\nassert client.get(\"/health\").json() == {\"status\": \"ok\"}\n=== END AC uat-health-service-b ===\n",
+        "ticket_id": "f2e8a545-f0e1-4035-bda3-59f5c8822a9c"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "f2e8a545-f0e1-4035-bda3-59f5c8822a9c",
+        "core_id": "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38",
+        "criteria": [
+          {
+            "criterion_id": "e541d4e0-85bf-5e82-9c2d-32b806a59a71",
+            "local_id": "uat-health-service-b",
+            "revision_sha256": "e445ca80c71799f8da5c81d393fcf507913213d9e9ae06c8a95b8adbb40ddc7c"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "e1a74c44-3eaa-4ba1-8e10-6bc04eaaa00d:1",
+        "operation_id": "e1a74c44-3eaa-4ba1-8e10-6bc04eaaa00d",
+        "parent_revision": null,
+        "request_id": "0b6c3a52-6f0e-4a8e-9d43-2a7b1f5e9c02",
+        "revision": 1,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-Health-Stats_refit_002.md",
+        "source_sha256": "63de8031810cc73cc788ba5151b2f8d4b6d5f34f42465274b39323dc64967073"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "f2e8a545-f0e1-4035-bda3-59f5c8822a9c",
+        "event": "readiness",
+        "event_id": "e1a74c44-3eaa-4ba1-8e10-6bc04eaaa00d:2",
+        "operation_id": "e1a74c44-3eaa-4ba1-8e10-6bc04eaaa00d",
+        "reason": "revision awaiting verification",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    }
+  ],
+  "expected_head": "ed9415a2127d59d6c32a151bc16f13e858e0f1ea",
+  "kind": "intake",
+  "message": "Add FEATURE-API-Health-Stats_refit_002.md",
+  "operation_id": "e1a74c44-3eaa-4ba1-8e10-6bc04eaaa00d",
+  "payload": {
+    "blueprint": "FEATURE-API-Health-Stats",
+    "payload_sha256": "e5c9b6abfc7dc7e9481604f24781ba0f98c4488c7ca3bd050d3cec6ad29a81f6",
+    "request_id": "0b6c3a52-6f0e-4a8e-9d43-2a7b1f5e9c02",
+    "ticket_id": "f2e8a545-f0e1-4035-bda3-59f5c8822a9c"
+  },
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "394a810a1a7d1d736ae0fd3d3f27198536eefb22",
+  "writes": {
+    "blueprint/FEATURE-API-Health-Stats_refit_002.md": {
+      "post_sha256": "d4df64ac737da407b4f09f5ff94402396669465490608b5b5856013df133c35c",
+      "pre_sha256": null
+    }
+  }
+}

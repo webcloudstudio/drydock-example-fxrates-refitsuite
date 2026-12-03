@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_history_api.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_history_api.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_history_api.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Behavioral coverage for GET /history/{code}: bounds, summaries, and the default 100-point limit.&quot;&quot;&quot;
+from datetime import date, timedelta
+from decimal import Decimal
+
+from app_server.testing import web_client
+from persistence.testing import committed_session
+
+
+def _seed(currency: str, start: date, count: int, rate: str = &quot;2&quot;) -&gt; list[str]:
+    dates = [(start + timedelta(days=n)).isoformat() for n in range(count)]
+    with committed_session() as db:
+        for day in dates:
+            db.rates.upsert(date=day, currency=currency, rate=rate)
+    return dates
+
+
+def test_unbounded_history_returns_newest_hundred_points():
+    dates = _seed(&quot;CAP&quot;, date(2097, 1, 1), 201)
+    body = web_client().get(&quot;/history/CAP&quot;).json()
+    assert body[&quot;count&quot;] == 100
+    assert len(body[&quot;points&quot;]) == 100
+    assert [point[&quot;date&quot;] for point in body[&quot;points&quot;]] == dates[-100:]
+
+
+def test_unbounded_history_with_exactly_one_hundred_points_is_not_truncated():
+    dates = _seed(&quot;EXA&quot;, date(2097, 1, 1), 100)
+    body = web_client().get(&quot;/history/EXA&quot;).json()
+    assert body[&quot;count&quot;] == 100
+    assert [point[&quot;date&quot;] for point in body[&quot;points&quot;]] == dates
+
+
+def test_unbounded_history_summary_uses_only_returned_points():
+    _seed(&quot;SUM&quot;, date(2096, 1, 1), 150, rate=&quot;1&quot;)
+    with committed_session() as db:
+        db.rates.upsert(date=&quot;2095-12-31&quot;, currency=&quot;SUM&quot;, rate=&quot;9999&quot;)
+    body = web_client().get(&quot;/history/SUM&quot;).json()
+    assert body[&quot;count&quot;] == 100
+    assert body[&quot;max&quot;] == &quot;1&quot;
+    assert body[&quot;mean&quot;] == &quot;1.000000&quot;
+
+
+def test_bounded_history_is_not_capped_at_one_hundred():
+    dates = _seed(&quot;BND&quot;, date(2094, 1, 1), 150)
+    body = web_client().get(
+        &quot;/history/BND&quot;, params={&quot;start&quot;: dates[0], &quot;end&quot;: dates[-1]}
+    ).json()
+    assert body[&quot;count&quot;] == 150
+    assert [point[&quot;date&quot;] for point in body[&quot;points&quot;]] == dates
+
+
+def test_start_bound_alone_is_not_capped_at_one_hundred():
+    dates = _seed(&quot;STA&quot;, date(2093, 1, 1), 150)
+    body = web_client().get(&quot;/history/STA&quot;, params={&quot;start&quot;: dates[0]}).json()
+    assert body[&quot;count&quot;] == 150
+    assert len(body[&quot;points&quot;]) == 150
+
+
+def test_bounded_summary_mean_is_exact_half_even_to_six_places():
+    with committed_session() as db:
+        db.rates.upsert(date=&quot;2092-01-01&quot;, currency=&quot;MEA&quot;, rate=&quot;1&quot;)
+        db.rates.upsert(date=&quot;2092-01-02&quot;, currency=&quot;MEA&quot;, rate=&quot;2&quot;)
+        db.rates.upsert(date=&quot;2092-01-03&quot;, currency=&quot;MEA&quot;, rate=&quot;2&quot;)
+    body = web_client().get(
+        &quot;/history/MEA&quot;, params={&quot;start&quot;: &quot;2092-01-01&quot;, &quot;end&quot;: &quot;2092-01-03&quot;}
+    ).json()
+    expected = (Decimal(&quot;5&quot;) / Decimal(&quot;3&quot;)).quantize(Decimal(&quot;0.000001&quot;))
+    assert body[&quot;mean&quot;] == f&quot;{expected:.6f}&quot;
+    assert body[&quot;min&quot;] == &quot;1&quot;
+    assert body[&quot;max&quot;] == &quot;2&quot;
+</pre></article>
+</main>
+</body>
+</html>

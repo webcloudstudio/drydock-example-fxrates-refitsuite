@@ -1,0 +1,32 @@
+I'll start by inspecting the build directory and the current application code.The app already has a `verbose` health change and a `/history` route with the default-100 limit. Next I'll check the persistence `list` signature, the loader's DSN helper, and the baseline test state.Baseline is 100 passing. Now I'll confirm how `list` applies its optional filters before using it for the currency stats.`list(currency=...)` filters on the supplied input, so I can reuse the declared operation. I'll make both changes in `app_server/main.py`: an optional `currency` filter on `/stats`, and an `order` parameter on `/history`. For `order=desc` I'll compute the summary from the ascending point set and only reverse the returned list, so `count`/`min`/`max`/`mean` cannot change with order.Now the tests. Each seeds currency codes it owns and asserts on values read back through the HTTP interface.Running the full suite now, including the two new test files and the existing ones.All 112 pass. Since the declared acceptance assertions are the fixed gate, I'll also run their text from the blueprint directly, in a scratch file outside the app directory.Both stories are implemented, and the full suite passes (112 tests). I did not commit anything.
+
+**Stats per currency (refit 003):** `GET /stats` accepts an optional `currency` query. With it, `dates`, `rates`, `first` and `last` count only that currency's rows. Without it, the response is unchanged.
+
+**History order (ticket 006):** `GET /history/{code}` accepts `order=asc|desc`.
+- `desc` returns the same points as the request would otherwise return, newest first. Bounds, the newest-100 default, and the empty-range and 404 rules all apply before ordering.
+- `count`, `min`, `max` and `mean` are computed from the ascending point set before the list is reversed, so they cannot change with `order`.
+- Any other value returns 422.
+
+**Choices I made where the spec was silent:**
+- The `currency` filter is an exact, case-sensitive match, the same as the existing `/history` route. An unknown currency returns zero counts and null bounds, the same as an empty store.
+- The `order` check runs before the 404 currency check, so `order=bogus` on an unknown currency gives 422.
+
+**Checks run:**
+- `.venv/bin/python -m pytest -q` on the two new test files: 12 passed.
+- `sh bin/test.sh` (full suite): 112 passed, exit 0.
+- The blueprint's `uat-stats-currency` and `uat-history-order` assertions, run directly against the app: both pass.
+- `sh sources/run.sh` was not run, because it is the terminal story and is not part of this block.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_stats_currency.py
+- tests/test_history_order.py
+
+SUMMARY:
+Added an optional `currency` filter to `GET /stats`, scoping `dates`, `rates`, `first` and `last` to one currency, and added `order=asc|desc` to `GET /history/{code}`, with `desc` returning the same points newest first and summaries computed before ordering. Added 12 tests covering the filter, default and explicit ordering, the newest-100 limit with `desc`, empty and unknown-currency cases, and 422 for invalid order values. Full suite passes (112 tests).
+
+<blueprint-decisions>
+[{"spec":"FEATURE-API-Health-Stats_refit_003.md","severity":"Low","subject":"Currency filter matching and unknown-currency response","decision":"Options were case-insensitive matching (as /convert uppercases its codes) or exact matching (as /history does). I implemented exact matching, so ?currency=usd returns zeros; an unknown currency returns dates=0, rates=0, first=null, last=null, matching the empty-store shape. Is that acceptable, or should it uppercase the code?"}]
+</blueprint-decisions>

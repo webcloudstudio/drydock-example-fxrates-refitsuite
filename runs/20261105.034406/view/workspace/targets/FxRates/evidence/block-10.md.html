@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-10.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-10.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-10.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 10 · Service (block-10)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-24</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 11546</li><li>execution id: 20261125.033804.568Z-4aa0400a</li></ul>
+<h2>Stories built</h2>
+<ul><li>Verbose health (feature-api-health-stats-refit-001) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>FEATURE-API-Health-Stats_refit_001.md#2eb42b16-e561-5e52-9f32-2db9f59d3f1d: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats_refit_001.md#2eb42b16-e561-5e52-9f32-2db9f59d3f1d: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#e975eb61-e1f3-5ddc-aa5f-1a890cb53def: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#e975eb61-e1f3-5ddc-aa5f-1a890cb53def: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#e975eb61-e1f3-5ddc-aa5f-1a890cb53def: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#87547704-92f3-5e55-8ba5-0ea4d55a0aaf: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#87547704-92f3-5e55-8ba5-0ea4d55a0aaf: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#87547704-92f3-5e55-8ba5-0ea4d55a0aaf: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#db292c30-ed7d-5268-a9db-5d45468445f6: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#db292c30-ed7d-5268-a9db-5d45468445f6: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Health-Stats.md#db292c30-ed7d-5268-a9db-5d45468445f6: python-package=httpx2; scope=test; authorization=existing Target environment</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 1490)</li><li>compass: COMPASS.md (SP 1163)</li><li>implements: FEATURE-API-Health-Stats_refit_001.md (SP 399)</li><li>context: FEATURE-API-Health-Stats.md (SP 1266)</li><li>context: ARCHITECTURE_compact.md (SP 271)</li><li>context: DATABASE_compact.md (SP 304)</li><li>stack: common_compact.md (SP 1653)</li><li>stack: fastapi_compact.md (SP 1122)</li><li>stack: sqlite_compact.md (SP 3835)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>.drydock-tests/.gitignore</li><li>app_server/main.py</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>tests/test_health_verbose.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: 2eb42b16-e561-5e52-9f32-2db9f59d3f1d (FEATURE-API-Health-Stats_refit_001.md)</li></ul>
+<p>intent: Verbose health names the service fxrates; plain health is unchanged. return code: 1 stderr: --- drydock: values at failure --- client = &lt;starlette.testclient.TestClient object at 0x775dc1505b50&gt; --- drydock: end values --- Traceback (most recent call last): File &quot;2eb42b16-e561-5e52-9f32-2db9f59d3f1d.py&quot;, line 4, in &lt;module&gt; assert client.get(&quot;/health?verbose=true&quot;).json() == {&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fxrates&quot;} ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>GREEN (prepassed): e975eb61-e1f3-5ddc-aa5f-1a890cb53def (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: The health route is reachable and returns the service health response. return code: 0</p>
+<ul><li>GREEN (prepassed): 87547704-92f3-5e55-8ba5-0ea4d55a0aaf (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics report zero counts and null date bounds when the configured rates store has no rows. return code: 0</p>
+<ul><li>GREEN (prepassed): db292c30-ed7d-5268-a9db-5d45468445f6 (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics count the supplied publication dates and rows and derive their date bounds from stored data. return code: 0</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 2eb42b16-e561-5e52-9f32-2db9f59d3f1d (FEATURE-API-Health-Stats_refit_001.md)</li></ul>
+<p>intent: Verbose health names the service fxrates; plain health is unchanged. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/81d89240-c2c7-47b5-a6ae-033d6cfefe05/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: e975eb61-e1f3-5ddc-aa5f-1a890cb53def (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: The health route is reachable and returns the service health response. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/81d89240-c2c7-47b5-a6ae-033d6cfefe05/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 87547704-92f3-5e55-8ba5-0ea4d55a0aaf (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics report zero counts and null date bounds when the configured rates store has no rows. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/81d89240-c2c7-47b5-a6ae-033d6cfefe05/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: db292c30-ed7d-5268-a9db-5d45468445f6 (FEATURE-API-Health-Stats.md)</li></ul>
+<p>intent: Statistics count the supplied publication dates and rows and derive their date bounds from stored data. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/81d89240-c2c7-47b5-a6ae-033d6cfefe05/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>I&#x27;ll start by inspecting the build directory and the current application code.The health route is a one-liner, and <code>tests/test_service_block.py</code> already asserts the plain response. I&#x27;ll check that test and the existing <code>strict</code> handling so the new parameter matches the codebase&#x27;s conventions.The existing <code>strict</code> parameter treats only the literal <code>&quot;true&quot;</code> as enabled, so I&#x27;ll follow that for <code>verbose</code>. I&#x27;ll make the route change and add a dedicated test file.Now I&#x27;ll run the project&#x27;s declared test command, which is the full offline suite, along with the new AC&#x27;s exact assertions.The suite passes (83 tests, including the three new ones). Next I&#x27;ll run the declared acceptance criterion verbatim to confirm it passes.RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>app_server/main.py</li><li>tests/test_health_verbose.py</li></ul>
+<p>SUMMARY:</p>
+<ul><li><code>GET /health</code> now accepts an optional <code>verbose</code> query parameter. Only the literal <code>verbose=true</code> returns <code>{&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;fxrates&quot;}</code>. Any other value, or no parameter, returns the unchanged <code>{&quot;status&quot;: &quot;ok&quot;}</code>. This matches how the existing <code>strict</code> parameter is parsed.</li><li>Added <code>tests/test_health_verbose.py</code> with three tests: verbose response, plain response unchanged, and non-<code>true</code> values returning the plain response.</li></ul>
+<p>Checks run:</p>
+<ul><li><code>sh bin/test.sh</code> → 83 passed, exit 0 (includes the 3 new tests).</li><li>Declared acceptance criterion <code>uat-health-service-a</code>, run verbatim against <code>web_client()</code> → PASS.</li></ul>
+<p>Not run: <code>sh sources/run.sh</code>. The Verification Protocol reserves it for the terminal story, so it is not part of this block.</p>
+<p>Nothing was committed, and no files under <code>sources/</code> or the protected Drydock paths were touched.</p>
+<p>&lt;blueprint-decisions&gt; [{&quot;spec&quot;:&quot;FEATURE-API-Health-Stats_refit_001.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Accepted values for verbose&quot;,&quot;decision&quot;:&quot;The spec names only verbose=true. I enabled the verbose response only for the exact string \&quot;true\&quot;, matching the existing strict parameter. Values such as \&quot;1\&quot; or \&quot;TRUE\&quot; return the plain response. Is that acceptable?&quot;}] &lt;/blueprint-decisions&gt;</p></article>
+</main>
+</body>
+</html>

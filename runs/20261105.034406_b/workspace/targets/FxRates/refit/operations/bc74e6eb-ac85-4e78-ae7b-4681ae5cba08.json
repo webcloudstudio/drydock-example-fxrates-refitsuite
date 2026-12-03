@@ -1,0 +1,79 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "be87fb24-5918-4c07-97cb-218d81ae1196",
+        "core_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "criteria": [
+          {
+            "criterion_id": "9039a2ee-16ce-5bcc-8d4b-9184e5940f25",
+            "local_id": "uat-currencies-prefix",
+            "revision_sha256": "3272bab24aeec073f20f399f5c7abfd0113366c90a7f8197cb698177ec4a2fb5"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "bc74e6eb-ac85-4e78-ae7b-4681ae5cba08:0",
+        "operation_id": "bc74e6eb-ac85-4e78-ae7b-4681ae5cba08",
+        "parent_revision": null,
+        "request_id": "995380e4-d516-4a70-9fe6-cad338fd466b",
+        "revision": 1,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/changes/TICKET-001-Uat-Currencies-Prefix.md",
+        "source_sha256": "18f194efa23a1232ac1b490eacaec879603899c0df6fc416eaad5f91a509c370"
+      }
+    },
+    {
+      "file": "requests.jsonl",
+      "record": {
+        "core_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "event": "request",
+        "event_id": "bc74e6eb-ac85-4e78-ae7b-4681ae5cba08:1",
+        "operation_id": "bc74e6eb-ac85-4e78-ae7b-4681ae5cba08",
+        "ordinal": 1,
+        "payload_sha256": "2f6a228775adb38095b7941d072235c70264958d46109339290a00204c46a3a8",
+        "received_at": "2026-11-17T13:46:41.136626+00:00",
+        "request_id": "995380e4-d516-4a70-9fe6-cad338fd466b",
+        "schema_version": 1,
+        "source_kind": "ticket-file",
+        "source_ref": "uat-currencies-prefix.md#ecf3fbc0d4e3",
+        "text": "---\ndrydock_id: TICKET-001\ndrydock_subject: Filter currencies by prefix\ndrydock_description: # Filter currencies by prefix Change GET /currencies: accept an optional `prefix` query parameter. When it is supplied, return only the currencies whose code starts with that prefix, still ascending. Without it the response is unchanged. `b\ndrydock_create_dtm: 2026-11-17T13:46:41.133520+00:00\ndrydock_source_dtm: 2026-11-17T13:46:41.133520+00:00\ndrydock_source: ticket-file\ndrydock_source_ref: uat-currencies-prefix.md#ecf3fbc0d4e3\ndrydock_amends: FEATURE-API-Currencies.md\ndrydock_kind: blueprint\ndrydock_operation: change\n---\n\n## Change\n\n# Filter currencies by prefix Change GET /currencies: accept an optional `prefix` query parameter. When it is supplied, return only the currencies whose code starts with that prefix, still ascending. Without it the response is unchanged. `b\n\n## Contract Delta\n\nTo be established from the source ticket and the amended Blueprint.\n\n## Source Evidence\n\n# Filter currencies by prefix\n\nChange GET /currencies: accept an optional `prefix` query parameter. When it is\nsupplied, return only the currencies whose code starts with that prefix, still ascending. Without\nit the response is unchanged. `base` is always `EUR`.\n\n=== AC uat-currencies-prefix ===\nIntent: The prefix query parameter filters the currency list; without it the list is unchanged.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\nfrom persistence.testing import db_session\n\nwith db_session() as db:\n    for currency in (\"QQA\", \"QQB\", \"QXA\"):\n        db.rates.upsert(date=\"2096-01-02\", currency=currency, rate=\"2\")\nclient = web_client()\nbody = client.get(\"/currencies?prefix=QQ\").json()\nassert body[\"base\"] == \"EUR\"\nassert body[\"currencies\"] == [\"QQA\", \"QQB\"]\neverything = client.get(\"/currencies\").json()[\"currencies\"]\nassert {\"QQA\", \"QQB\", \"QXA\"} <= set(everything)\nassert everything == sorted(everything)\n=== END AC uat-currencies-prefix ===\n\n## Acceptance Conditions\n\nTo be established during refit matching.\n\n## Impact\n\nOwner: FEATURE-API-Currencies.md\n",
+        "ticket_id": "be87fb24-5918-4c07-97cb-218d81ae1196"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "be87fb24-5918-4c07-97cb-218d81ae1196",
+        "event": "readiness",
+        "event_id": "bc74e6eb-ac85-4e78-ae7b-4681ae5cba08:2",
+        "operation_id": "bc74e6eb-ac85-4e78-ae7b-4681ae5cba08",
+        "reason": "revision awaiting verification",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    }
+  ],
+  "expected_head": "c437bf2be5ed0677f8f436f5ea0d6732c0243961",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "bc74e6eb-ac85-4e78-ae7b-4681ae5cba08",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "8d80f928c7da97abf9ab78eb04be6252de30bf25",
+  "writes": {
+    "blueprint/changes/TICKET-001-Uat-Currencies-Prefix.md": {
+      "post_sha256": "6a138eb16662af229922c8669ba09c2abd834957fe81fd26c1b5e8362d6f3b10",
+      "pre_sha256": "32abcba2af1d0f4b9043e63d9f14ef9cfdb6fd8c190d13c6873a60f10db1ebef"
+    },
+    "blueprint/changes/uat-currencies-prefix.md": {
+      "post_sha256": "ecf3fbc0d4e3bd158a6aafcacb5bd6881df19fb1a1388535b3459b29614c0012",
+      "pre_sha256": "ecf3fbc0d4e3bd158a6aafcacb5bd6881df19fb1a1388535b3459b29614c0012"
+    }
+  }
+}

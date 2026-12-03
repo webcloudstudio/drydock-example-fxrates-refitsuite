@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-API-Convert_compact.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-API-Convert_compact.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-API-Convert_compact.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 3123a0d3-64ab-45ab-8b9e-9769ff59186a drydock_core_id: 3123a0d3-64ab-45ab-8b9e-9769ff59186a</p>
+<hr>
+<p>&lt;!-- Compacted from FEATURE-API-Convert.md sha256=741c852c27187300c6404af3a9a0ccdc1bd54320f8d1c8edfe05c34d0989b5f2 on 2026-11-24 by drydock build agent --&gt;</p>
+<p>GET /convert?from=&amp;to=&amp;amount=&amp;date=&amp;strict=</p>
+<ul><li>from, to: currency codes, any letter case; echoed upper-case. EUR has implicit rate 1.</li><li>amount: required, matches [0-9]+(\.[0-9]+)?; echoed unchanged. Missing/malformed -&gt; 422.</li><li>date: optional; uses latest publication on or before it (no date = latest). Malformed date -&gt; 422.</li><li>strict=true (TICKET-002): with a date, a date with no own publication -&gt; 404; ignored without date. Only the literal &quot;true&quot; enables it.</li><li>Unknown currency without effective rate -&gt; 404.</li><li>200 body: {date, from, to, amount, rate, result}; rate = target/source rounded half-even to 6 dp as string; result = amount*target/source from unrounded Decimal rates, half-even to 2 dp as string.</li><li>All arithmetic in Decimal; access data only via db.rates.list through persistence.</li></ul></article>
+</main>
+</body>
+</html>

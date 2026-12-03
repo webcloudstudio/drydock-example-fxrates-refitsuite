@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261117.134523.392Z_fxrates_build_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261117.134523.392Z_fxrates_build_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261117.134523.392Z_fxrates_build_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>Implemented read-only `fxrates validate &lt;csv&gt;` with shared full-file validation and no database access.
+
+Tests:
+
+- `pytest -q` — 47 passed
+- `sh sources/run.sh` — 35 passed
+- `sources/` unchanged
+
+Restart required — run the start script or equivalent.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- cli/commands.py
+- services/ecb_loader.py
+- tests/test_validate_command.py
+
+SUMMARY:
+Added validation command, pure ECB CSV parsing, error handling, counts, and regression tests.
+
+BLOCKERS:
+- None</pre></article>
+</main>
+</body>
+</html>

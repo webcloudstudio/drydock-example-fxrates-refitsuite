@@ -1,0 +1,9 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Refitting: FxRates
+2026-11-17 08:58:10 EST  Calling CODEX/gpt-5.6-luna (refit)...
+  Completed CODEX/gpt-5.6-luna (refit)  rc=0
+  [conformed]       TICKET-006-Uat-History-Order.md  20261117.135810.084Z-d2fca954
+  [integrated]      blueprint/FEATURE-API-Convert.md <- TICKET-002-Uat-Strict-Dates-FEATURE-API-Convert.md (LOGICAL_DELETE)
+  [reset:drift]  FEATURE-API-Convert.md: 1 blocks -> pending (api-convert)
+
+RESULT: 1 conformed, 0 skipped, 0 failed, 0 proposed, 0 revised, 1 reset, 0 blocked

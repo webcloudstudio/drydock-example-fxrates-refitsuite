@@ -1,0 +1,6 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Refitting: FxRates
+  [revision]        blueprint/DATABASE.md: revision 2
+  [reset:foundational]  DATABASE.md: 1 blocks -> pending (persistence-foundation)
+
+RESULT: 0 conformed, 0 skipped, 0 failed, 0 proposed, 1 revised, 1 reset, 0 blocked

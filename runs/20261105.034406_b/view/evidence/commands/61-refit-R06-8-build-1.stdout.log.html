@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/61-refit-R06-8-build-1.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/61-refit-R06-8-build-1.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/61-refit-R06-8-build-1.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: feature-api-health-stats-refit-002
+git: baseline FxRates e146f42e4a41
+
+BLOCK block-11  name=&quot;Block 11 · Service&quot;  calls_max=7
+  story=feature-api-health-stats-refit-002  &quot;Rename the service&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-5.6-luna
+git: block-11 | FEATURE-API-Health-Stats_refit_002.md | call=1 | app=1561d4f27fd4 target=57e7a13045c7
+    result=ok  rc=0  execution=20261117.135131.320Z-8d237a0b
+    status  4/5 checks passed
+      story=feature-api-health-stats-refit-002  4/5 checks passed
+        check=05c9da62-71f1-5996-aeca-cfd76cd5626f  FAIL
+        check=e975eb61-e1f3-5ddc-aa5f-1a890cb53def  PASS
+        check=87547704-92f3-5e55-8ba5-0ea4d55a0aaf  PASS
+        check=db292c30-ed7d-5268-a9db-5d45468445f6  PASS
+        check=e541d4e0-85bf-5e82-9c2d-32b806a59a71  PASS
+2026-11-17 08:52:26 EST  Calling CODEX/gpt-5.6-luna (refit conflict review)...
+  Completed CODEX/gpt-5.6-luna (refit conflict review)  rc=0
+git: block-11 | FEATURE-API-Health-Stats_refit_002.md | call=1 | app=unchanged target=7fc29d4e7dc8
+
+  DONE  story=feature-api-health-stats-refit-002  state=closed/implemented  execution=20261117.135131.320Z-8d237a0b  elapsed=1m06s
+git: block-11 | FEATURE-API-Health-Stats_refit_002.md | step_completed | app=unchanged target=3131b8ad0cf9
+git: build complete FxRates 2706da23d10a
+cleanup: removed 1 candidate
+
+result: 1 built, 0 failed, 0 unchanged
+elapsed: 1 minute 7 seconds
+time: agent 1m00s (2 calls) · checks 5s (3 runs, 7 checks, 4 reused) · other 2s
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

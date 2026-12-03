@@ -1,0 +1,11 @@
+=== MANIFEST_ROWS ===
+## story 1: Record each rate's source
+id:           ticket-004-rates-source-database
+summary:      Add the ECB source field to persisted rates.
+implements:   changes/TICKET-004-Uat-Rates-Source-DATABASE.md
+context:      DATABASE.md, ARCHITECTURE.md
+depends:
+instructions: |
+  Apply the ticket's verified schema change by adding source TEXT NOT NULL DEFAULT 'ECB' to rates. Ensure existing and newly upserted rates read back with source "ECB", and update the generated rates get, list, and upsert contracts to return source as specified. Preserve existing data, uniqueness, ordering, and rate text behavior. Use the persistence initializer and generated persistence boundary; do not add direct application SQL or driver access.
+state:        pending
+=== END MANIFEST_ROWS ===

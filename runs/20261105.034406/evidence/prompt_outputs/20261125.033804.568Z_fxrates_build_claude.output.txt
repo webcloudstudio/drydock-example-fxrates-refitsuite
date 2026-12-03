@@ -1,0 +1,21 @@
+I'll start by inspecting the build directory and the current application code.The health route is a one-liner, and `tests/test_service_block.py` already asserts the plain response. I'll check that test and the existing `strict` handling so the new parameter matches the codebase's conventions.The existing `strict` parameter treats only the literal `"true"` as enabled, so I'll follow that for `verbose`. I'll make the route change and add a dedicated test file.Now I'll run the project's declared test command, which is the full offline suite, along with the new AC's exact assertions.The suite passes (83 tests, including the three new ones). Next I'll run the declared acceptance criterion verbatim to confirm it passes.RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_health_verbose.py
+
+SUMMARY:
+- `GET /health` now accepts an optional `verbose` query parameter. Only the literal `verbose=true` returns `{"status": "ok", "service": "fxrates"}`. Any other value, or no parameter, returns the unchanged `{"status": "ok"}`. This matches how the existing `strict` parameter is parsed.
+- Added `tests/test_health_verbose.py` with three tests: verbose response, plain response unchanged, and non-`true` values returning the plain response.
+
+Checks run:
+- `sh bin/test.sh` → 83 passed, exit 0 (includes the 3 new tests).
+- Declared acceptance criterion `uat-health-service-a`, run verbatim against `web_client()` → PASS.
+
+Not run: `sh sources/run.sh`. The Verification Protocol reserves it for the terminal story, so it is not part of this block.
+
+Nothing was committed, and no files under `sources/` or the protected Drydock paths were touched.
+
+<blueprint-decisions>
+[{"spec":"FEATURE-API-Health-Stats_refit_001.md","severity":"Low","subject":"Accepted values for verbose","decision":"The spec names only verbose=true. I enabled the verbose response only for the exact string \"true\", matching the existing strict parameter. Values such as \"1\" or \"TRUE\" return the plain response. Is that acceptable?"}]
+</blueprint-decisions>

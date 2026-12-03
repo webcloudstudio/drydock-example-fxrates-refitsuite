@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-3.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-3.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-3.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 3 · Service (block-3)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-17</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 8347</li><li>execution id: 20261117.135823.285Z-3cf301fb</li></ul>
+<h2>Stories built</h2>
+<ul><li>Convert amounts between currencies with exact decimal arithmetic. (api-convert) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>FEATURE-API-Convert.md#bf1d093a-f3dc-5818-a715-63848d5cd800: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#bf1d093a-f3dc-5818-a715-63848d5cd800: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#bf1d093a-f3dc-5818-a715-63848d5cd800: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#7afe4016-47cd-5f01-8cb9-62f45e8fe3f3: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#7afe4016-47cd-5f01-8cb9-62f45e8fe3f3: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#a21a724d-85a1-5d86-818d-4f3e7a322468: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Convert.md#a21a724d-85a1-5d86-818d-4f3e7a322468: python-package=httpx2; scope=test; authorization=existing Target environment</li></ul>
+<h2>Reusable compacts</h2>
+<ul><li>FEATURE-API-Convert_compact.md</li></ul>
+<h2>Stories already verified</h2>
+<ul><li>Validate complete ECB CSV files and atomically replace stored rates. (ecb-loader)</li><li>List currencies represented by stored rates. (api-currencies)</li><li>Serve health and database statistics routes. (api-foundation)</li><li>Return rates for an effective publication date or the latest publication. (api-rates)</li><li>Return bounded currency history and exact summary statistics. (api-history)</li><li>Initialize the selected database through the persistence initializer. (init-command)</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 812)</li><li>compass: COMPASS.md (SP 759)</li><li>implements: FEATURE-API-Convert.md (SP 1995)</li><li>context: ARCHITECTURE_compact.md (SP 177)</li><li>context: DATABASE_compact.md (SP 198)</li><li>stack: common_compact.md (SP 1079)</li><li>stack: fastapi_compact.md (SP 732)</li><li>stack: sqlite_compact.md (SP 2502)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>.drydock-tests/.gitignore</li><li>app_server/main.py</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>tests/test_api_contract.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>GREEN (prepassed): bf1d093a-f3dc-5818-a715-63848d5cd800 (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Conversion returns the effective date, echoes the supplied amount, and computes the cross-rate and result from stored Decimal rates with the specified rounding. return code: 0</p>
+<ul><li>GREEN (prepassed): 5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Conversion rejects a missing required amount and malformed amount with 422, and an unavailable currency with 404. return code: 0</p>
+<ul><li>RED: 7afe4016-47cd-5f01-8cb9-62f45e8fe3f3 (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Convert accepts lower-case codes and echoes them in upper case. return code: 1 stderr: --- drydock: values at failure --- lower = {&#x27;detail&#x27;: &#x27;currency rate not found&#x27;} upper = {&#x27;date&#x27;: &#x27;2097-07-02&#x27;, &#x27;from&#x27;: &#x27;USD&#x27;, &#x27;to&#x27;: &#x27;GBP&#x27;, &#x27;amount&#x27;: &#x27;1&#x27;, &#x27;rate&#x27;: &#x27;2.666667&#x27;, &#x27;result&#x27;: &#x27;2.67&#x27;} --- drydock: end values --- Traceback (most recent call last): File &quot;7afe4016-47cd-5f01-8cb9-62f45e8fe3f3.py&quot;, line 12, in &lt;module&gt; assert lower == upper ^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>GREEN (prepassed): a21a724d-85a1-5d86-818d-4f3e7a322468 (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Strict convert refuses a date without its own publication; plain convert falls back. return code: 0</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: bf1d093a-f3dc-5818-a715-63848d5cd800 (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Conversion returns the effective date, echoes the supplied amount, and computes the cross-rate and result from stored Decimal rates with the specified rounding. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/bdb79a9e-6c09-42cb-9d66-bb8a159bec57/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Conversion rejects a missing required amount and malformed amount with 422, and an unavailable currency with 404. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/bdb79a9e-6c09-42cb-9d66-bb8a159bec57/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 7afe4016-47cd-5f01-8cb9-62f45e8fe3f3 (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Convert accepts lower-case codes and echoes them in upper case. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/bdb79a9e-6c09-42cb-9d66-bb8a159bec57/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: a21a724d-85a1-5d86-818d-4f3e7a322468 (FEATURE-API-Convert.md)</li></ul>
+<p>intent: Strict convert refuses a date without its own publication; plain convert falls back. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitSuite/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/bdb79a9e-6c09-42cb-9d66-bb8a159bec57/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>&lt;reusable-compact filename=&quot;FEATURE-API-Convert.md&quot;&gt; Provides GET /convert. Required <code>from</code>, <code>to</code>, and <code>amount</code>; amount must match <code>[0-9]+(\.[0-9]+)?</code>. Optional <code>date</code> selects the latest publication on or before it; <code>strict=true</code> requires an exact publication when <code>date</code> is supplied. Without <code>date</code>, strict is ignored and latest publication is used. Currency codes are case-insensitive and response codes are uppercase. EUR has implicit rate 1. Missing effective rates return 404; invalid or missing inputs return 422. Use stored text rates with Decimal arithmetic, round cross-rate half-even to six decimals and result half-even to two decimals, and preserve the supplied amount string. &lt;/reusable-compact&gt;</p>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>app_server/main.py</li><li>tests/test_api_contract.py</li></ul>
+<p>SUMMARY: Implemented case-insensitive currency conversion with uppercase response codes and exact Decimal rounding. Added regression coverage. <code>sh bin/test.sh</code>: 56 passed. <code>sh sources/run.sh</code>: 35 passed.</p>
+<p>BLOCKERS:</p>
+<ul><li>None.</li></ul></article>
+</main>
+</body>
+</html>

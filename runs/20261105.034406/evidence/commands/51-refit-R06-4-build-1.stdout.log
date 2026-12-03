@@ -1,0 +1,29 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: feature-api-health-stats-refit-001
+git: baseline FxRates 238919e5883d
+
+BLOCK block-10  name="Block 10 · Service"  calls_max=7
+  story=feature-api-health-stats-refit-001  "Verbose health"
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-10 | FEATURE-API-Health-Stats_refit_001.md | call=1 | app=3e36af1b8c7f target=d2d40a41ab03
+    result=ok  rc=0  execution=20261125.033804.568Z-4aa0400a
+    status  4/4 checks passed
+      story=feature-api-health-stats-refit-001  4/4 checks passed
+        check=2eb42b16-e561-5e52-9f32-2db9f59d3f1d  PASS
+        check=e975eb61-e1f3-5ddc-aa5f-1a890cb53def  PASS
+        check=87547704-92f3-5e55-8ba5-0ea4d55a0aaf  PASS
+        check=db292c30-ed7d-5268-a9db-5d45468445f6  PASS
+git: block-10 | FEATURE-API-Health-Stats_refit_001.md | call=1 | app=unchanged target=bcefd026f666
+
+  DONE  story=feature-api-health-stats-refit-001  state=closed/implemented  execution=20261125.033804.568Z-4aa0400a  elapsed=32.1s
+git: block-10 | FEATURE-API-Health-Stats_refit_001.md | step_completed | app=unchanged target=8bd69eb9d963
+git: build complete FxRates 0688a683847a
+cleanup: removed 1 temporary build working copy
+
+result: 1 built, 0 failed, 0 unchanged
+elapsed: 32 seconds
+time: agent 25s (1 calls) · checks 6s (2 runs, 8 checks) · other 1s
+Target - committed project workspace git store
