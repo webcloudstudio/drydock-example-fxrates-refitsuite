@@ -48,7 +48,6 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 7c2faa4b955ce6bcc571de9028ddcfdf6dde3ba780b543f2298d7f93e84c8de9  evidence/commands/03-refit-R01-3-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/04-refit-R01-4-ready.stderr.log
 0c656ab948d147eb0801d9e416c0b9e6fbaa9c9bf633e88eaeb54ae413121e93  evidence/commands/04-refit-R01-4-ready.stdout.log
-9642802e405e546939e9be43681fc980913f9f3e39b3190b18e91832dd9cc88a  evidence/commands/05-refit-R01-4-build-1.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/05-refit-R01-4-build-1.stderr.log
 24b7915d0dea4d37eddd5079dcfeb4ee325f1c5d99cb621ac5fbd71f2f3ecc36  evidence/commands/05-refit-R01-4-build-1.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/06-refit-R01-4-ready.stderr.log
@@ -61,7 +60,6 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 eeffdbb774bb7202b59e216b8bd625e089c6ea03dae8dbb53e0cac41aa3126db  evidence/commands/09-after-refit-R01-4-target-status.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/10-after-refit-R01-4-workspace-status.stderr.log
 b9ac4941c4717c467de755db7df71b0c69a10c07567879f12b652802da0f6f3d  evidence/commands/10-after-refit-R01-4-workspace-status.stdout.log
-d54bdfd59d6e0bf639e9cad97023c8fc93b1f2663276d32297894cae88785824  evidence/commands/100-refit-R10-5-build-1.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/100-refit-R10-5-build-1.stderr.log
 9cef0f26673ff987488b9d845bd5bdb15d31b2e5fac721199550ddc1886e0736  evidence/commands/100-refit-R10-5-build-1.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/101-refit-R10-5-ready.stderr.log
@@ -94,7 +92,6 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 5543c2fa32996f863edfc382dc287e88594d6a79faa5b144a0afa0826ee94534  evidence/commands/113-score-acceptance.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/114-score-build-report.stderr.log
 030e791066a5b08a5c8c4e035713e764bb594e52ae31a65dce59a02543583e8b  evidence/commands/114-score-build-report.stdout.log
-9fd3b1377fc92e2f337941294acca989c93e80f434ee7d9b745b9d030d642e06  evidence/commands/115-score-release.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/115-score-release.stderr.log
 da084d34493c7e550d02afa1a6d74094b716c03f4cbf7aca035e562de2089300  evidence/commands/115-score-release.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/12-refit-R02-1-oracle.stderr.log
@@ -105,7 +102,6 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 8f62acd138808e1789554521d3c30cbeedd493e1e66ac1297195240d15c3f668  evidence/commands/14-refit-R02-3-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/15-refit-R02-4-ready.stderr.log
 0c99e5951187d7848133783238a4e41f5a5b40a2ab39dc7f02c39a9a0004147d  evidence/commands/15-refit-R02-4-ready.stdout.log
-7b30d36778e5399591c84fd2a1d519195a9ce4631debfaff363e48cb2790b58a  evidence/commands/16-refit-R02-4-build-1.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/16-refit-R02-4-build-1.stderr.log
 27eea8c5ff81a388c89c3f03f2482109f76de02b83fe70477c0214a3b974dcfc  evidence/commands/16-refit-R02-4-build-1.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/17-refit-R02-4-ready.stderr.log
@@ -122,14 +118,12 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 ae2e9e0227cee594f8452dc7626ea74f0b43452592d6b817a4c77f18aea33282  evidence/commands/22-refit-R02-5-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/23-refit-R03-1-oracle.stderr.log
 0f111a5eecccfd8437276fc6bc6277d90dba5a273ccc86de8fc3cf6138a8b25f  evidence/commands/23-refit-R03-1-oracle.stdout.log
-8db1a2478fd43b49c190eca8765dbf8dd5161fc694fbb5ed0eab1522acb3e7a5  evidence/commands/24-refit-R03-2-drydock.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/24-refit-R03-2-drydock.stderr.log
 d1f9fa35d2299a35c11aa4ac9b7f8841351d1bbb4b5e2e9ae914c457c33fa1cf  evidence/commands/24-refit-R03-2-drydock.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/25-refit-R03-3-oracle.stderr.log
 b52c0e261c84aebe67656bb774eb800e8f36257a6083ea58ee3b58a3a9d4c6b2  evidence/commands/25-refit-R03-3-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/26-refit-R03-4-ready.stderr.log
 e605a69857883367b3ce0a25d0627e4db0eda3d5f9189b98fa9afb3337b9d66c  evidence/commands/26-refit-R03-4-ready.stdout.log
-9b2a50f6fda2e9c3647dd4a65ec4fc8386ec6a6c29271d59aa2a58ae88eec78f  evidence/commands/27-refit-R03-4-build-1.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/27-refit-R03-4-build-1.stderr.log
 c9d936a9b8bcbb0515e497b498ff3c6aabed7fb341840f405d5c937de0851a5f  evidence/commands/27-refit-R03-4-build-1.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/28-refit-R03-4-ready.stderr.log
@@ -146,14 +140,12 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 f642e052844f4ef4a5c61605b0c247beb241a96c13a404d0af7aa99c2168a2b7  evidence/commands/33-refit-R03-5-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/34-refit-R04-1-oracle.stderr.log
 1446f7f21762256d8a51bc6ca9678b76216e931c395054a5865eeb1d0a4a72a0  evidence/commands/34-refit-R04-1-oracle.stdout.log
-2427a4e2ff847eec4e9ead6066a8f401beccb0064ff79ba7b31408577542d1fd  evidence/commands/35-refit-R04-2-drydock.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/35-refit-R04-2-drydock.stderr.log
 a16e2f3522d82f08746877739ea86569f6b170f5fa16cf254c2456bcbfe887bc  evidence/commands/35-refit-R04-2-drydock.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/36-refit-R04-3-oracle.stderr.log
 70c49d7f851fe588d8f4aaa0f5579fb112e2f82c0d13141dea9b6e70634a524e  evidence/commands/36-refit-R04-3-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/37-refit-R04-4-ready.stderr.log
 611a898cb12984bd8915fbe4d1e3a5123c58ec467d827fec8af6ff97be6ce982  evidence/commands/37-refit-R04-4-ready.stdout.log
-4be3c387e71bbe41939c8a772b28d68fe49a1517e77161d161eb1b531b9dd2eb  evidence/commands/38-refit-R04-4-build-1.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/38-refit-R04-4-build-1.stderr.log
 dd98334bb139b9219d19a05d8c3c814d5ffc52fd4d684b434683fc8ce3e51348  evidence/commands/38-refit-R04-4-build-1.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/39-refit-R04-4-ready.stderr.log
@@ -180,7 +172,6 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 1d4e8d0cb5d58e60470cf82e6880ad1cd6246658dd42b67dbdedb8d53a880a35  evidence/commands/49-refit-R06-3-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/50-refit-R06-4-ready.stderr.log
 59c59feefd4abe11cf25928672f610ce597457c203d09ce330d5d70819b90f1a  evidence/commands/50-refit-R06-4-ready.stdout.log
-e39e5ccbdbeddbebb5572409c9306ab7adcbb695d3267325e7dda56ef50c5c2d  evidence/commands/51-refit-R06-4-build-1.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/51-refit-R06-4-build-1.stderr.log
 beb53bdea391c23729ca53d023438937e9219c5963cfcc5962d3e47f7dc772bd  evidence/commands/51-refit-R06-4-build-1.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/52-refit-R06-4-ready.stderr.log
@@ -201,7 +192,6 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 b3b98150b5ae57b056677588990ef99c4c59b2ae5063614a7920eb0edd148f25  evidence/commands/59-refit-R06-7-drydock.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/60-refit-R06-8-ready.stderr.log
 a504df0c0c6401768810fdac5e445da4ed517d8d8ac9e1ea1655b4073301cbac  evidence/commands/60-refit-R06-8-ready.stdout.log
-830b3bcec111f12a63cae87966990ed49642d525d822a84d45349a738aa7cb4f  evidence/commands/61-refit-R06-8-build-1.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/61-refit-R06-8-build-1.stderr.log
 558e0c3d6115e42f95cfbd292d32f65bbc44f34af8f44a946cee17cf44810996  evidence/commands/61-refit-R06-8-build-1.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/62-refit-R06-8-ready.stderr.log
@@ -222,7 +212,6 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 177b19d403fe4c486f87aadc6296e920b84b5a7baedcbb10add168e6dcd9c6bb  evidence/commands/69-refit-R07-1-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/70-refit-R07-2-drydock.stderr.log
 b3b98150b5ae57b056677588990ef99c4c59b2ae5063614a7920eb0edd148f25  evidence/commands/70-refit-R07-2-drydock.stdout.log
-6bc010394b0f0e2ed3633e044eceb462155a66a42819a1d9220d2113dfbb4401  evidence/commands/71-refit-R07-3-drydock.llm.log
 3208ceec57f21800a2e47d19e4315a028ada99be397d6c0fffa5c991066b62ff  evidence/commands/71-refit-R07-3-drydock.stderr.log
 125fbb99cc3ab1c249fe2fe3b626441015745c8e952045fa980b2b43d86e611e  evidence/commands/71-refit-R07-3-drydock.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/72-refit-R07-4-oracle.stderr.log
@@ -251,14 +240,12 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 3a29319a607ec05f651534a9c9e29681273368fb34598dd49801b82ca516c0da  evidence/commands/83-refit-R08-5-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/84-refit-R09-1-oracle.stderr.log
 c285e97ed1a1021f995d30ba881c80050208c6e9dc08b745381d9b4419ffa213  evidence/commands/84-refit-R09-1-oracle.stdout.log
-743336e2c3a572690cfb6c87c8999e641c2490c08bffb7e60686c8d856776da2  evidence/commands/85-refit-R09-2-drydock.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/85-refit-R09-2-drydock.stderr.log
 3879cbd1cfc3899b0cf182cbfa979bdef74f6128c6c95b15a221ee5434f0bf94  evidence/commands/85-refit-R09-2-drydock.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/86-refit-R09-3-oracle.stderr.log
 a287c41007bc6c4a17622317923b19aabe463ab9bf5b6c9a9ae844e31fcb5e4c  evidence/commands/86-refit-R09-3-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/87-refit-R09-4-ready.stderr.log
 e86b8b4814d7171c77fa02487608fd7ae320438df61af25a8c40da258615e16e  evidence/commands/87-refit-R09-4-ready.stdout.log
-a8f903a8f3a24d15c8a6f1e9a1c50a179bde16379832f128a47b2d15981ceee3  evidence/commands/88-refit-R09-4-build-1.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/88-refit-R09-4-build-1.stderr.log
 31ec428cc72d39622ad57b1d2ebc94d12aebca18d122ca5e8b3aa8304a8ea7c8  evidence/commands/88-refit-R09-4-build-1.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/89-refit-R09-4-ready.stderr.log
@@ -275,7 +262,6 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/comma
 fb6649d2712400eb246ac4f1ba463b9c061cac3983db54d0263b4ec0bf6fd203  evidence/commands/94-refit-R09-5-oracle.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/95-refit-R10-1-oracle.stderr.log
 adb4d5f7e7a6608a11608ab9c4fbb2400c934da8837df2959edc0c55f4f38118  evidence/commands/95-refit-R10-1-oracle.stdout.log
-386871ae9297ccd85f9e7145539d224f685add6c3e6b1c4619cd28f826ffdca7  evidence/commands/96-refit-R10-2-drydock.llm.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/96-refit-R10-2-drydock.stderr.log
 be17c52bd0ea1858fad09bb7928337f97f4d51a4399fdd9b30b7bcb9f90077bb  evidence/commands/96-refit-R10-2-drydock.stdout.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  evidence/commands/97-refit-R10-3-oracle.stderr.log
@@ -325,7 +311,7 @@ f537b968c3a593bfed582e6e2cd7f605db282abd194088afa1c1b813a09311a4  evidence/llm_l
 bf9e0d09e69c96c3c5b8284279895f25d5c83d73066d0798a958714a1a25e0dc  evidence/llm_logs/20261117.135823.285Z_fxrates_build_codex.llm.log
 cf14a96802dd938e23b504ff06813c4c5b83b2b3516e26138bb93890eeb5d0b2  evidence/llm_logs/20261117.135943.262Z_fxrates_build_codex.llm.log
 3d39af18caf001dfc3b30e8e968dff57c396dd266ef669105343bba77db8596c  evidence/llm_logs/20261117.140118.671Z_fxrates_score-release_codex.llm.log
-95d9dd6155f3fce6f1b5edbe06aa24fa71c6a3c1a732ad23eda0c3d3e6675c94  evidence/manifest.json
+0943e350c19083e19751ac0aa8412c456323519ab0a07cf68141832510a9b9c7  evidence/manifest.json
 8c0ae57fea5bcd5acb2feef3836401684807bad82c8b8e046305bd4f513ace6f  evidence/prompt_outputs/20261105.034417.485Z_fxrates_analyze_codex.output.txt
 4cbed2001e9a61e7f9dabae09737d06d01f655151d73e9fbe14e9a35bf18b59a  evidence/prompt_outputs/20261105.034539.448Z_fxrates_plan_codex.output.txt
 965b3189ff2e94581ca3b69ad558f08d3b1b82c1ef899711c4695a69ffd33520  evidence/prompt_outputs/20261105.034643.190Z_fxrates_plan_codex.output.txt
