@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README.md</title>
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Project document</div><h1>README.md</h1><div class="filenav"><a href="../index.html">&larr; Report</a><a href="../README.md">Raw file</a></div></header>
+<article class="doc"><h1>FxRates Refit suite</h1>
+<p>This kit tests every Refit path on the FxRates run supplied with <code>--original-run</code>. Each phase makes one kind of change, runs <code>drydock refit</code>, checks which Blueprints the refit reset, builds with repair and runs the 35-check suite plus every live check so far. Phases share one workspace except the isolated ones, which the runner restores when they end.</p>
+<pre><code>drydock uat FxRates_RefitSuite --uat-root &quot;$PWD/uat&quot; \
+  --original-run &quot;$PWD/uat/FxRates/runs/&lt;run-id&gt;&quot;</code></pre>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>Path</th><th>Change</th><th>Reset</th><th>Check</th></tr></thead><tbody><tr><td>R01</td><td>Blueprint edit</td><td>History default limit 100</td><td>History</td><td>newest 100 points</td></tr><tr><td>R02</td><td>Ticket</td><td><code>refit add</code> on Load: read-only <code>validate</code>, four criteria</td><td>Load</td><td>counts, rejections, usage, no writes</td></tr><tr><td>R03</td><td>Plain text, one owner</td><td><code>GET /currencies?prefix=</code></td><td>Currencies</td><td>prefix filters; no prefix unchanged</td></tr><tr><td>R04</td><td>Plain text, two owners</td><td><code>strict=true</code> on <code>/rates/{date}</code> and <code>/convert</code></td><td>Rates, Convert</td><td>404 without an own publication</td></tr><tr><td>R05</td><td>Plain text, no owner</td><td>Slack bot service</td><td>none</td><td><code>drydock refit</code> exits 1 (isolated)</td></tr><tr><td>R06</td><td>Supersede</td><td>Ticket A: verbose health <code>fxrates</code>, build. Ticket B: <code>fx-rates</code>, build</td><td>Health-Stats</td><td>A published SUPERSEDED by B</td></tr><tr><td>R07</td><td>Unresolvable conflict</td><td>Two tickets in one refit: stats color blue and orange</td><td>Health-Stats</td><td>build exits 1, nothing published (isolated)</td></tr><tr><td>R08</td><td>Database, storage only</td><td>Index on (currency, date)</td><td>no API or command Blueprint</td><td>35-check suite</td></tr><tr><td>R09</td><td>Database, caller-visible</td><td><code>source</code> column, <code>include=source</code> on rates</td><td>Rates</td><td><code>sources</code> all <code>ECB</code></td></tr><tr><td>R10</td><td>Minor batch</td><td>Convert edit (lower-case codes) rolls in its active tickets, inbox (history <code>order</code>), ticket (stats per currency)</td><td>Convert, History, Health-Stats</td><td>Convert tickets LOGICAL_DELETE; all three live</td></tr><tr><td>R11</td><td>Integrate</td><td>Fold the validator and ticket B into their Blueprints</td><td>—</td><td>nothing to build</td></tr><tr><td>R12</td><td>No change</td><td><code>drydock refit</code></td><td>—</td><td>nothing to build</td></tr></tbody></table></div>
+<p>Every response change is opt-in by query parameter, so the 35-check suite stays exact. A reset check (<code>scenario.py scheduled</code>) resolves each pending story to the Blueprint it amends and fails on a missing or an unrelated one. The source run must contain exactly one Manifest story providing each route the phases name.</p></article>
+</main>
+</body>
+</html>
